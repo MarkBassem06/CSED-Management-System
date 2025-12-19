@@ -23,34 +23,30 @@ model User {
   level     Int      @default(0)
   userCourses UserCourse[]  // relation to courses through join table
   timetable String[] @default([]) 
-  MyTasks   MyTask[]  // user self created tasks , tasks published by the representive
+  MyTasks   TaskUserMap[]  // user self created tasks , tasks published by the representive
   streak     Int      @default(0) 
   stackFinishedTasks   String[] @default([])
 }
 
-model MyTask {
+model TaskUserMap { // mapping between users and their tasks
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  title     String
-  description String
   user        User     @relation(fields: [userID], references: [id])
   userID    String   @db.ObjectId
-
-  taskId    String?   
-  createdAt DateTime @default(now())
   isCompleted Boolean @default(false)
-  deadline    DateTime
+  taskData  TaskData  @relation(fields: [taskDataID], references: [id])
+  taskDataID String   @db.ObjectId
+  @@unique([userID, taskDataID]) // prevent duplicate task assignments
 }
 
-model Task {
+model TaskData { // task template or definition
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   title     String
   description String
   course   Course  @relation(fields: [courseID], references: [id])
   courseID String  @db.ObjectId
   createdAt DateTime @default(now())
-  isCompleted Boolean @default(false)
   deadline    DateTime
-
+  taskUserMaps TaskUserMap[]
 }
 
 // Join table to track user enrollment and progress in courses
@@ -64,7 +60,6 @@ model UserCourse {
   progress    Int     @default(0) // percentage or number of completed tasks
   enrolledAt  DateTime @default(now())
   completedAt DateTime?
-  
   @@unique([userId, courseId]) // prevent duplicate enrollments
 }
 
@@ -77,7 +72,7 @@ model Course {
   comments  String[] @default([])
   materials  Material[] @relation(fields: [materialIDs], references: [id])
   materialIDs String[] @db.ObjectId
-  tasks     Task[]   
+  tasks     TaskData[]   
   announcements Announcement[]
   lectures  Lecture[]
   exams     Exams[]
