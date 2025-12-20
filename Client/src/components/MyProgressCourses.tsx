@@ -1,9 +1,8 @@
 export default function MyProgress({ course }: { course: any }) {
 
     const progress = course.progress;
-    const Course = course.course;
-    const name = Course.title;
-    const code = Course.code;
+    const name = course.courseName;
+    const code = course.courseCode;
 
     return (
         <div className="border-2 border-border-dark bg-srface-dark rounded-lg p-4 my-4">
