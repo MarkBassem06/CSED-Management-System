@@ -56,61 +56,96 @@ async function main() {
 
   console.log('✅ Created 2 users');
 
-  // Academic Levels with all courses across 4 years
+  // Academic Levels with all courses across 5 years (Level 0-4) based on department curriculum
   const academicLevels = [
     {
-      level: 1,
-      title: 'Foundation Year',
+      level: 0,
+      title: 'Preparatory Year',
       courses: [
-        { code: 'CSE101', name: 'Introduction to Programming', credits: 4, instructor: 'Dr. Ahmed Hassan' },
-        { code: 'CSE102', name: 'Digital Logic Design', credits: 3, instructor: 'Dr. Sarah Mohamed' },
-        { code: 'MATH101', name: 'Calculus I', credits: 4, instructor: 'Dr. Mahmoud Ali' },
-        { code: 'PHYS101', name: 'Physics I', credits: 3, instructor: 'Dr. Fatma Ibrahim' },
-        { code: 'ENG101', name: 'English Communication', credits: 3, instructor: 'Dr. Laila Youssef' },
-        { code: 'CSE103', name: 'Computer Organization', credits: 4, instructor: 'Dr. Omar Khaled' },
-        { code: 'MATH102', name: 'Linear Algebra', credits: 4, instructor: 'Dr. Hoda Mahmoud' },
-        { code: 'HUM101', name: 'Engineering Ethics', credits: 3, instructor: 'Dr. Nadia Said' }
+        { code: 'MATH001', name: 'Mathematics 1', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'MECH001', name: 'Mechanics 1', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'PHYS001', name: 'Physics 1', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'DRAW001', name: 'Engineering Drawing 1', credits: 2, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'PROD001', name: 'Principles of Manufacturing Engineering', credits: 2, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'CS001', name: 'Computing and Programming', credits: 2, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'MATH002', name: 'Mathematics 2', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['MATH001'] },
+        { code: 'MECH002', name: 'Mechanics 2', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['MECH001'] },
+        { code: 'PHYS002', name: 'Physics 2', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['PHYS001'] },
+        { code: 'DRAW002', name: 'Engineering Drawing 2', credits: 2, instructor: 'TBD', semester: 'Spring', prerequisites: ['DRAW001'] },
+        { code: 'CHEM001', name: 'Engineering Chemistry', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: [] },
+        { code: 'HIST001', name: 'History of Engineering and Technology', credits: 2, instructor: 'TBD', semester: 'Spring', prerequisites: [] }
+      ]
+    },
+    {
+      level: 1,
+      title: 'First Year',
+      courses: [
+        { code: 'MATH101', name: 'Linear Algebra', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['MATH002'] },
+        { code: 'MATH102', name: 'Probability Theory and Computer Applications', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['MATH002'] },
+        { code: 'CS101', name: 'Programming 1', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS001'] },
+        { code: 'CS102', name: 'Digital Logic Design', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['PHYS002'] },
+        { code: 'EE101', name: 'Principles of Electrical Engineering', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['PHYS002'] },
+        { code: 'HUM101', name: 'Computers and Society 1', credits: 2, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'MATH103', name: 'Differential Equations', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['MATH002', 'MATH101'] },
+        { code: 'MATH104', name: 'Statistical Methods for Computing', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['MATH102'] },
+        { code: 'CS103', name: 'Data Structures', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS101'] },
+        { code: 'CS104', name: 'Digital Systems Design', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS102'] },
+        { code: 'EE102', name: 'Electronic Devices and Circuits', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['EE101'] },
+        { code: 'HUM102', name: 'Computers and Society 2', credits: 2, instructor: 'TBD', semester: 'Spring', prerequisites: ['HUM101'] }
       ]
     },
     {
       level: 2,
-      title: 'Intermediate Level',
+      title: 'Second Year',
       courses: [
-        { code: 'CSE201', name: 'Data Structures', credits: 3, instructor: 'Dr. Laila Mahmoud' },
-        { code: 'CSE202', name: 'Object-Oriented Programming', credits: 4, instructor: 'Dr. Omar Youssef' },
-        { code: 'CSE203', name: 'Algorithms', credits: 3, instructor: 'Dr. Khaled Ahmed' },
-        { code: 'CSE204', name: 'Discrete Mathematics', credits: 3, instructor: 'Dr. Hany Mohamed' },
-        { code: 'MATH201', name: 'Probability & Statistics', credits: 3, instructor: 'Dr. Mona Hassan' },
-        { code: 'CSE205', name: 'Web Development', credits: 3, instructor: 'Dr. Youssef Ali' },
-        { code: 'ENG201', name: 'Technical Writing', credits: 3, instructor: 'Dr. Rania Ibrahim' },
-        { code: 'PHYS201', name: 'Electronics', credits: 4, instructor: 'Dr. Sherif Mahmoud' }
+        { code: 'CS201', name: 'Numerical Computing', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['MATH103'] },
+        { code: 'CS202', name: 'Discrete Structures', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['MATH104'] },
+        { code: 'CS203', name: 'Programming 2', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS103'] },
+        { code: 'CS204', name: 'Computer Organization', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS104'] },
+        { code: 'CS205', name: 'Human-Computer Interaction', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS101'] },
+        { code: 'HUM201', name: 'General Culture (Elective)', credits: 2, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'CS206', name: 'Operations Research and Optimization Techniques', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS201'] },
+        { code: 'CS207', name: 'Data Structures and Algorithms', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS202', 'CS203'] },
+        { code: 'CS208', name: 'Programming Language Methodologies', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS203'] },
+        { code: 'CS209', name: 'Fundamentals of Control Systems', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['MATH103', 'EE102'] },
+        { code: 'CS210', name: 'Operating Systems', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS204'] },
+        { code: 'HUM202', name: 'Technical Writing', credits: 2, instructor: 'TBD', semester: 'Spring', prerequisites: [] }
       ]
     },
     {
       level: 3,
-      title: 'Advanced Level',
+      title: 'Third Year',
       courses: [
-        { code: 'CSE301', name: 'Computer Architecture', credits: 4, instructor: 'Dr. Sarah Ahmed' },
-        { code: 'CSE302', name: 'Operating Systems', credits: 4, instructor: 'Dr. Mohamed Hassan' },
-        { code: 'CSE303', name: 'Database Systems', credits: 3, instructor: 'Dr. Fatma Ali' },
-        { code: 'CSE304', name: 'Computer Networks', credits: 3, instructor: 'Dr. Khaled Ibrahim' },
-        { code: 'CSE305', name: 'Software Engineering', credits: 4, instructor: 'Dr. Amr Youssef' },
-        { code: 'CSE306', name: 'Theory of Computation', credits: 3, instructor: 'Dr. Nabil Ahmed' },
-        { code: 'MATH301', name: 'Numerical Analysis', credits: 3, instructor: 'Dr. Hoda Said' }
+        { code: 'CS301', name: 'Design and Analysis of Algorithms', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS207'] },
+        { code: 'CS302', name: 'Computer Networks', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS210'] },
+        { code: 'CS303', name: 'Software Engineering', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS208', 'CS207'] },
+        { code: 'CS304', name: 'Introduction to Artificial Intelligence', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS207', 'CS208'] },
+        { code: 'CS305', name: 'Database Systems', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS207'] },
+        { code: 'HUM301', name: 'Innovation and Entrepreneurship', credits: 2, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'CS306', name: 'Digital and Modern Control Systems', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS209'] },
+        { code: 'CS307', name: 'Embedded Control Systems', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS209', 'CS204'] },
+        { code: 'CS308', name: 'Computer Architecture', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS204'] },
+        { code: 'ELEC301', name: 'Elective 1', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: [] },
+        { code: 'ELEC302', name: 'Elective 2', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: [] },
+        { code: 'HUM302', name: 'Critical Thinking', credits: 2, instructor: 'TBD', semester: 'Spring', prerequisites: [] }
       ]
     },
     {
       level: 4,
-      title: 'Specialization Year',
+      title: 'Fourth Year',
       courses: [
-        { code: 'CSE401', name: 'Artificial Intelligence', credits: 4, instructor: 'Dr. Ahmed Farouk' },
-        { code: 'CSE402', name: 'Compiler Design', credits: 3, instructor: 'Dr. Hossam Ali' },
-        { code: 'CSE403', name: 'Machine Learning', credits: 4, instructor: 'Dr. Sara Hassan' },
-        { code: 'CSE404', name: 'Cybersecurity', credits: 3, instructor: 'Dr. Tarek Mohamed' },
-        { code: 'CSE405', name: 'Cloud Computing', credits: 3, instructor: 'Dr. Yasser Ibrahim' },
-        { code: 'CSE406', name: 'IoT Systems', credits: 3, instructor: 'Dr. Marwa Ahmed' },
-        { code: 'CSE499', name: 'Graduation Project', credits: 6, instructor: 'Various Supervisors' },
-        { code: 'MGMT401', name: 'Project Management', credits: 4, instructor: 'Dr. Noha Mahmoud' }
+        { code: 'CS401', name: 'Introduction to Compilers', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS303', 'CS301'] },
+        { code: 'CS402', name: 'Parallel and Distributed Computing', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS308', 'CS302'] },
+        { code: 'ELEC401', name: 'Elective 3', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'ELEC402', name: 'Elective 4', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'HUM401', name: 'Contemporary Issues (Elective)', credits: 2, instructor: 'TBD', semester: 'Fall', prerequisites: [] },
+        { code: 'GP401', name: 'Graduation Project 1', credits: 3, instructor: 'TBD', semester: 'Fall', prerequisites: ['CS303'] },
+        { code: 'CS403', name: 'Computer Systems Security', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS302', 'CS210'] },
+        { code: 'CS404', name: 'Information Theory and Multimedia Processing', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['CS301', 'CS302'] },
+        { code: 'ELEC403', name: 'Elective 5', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: [] },
+        { code: 'ELEC404', name: 'Elective 6', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: [] },
+        { code: 'HUM402', name: 'Law and Ethics in Engineering', credits: 2, instructor: 'TBD', semester: 'Spring', prerequisites: [] },
+        { code: 'GP402', name: 'Graduation Project 2', credits: 3, instructor: 'TBD', semester: 'Spring', prerequisites: ['GP401'] }
       ]
     }
   ];
@@ -126,6 +161,8 @@ async function main() {
         instructor: course.instructor,
         level: levelData.level,
         credits: course.credits,
+        prerequisites: course.prerequisites || [],
+        semester: course.semester || 'Fall',
         totalMaterials: 30 + Math.floor(Math.random() * 20),
         totalTasks: 4 + Math.floor(Math.random() * 3),
       });
@@ -175,7 +212,7 @@ async function main() {
 
   // Create Lectures for all courses
   const lecturesByCode = {
-    'CSE301': [
+    'CS308': [
       { title: 'Introduction to Computer Architecture', week: 1, duration: 45, status: 'completed' },
       { title: 'Data Representation', week: 2, duration: 50, status: 'completed' },
       { title: 'CPU Design and Organization', week: 3, duration: 48, status: 'completed' },
@@ -183,7 +220,7 @@ async function main() {
       { title: 'Cache Memory Systems', week: 5, duration: 45, status: 'locked' },
       { title: 'I/O Systems', week: 6, duration: 50, status: 'locked' },
     ],
-    'CSE302': [
+    'CS210': [
       { title: 'Introduction to Operating Systems', week: 1, duration: 45, status: 'completed' },
       { title: 'Process Management', week: 2, duration: 50, status: 'completed' },
       { title: 'CPU Scheduling Algorithms', week: 3, duration: 48, status: 'current' },
@@ -193,7 +230,7 @@ async function main() {
       { title: 'Virtual Memory', week: 7, duration: 55, status: 'locked' },
       { title: 'File Systems Interface', week: 8, duration: 48, status: 'locked' },
     ],
-    'CSE303': [
+    'CS305': [
       { title: 'Database Fundamentals', week: 1, duration: 45, status: 'completed' },
       { title: 'Relational Model', week: 2, duration: 50, status: 'completed' },
       { title: 'SQL Basics', week: 3, duration: 48, status: 'current' },
@@ -201,14 +238,14 @@ async function main() {
       { title: 'Database Design', week: 5, duration: 45, status: 'locked' },
       { title: 'Normalization', week: 6, duration: 50, status: 'locked' },
     ],
-    'CSE304': [
+    'CS302': [
       { title: 'Introduction to Networks', week: 1, duration: 45, status: 'completed' },
       { title: 'Network Protocols', week: 2, duration: 50, status: 'completed' },
       { title: 'TCP/IP Stack', week: 3, duration: 48, status: 'completed' },
       { title: 'Network Security', week: 4, duration: 52, status: 'current' },
       { title: 'Routing Algorithms', week: 5, duration: 45, status: 'locked' },
     ],
-    'CSE201': [
+    'CS103': [
       { title: 'Arrays and Linked Lists', week: 1, duration: 45, status: 'completed' },
       { title: 'Stacks and Queues', week: 2, duration: 50, status: 'completed' },
       { title: 'Trees and Binary Search Trees', week: 3, duration: 48, status: 'completed' },
@@ -216,11 +253,11 @@ async function main() {
       { title: 'Sorting Algorithms', week: 5, duration: 45, status: 'completed' },
       { title: 'Hash Tables', week: 6, duration: 50, status: 'completed' },
     ],
-    'CSE202': [
-      { title: 'Introduction to Java', week: 1, duration: 45, status: 'completed' },
-      { title: 'Classes and Objects', week: 2, duration: 50, status: 'completed' },
-      { title: 'Inheritance', week: 3, duration: 48, status: 'completed' },
-      { title: 'Polymorphism', week: 4, duration: 52, status: 'completed' },
+    'CS203': [
+      { title: 'Introduction to Programming 2', week: 1, duration: 45, status: 'completed' },
+      { title: 'Advanced OOP Concepts', week: 2, duration: 50, status: 'completed' },
+      { title: 'Inheritance and Polymorphism', week: 3, duration: 48, status: 'completed' },
+      { title: 'Exception Handling', week: 4, duration: 52, status: 'completed' },
       { title: 'Abstract Classes and Interfaces', week: 5, duration: 45, status: 'completed' },
       { title: 'Design Patterns', week: 6, duration: 50, status: 'completed' },
     ],
@@ -246,37 +283,37 @@ async function main() {
 
   // Create Labs for all courses
   const labsByCode = {
-    'CSE301': [
+    'CS308': [
       { title: 'Lab 1: Binary Arithmetic', due: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 2: Assembly Language Programming', due: new Date(Date.now() + 9 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 3: CPU Simulation', due: new Date(Date.now() + 16 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 4: Cache Memory Analysis', due: new Date(Date.now() + 23 * 24 * 60 * 60 * 1000) },
     ],
-    'CSE302': [
+    'CS210': [
       { title: 'Lab 1: Linux Commands and Shell Scripting', due: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 2: Process Creation and Management', due: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 3: CPU Scheduling Simulation', due: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 4: Synchronization Problems', due: new Date(Date.now() + 17 * 24 * 60 * 60 * 1000) },
     ],
-    'CSE303': [
+    'CS305': [
       { title: 'Lab 1: SQL Basics', due: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 2: Database Design', due: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 3: Advanced Queries', due: new Date(Date.now() + 12 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 4: Transaction Management', due: new Date(Date.now() + 19 * 24 * 60 * 60 * 1000) },
     ],
-    'CSE304': [
+    'CS302': [
       { title: 'Lab 1: Network Configuration', due: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 2: Socket Programming', due: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 3: Network Security', due: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000) },
     ],
-    'CSE201': [
+    'CS103': [
       { title: 'Lab 1: Linked List Implementation', due: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 2: Stack and Queue', due: new Date(Date.now() - 23 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 3: Binary Search Tree', due: new Date(Date.now() - 16 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 4: Graph Traversal', due: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000) },
     ],
-    'CSE202': [
-      { title: 'Lab 1: Java Basics', due: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000) },
+    'CS203': [
+      { title: 'Lab 1: Programming 2 Basics', due: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 2: Inheritance Practice', due: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 3: Polymorphism Examples', due: new Date(Date.now() - 11 * 24 * 60 * 60 * 1000) },
       { title: 'Lab 4: Design Patterns', due: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000) },
@@ -303,34 +340,34 @@ async function main() {
 
   // Create Problem Sheets for all courses
   const sheetsByCode = {
-    'CSE301': [
+    'CS308': [
+      { title: 'Problem Set 1: Architecture Fundamentals', questions: 10 },
+      { title: 'Problem Set 2: CPU Design', questions: 12 },
+      { title: 'Problem Set 3: Memory Systems', questions: 15 },
+      { title: 'Problem Set 4: Cache Analysis', questions: 14 },
+    ],
+    'CS210': [
       { title: 'Problem Set 1: OS Fundamentals', questions: 10 },
       { title: 'Problem Set 2: Process Scheduling', questions: 12 },
       { title: 'Problem Set 3: Synchronization', questions: 15 },
       { title: 'Problem Set 4: Memory Management', questions: 14 },
     ],
-    'CSE302': [
-      { title: 'Problem Set 1: OS Fundamentals', questions: 10 },
-      { title: 'Problem Set 2: Process Scheduling', questions: 12 },
-      { title: 'Problem Set 3: Synchronization', questions: 15 },
-      { title: 'Problem Set 4: Memory Management', questions: 14 },
-    ],
-    'CSE303': [
+    'CS305': [
       { title: 'Problem Set 1: SQL Practice', questions: 20 },
       { title: 'Problem Set 2: Database Design', questions: 15 },
       { title: 'Problem Set 3: Normalization', questions: 18 },
     ],
-    'CSE304': [
+    'CS302': [
       { title: 'Problem Set 1: Network Basics', questions: 12 },
       { title: 'Problem Set 2: TCP/IP', questions: 15 },
       { title: 'Problem Set 3: Routing', questions: 13 },
     ],
-    'CSE201': [
+    'CS103': [
       { title: 'Problem Set 1: Arrays and Lists', questions: 20 },
       { title: 'Problem Set 2: Trees', questions: 18 },
       { title: 'Problem Set 3: Graphs', questions: 16 },
     ],
-    'CSE202': [
+    'CS203': [
       { title: 'Problem Set 1: OOP Basics', questions: 15 },
       { title: 'Problem Set 2: Inheritance', questions: 12 },
       { title: 'Problem Set 3: Design Patterns', questions: 14 },
@@ -356,27 +393,27 @@ async function main() {
 
   // Create Exams for all courses
   const examsByCode = {
-    'CSE301': [
+    'CS308': [
       { title: 'Midterm Exam', date: new Date('2025-11-15') },
       { title: 'Final Exam', date: new Date('2026-01-20') },
     ],
-    'CSE302': [
+    'CS210': [
       { title: 'Midterm Exam', date: new Date('2025-11-18') },
       { title: 'Final Exam', date: new Date('2026-01-22') },
     ],
-    'CSE303': [
+    'CS305': [
       { title: 'Midterm Exam', date: new Date('2025-11-20') },
       { title: 'Final Exam', date: new Date('2026-01-25') },
     ],
-    'CSE304': [
+    'CS302': [
       { title: 'Midterm Exam', date: new Date('2025-11-22') },
       { title: 'Final Exam', date: new Date('2026-01-27') },
     ],
-    'CSE201': [
+    'CS103': [
       { title: 'Midterm Exam', date: new Date('2025-06-10') },
       { title: 'Final Exam', date: new Date('2025-08-15') },
     ],
-    'CSE202': [
+    'CS203': [
       { title: 'Midterm Exam', date: new Date('2025-06-12') },
       { title: 'Final Exam', date: new Date('2025-08-18') },
     ],
@@ -402,25 +439,25 @@ async function main() {
 
   // Create Announcements for all courses
   const announcementsByCode = {
-    'CSE301': [
-      { title: 'Welcome to Computer Architecture', content: 'Welcome to CSE301! Please review the syllabus and prepare for our first lecture.' },
+    'CS308': [
+      { title: 'Welcome to Computer Architecture', content: 'Welcome to CS308! Please review the syllabus and prepare for our first lecture.' },
       { title: 'Lab 2 Extended Deadline', content: 'The deadline for Lab 2 has been extended by 3 days due to technical issues.' },
     ],
-    'CSE302': [
+    'CS210': [
       { title: 'Course Introduction', content: 'Welcome to Operating Systems! This course will cover fundamental OS concepts.' },
       { title: 'Midterm Exam Announcement', content: 'The midterm exam will be held on November 18th. It will cover weeks 1-6 material.' },
     ],
-    'CSE303': [
+    'CS305': [
       { title: 'Database Systems Overview', content: 'Welcome! We will be using PostgreSQL for practical exercises.' },
     ],
-    'CSE304': [
+    'CS302': [
       { title: 'Networks Course Start', content: 'Welcome to Computer Networks! Please install Wireshark for network analysis labs.' },
     ],
-    'CSE201': [
+    'CS103': [
       { title: 'Data Structures - Course Complete', content: 'Congratulations on completing the course! Final grades will be posted soon.' },
     ],
-    'CSE202': [
-      { title: 'OOP Course Complete', content: 'Great work everyone! Check your final project grades in the portal.' },
+    'CS203': [
+      { title: 'Programming 2 Course Complete', content: 'Great work everyone! Check your final project grades in the portal.' },
     ],
   };
 
@@ -443,28 +480,28 @@ async function main() {
 
   // Create References for all courses
   const referencesByCode = {
-    'CSE301': [
+    'CS308': [
       { title: 'Computer Organization and Design', description: 'Patterson & Hennessy - Classic textbook on computer architecture', url: 'https://www.example.com/ref1' },
       { title: 'Digital Design and Computer Architecture', description: 'Harris & Harris - Modern approach to digital design', url: 'https://www.example.com/ref2' },
     ],
-    'CSE302': [
+    'CS210': [
       { title: 'Operating System Concepts', description: 'Silberschatz, Galvin, Gagne - The dinosaur book', url: 'https://www.example.com/ref3' },
       { title: 'Modern Operating Systems', description: 'Tanenbaum - Comprehensive OS textbook', url: 'https://www.example.com/ref4' },
     ],
-    'CSE303': [
+    'CS305': [
       { title: 'Database System Concepts', description: 'Silberschatz, Korth, Sudarshan - Fundamental database concepts', url: 'https://www.example.com/ref5' },
       { title: 'SQL Tutorial', description: 'W3Schools SQL reference and tutorials', url: 'https://www.w3schools.com/sql/' },
     ],
-    'CSE304': [
+    'CS302': [
       { title: 'Computer Networks', description: 'Tanenbaum & Wetherall - Classic networks textbook', url: 'https://www.example.com/ref6' },
       { title: 'TCP/IP Illustrated', description: 'Stevens - Detailed TCP/IP protocol analysis', url: 'https://www.example.com/ref7' },
     ],
-    'CSE201': [
+    'CS103': [
       { title: 'Introduction to Algorithms', description: 'Cormen, Leiserson, Rivest, Stein - CLRS', url: 'https://www.example.com/ref8' },
       { title: 'Data Structures and Algorithms in Java', description: 'Goodrich & Tamassia - Java implementation', url: 'https://www.example.com/ref9' },
     ],
-    'CSE202': [
-      { title: 'Effective Java', description: 'Joshua Bloch - Best practices for Java programming', url: 'https://www.example.com/ref10' },
+    'CS203': [
+      { title: 'Effective Programming', description: 'Best practices for programming', url: 'https://www.example.com/ref10' },
       { title: 'Design Patterns', description: 'Gang of Four - Classic design patterns book', url: 'https://www.example.com/ref11' },
     ],
   };
@@ -601,7 +638,7 @@ async function main() {
   console.log('\n📊 Seeding Summary:');
   console.log('==================');
   console.log(`👥 Users: 2`);
-  console.log(`📚 Total Courses: ${createdCourses.length} (across 4 academic levels)`);
+  console.log(`📚 Total Courses: ${createdCourses.length} (across 5 academic levels)`);
   console.log(`📝 Tasks: ${allTasks.length}`);
   console.log(`🎓 Lectures: Created for all courses`);
   console.log(`🔬 Labs: Created for applicable courses`);
@@ -611,10 +648,11 @@ async function main() {
   console.log(`📚 References: Created for applicable courses`);
   console.log(`🔗 User Enrollments: ${enrollmentData.length}`);
   console.log('\n🎯 Academic Levels:');
-  console.log('Level 1 (Foundation): 8 courses');
-  console.log('Level 2 (Intermediate): 8 courses');
-  console.log('Level 3 (Advanced): 7 courses');
-  console.log('Level 4 (Specialization): 8 courses');
+  console.log('Level 0 (Preparatory Year): 12 courses');
+  console.log('Level 1 (First Year): 12 courses');
+  console.log('Level 2 (Second Year): 12 courses');
+  console.log('Level 3 (Third Year): 12 courses');
+  console.log('Level 4 (Fourth Year): 12 courses');
   console.log('\n🎯 User Details:');
   console.log(`User 1 (Ahmed): Level ${user1.level}, ${user1.completedTasksCount} tasks completed, ${user1.overallProgress}% progress`);
   console.log(`User 2 (Sara): Level ${user2.level}, ${user2.completedTasksCount} tasks completed, ${user2.overallProgress}% progress`);

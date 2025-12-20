@@ -56,3 +56,20 @@ export const getUserDashboard = async (req, res) => {
         return res.status(500).json({ error: 'failed to fetch user dashboard data' });
     }
   }
+
+export const updateProfile = async (req, res) => {
+  const userId = req.params.id;
+  const { username, email, avatar } = req.body;
+  try {
+    const updatedUser = await prisma.user.update({
+      where: { id: userId },
+      data: { username, email, avatar },
+    });
+    return res.status(200).json({ updatedUser });
+  }
+  catch (err) {
+      console.error('updateProfile error', err);
+      return res.status(500).json({ error: 'failed to update profile' });
+  }
+}
+

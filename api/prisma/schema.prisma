@@ -90,6 +90,8 @@ model Course {
   instructor String   @default("")
   credits   Int      @default(3)
   totalMaterials Int  @default(0)
+  prerequisites String[] @default([]) // course codes that must be completed before enrollment
+  semester  String   @default("Fall") // Fall or Spring
 }
 
 model Material {
