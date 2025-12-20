@@ -6,14 +6,14 @@ import userData from "../lib/userData.json"
 
 
 export default function MyProgress() {
-  const user = userData;
+  const user = userData.users[0];
   let tasksCompleted = 0;
-  for (const task of user.MyTasks) {
+  for (const task of user.tasks) {
     tasksCompleted += task.isCompleted ? 1 : 0;
   }
   const level = user.level || 0;
-  const courses = user.userCourses || [];
-  const tasks = user.MyTasks || [];
+  const courses = user.enrolledCourses || [];
+  const tasks = user.tasks || [];
   return (
     <div className="leading-10 font-sans">
       <h1 className="font-bold text-2xl text-text-dark">My Progress</h1>
@@ -32,7 +32,7 @@ export default function MyProgress() {
         />
         <MyProgressHeading
           title="Tasks Completed"
-          subtitle={`${tasksCompleted}/${user.MyTasks.length}`}
+          subtitle={`${tasksCompleted}/${user.tasks.length}`}
           description="This semester"
           icon={
             <div className="bg-green-500/20 p-2 rounded-lg text-green-400">
@@ -52,7 +52,7 @@ export default function MyProgress() {
         />
         <MyProgressHeading
           title="Pending Tasks"
-          subtitle={`${user.MyTasks.length - tasksCompleted} tasks`}
+          subtitle={`${user.tasks.length - tasksCompleted} tasks`}
           description="Due soon"
           icon={
             <div className="bg-red-500/20 p-2 rounded-lg text-red-400">
