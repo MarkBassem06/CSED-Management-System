@@ -18,6 +18,7 @@ async function main() {
   await prisma.references.deleteMany({});
   await prisma.user.deleteMany({});
   await prisma.course.deleteMany({});
+  await prisma.level.deleteMany({});
   console.log('✅ Cleared existing data');
 
   // Hash passwords
@@ -55,6 +56,17 @@ async function main() {
   });
 
   console.log('✅ Created 2 users');
+
+  // Create Academic Levels
+  await prisma.level.createMany({
+    data: [
+      { level: 1, title: 'Foundation Year' },
+      { level: 2, title: 'Intermediate Level' },
+      { level: 3, title: 'Advanced Level' },
+      { level: 4, title: 'Specialization Year' }
+    ]
+  });
+  console.log('✅ Created 4 academic levels');
 
   // Academic Levels with all courses across 4 years
   const academicLevels = [
