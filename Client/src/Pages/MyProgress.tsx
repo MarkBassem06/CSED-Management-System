@@ -2,7 +2,7 @@ import MyProgressHeading from "../components/MyProgressHeading"
 import MyProgressCourse from "../components/MyProgressCourses"
 import MyProgressUpcomingDeadlines from "../components/MyProgressUpcomingDeadlines"
 import { TrendingUp, CheckCircle2, CalendarDays, Clock } from "lucide-react"
-import userData from "../lib/userData.json"
+import userData from "../lib/user-data.json"
 
 
 export default function MyProgress() {
@@ -72,7 +72,7 @@ export default function MyProgress() {
             ))}
           </div>
         </div>
-        <div className="bg-surface-dark rounded-xl border-2 border-border-dark p-6 flex-2">
+        <div className="bg-surface-dark rounded-xl border-2 border-border-dark p-6 flex-2 h-3/5">
           <div className="flex flex-row justify-start gap-2 items-center">
             <Clock size={20} />
             <h2 className="font-semibold text-xl text-text-dark">Upcoming Deadlines</h2>
