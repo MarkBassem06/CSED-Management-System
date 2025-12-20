@@ -62,7 +62,7 @@ model UserCourse {
   course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
   courseId  String   @db.ObjectId
   isCompleted Boolean @default(false)
-  progress    Int     @default(0) // percentage or number of completed tasks
+  progress    Int     @default(0)   // percentage or number of completed tasks
   enrolledAt  DateTime @default(now())
   completedAt DateTime?
   @@unique([userId, courseId]) // prevent duplicate enrollments
@@ -85,6 +85,7 @@ model Course {
   sheets    Sheets[]
   references References[]
   level     Int      @default(1)
+  levelInfo Level?   @relation(fields: [level], references: [level])
   totalTasks Int      @default(0)
   code      String    @default("")
   instructor String   @default("")
@@ -159,4 +160,12 @@ model References{
   referenceurl       String
   course   Course  @relation(fields: [courseIDs], references: [id])
   courseIDs String  @db.ObjectId
+}
+
+model Level {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  level     Int      @unique
+  title     String   @unique
+  courses   Course[]
+  createdAt DateTime @default(now())
 }

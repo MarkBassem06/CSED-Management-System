@@ -18,6 +18,7 @@ async function main() {
   await prisma.references.deleteMany({});
   await prisma.user.deleteMany({});
   await prisma.course.deleteMany({});
+  await prisma.level.deleteMany({});
   console.log('✅ Cleared existing data');
 
   // Hash passwords
