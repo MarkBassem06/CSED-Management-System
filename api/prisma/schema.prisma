@@ -62,7 +62,7 @@ model UserCourse {
   course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
   courseId  String   @db.ObjectId
   isCompleted Boolean @default(false)
-  progress    Int     @default(0) // percentage or number of completed tasks
+  progress    Int     @default(0)   // percentage or number of completed tasks
   enrolledAt  DateTime @default(now())
   completedAt DateTime?
   @@unique([userId, courseId]) // prevent duplicate enrollments
