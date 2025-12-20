@@ -2,18 +2,18 @@ import MyProgressHeading from "../components/MyProgressHeading"
 import MyProgressCourse from "../components/MyProgressCourses"
 import MyProgressUpcomingDeadlines from "../components/MyProgressUpcomingDeadlines"
 import { TrendingUp, CheckCircle2, CalendarDays, Clock } from "lucide-react"
-import userData from "../lib/userData.json"
+import userData from "../lib/user-data.json"
 
 
 export default function MyProgress() {
-  const user = userData;
+  const user = userData.users[0];
   let tasksCompleted = 0;
-  for (const task of user.MyTasks) {
+  for (const task of user.tasks) {
     tasksCompleted += task.isCompleted ? 1 : 0;
   }
   const level = user.level || 0;
-  const courses = user.userCourses || [];
-  const tasks = user.MyTasks || [];
+  const courses = user.enrolledCourses || [];
+  const tasks = user.tasks || [];
   return (
     <div className="leading-10 font-sans">
       <h1 className="font-bold text-2xl text-text-dark">My Progress</h1>
@@ -32,7 +32,7 @@ export default function MyProgress() {
         />
         <MyProgressHeading
           title="Tasks Completed"
-          subtitle={`${tasksCompleted}/${user.MyTasks.length}`}
+          subtitle={`${tasksCompleted}/${user.tasks.length}`}
           description="This semester"
           icon={
             <div className="bg-green-500/20 p-2 rounded-lg text-green-400">
@@ -52,7 +52,7 @@ export default function MyProgress() {
         />
         <MyProgressHeading
           title="Pending Tasks"
-          subtitle={`${user.MyTasks.length - tasksCompleted} tasks`}
+          subtitle={`${user.tasks.length - tasksCompleted} tasks`}
           description="Due soon"
           icon={
             <div className="bg-red-500/20 p-2 rounded-lg text-red-400">
@@ -72,7 +72,7 @@ export default function MyProgress() {
             ))}
           </div>
         </div>
-        <div className="bg-surface-dark rounded-xl border-2 border-border-dark p-6 flex-2">
+        <div className="bg-surface-dark rounded-xl border-2 border-border-dark p-6 flex-2 h-3/5">
           <div className="flex flex-row justify-start gap-2 items-center">
             <Clock size={20} />
             <h2 className="font-semibold text-xl text-text-dark">Upcoming Deadlines</h2>

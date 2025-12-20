@@ -4,7 +4,6 @@ export interface MyProgressHeadingProps {
     title: string;
     subtitle: string;
     description: string;
-    // 1. Add the icon prop (optional, so it doesn't break existing usage)
     icon?: ReactNode;
 }
 

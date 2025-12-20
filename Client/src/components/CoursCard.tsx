@@ -5,75 +5,76 @@ interface CoursCardProps {
   description: string;
   code: string;
   level: number;
-  iscompleted: boolean;
-
-  numberOfMaterials: number;
-  finishedMaterials: number;
+  progressPercentage: number;
+  isCompleted: boolean;
+  totalMaterials: number;
+  finishedMaterials: number; // Added to calculate exact counts based on your DB logic if needed
 }
 
 export default function CoursCard(props: CoursCardProps) {
-    const progress = props.numberOfMaterials > 0    ? (props.finishedMaterials / props.numberOfMaterials) * 100 : 0;
   return (
-
-   <div 
+    <div 
       className="
-        relative flex flex-col items-start p-4 rounded-2xl border-2 w-full
-        
-        bg-[var(--color-surface-dark)]
-        border-[var(--color-border-dark)] 
-        
-        hover:scale-105 
-        hover:border-[var(--color-primary-dark)] 
+        relative flex flex-col items-start p-6 rounded-2xl border-2 w-full h-full
+        bg-[var(--surface-dark)]
+        border-[var(--border-dark)] 
+        group
+        hover:scale-[1.02] 
+        hover:border-[var(--primary-dark)] 
         transition-all duration-300 ease-in-out
-        
-        hover:shadow-lg hover:shadow-violet-900/20
+        hover:shadow-xl hover:shadow-violet-900/10
       "
     >
-        <div className="w-12 h-12 mb-4 bg-[#2A2A3C] border border-[#3A3A55] rounded-xl flex items-center justify-center">
-            <i className="fa-solid fa-book-open fa-xl" style={{ color: "#A78BFA" }}></i>
+        {/* Header: Icon and Badge */}
+        <div className="flex justify-between w-full mb-4">
+            <div className="w-12 h-12 bg-[#2A2A3C] border border-[#3A3A55] rounded-xl flex items-center justify-center group-hover:bg-violet-900/20 transition-colors">
+                <i className="fa-solid fa-book-open text-xl text-[#A78BFA]"></i>
+            </div>
+
+            {props.isCompleted ? (
+                 <span className="h-fit px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold rounded-lg">
+                   Completed
+                 </span>
+            ) : props.progressPercentage > 0 ? (
+                <span className="h-fit px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-semibold rounded-lg">
+                   In Progress
+                 </span>
+            ) : null}
         </div>
 
-        {props.iscompleted && (
-          <p className="absolute top-0 right-0 mb-4  bg-green-500 text-white text-xs font-semibold  rounded-lg p-2 m-6 mx-3">
-           Completed
-          </p>
-        )}
-        {(props.finishedMaterials>0)&&!props.iscompleted && (
-          <p className="absolute top-0 right-0 mb-4  bg-[var(--color-warning)] text-[var(--color-text-dark)] text-xs font-semibold  rounded-lg p-2 m-6 mx-3">
-           In Progress
-          </p>
-        )}
-
-        <h3 className="text-lg font-semibold text-[var(--color-primary-dark)]">
-            {props.title} 
+        {/* Title & Code */}
+        <h3 className="text-xl font-bold text-[var(--text-dark)] mb-1 group-hover:text-[var(--primary-dark)] transition-colors">
+            {props.title}
         </h3>
         
-        <p className="text-sm text-[#8F9EB3] mt-1">
+        <p className="text-sm font-medium text-[var(--primary-dark)] mb-3">
             {props.code} • Level {props.level}
         </p>
 
-        <p className='p-5 m-4 pl-0  ml-0 pr-0 mr-0 text-[var(--color-text-muted-dark)]'>
+        {/* Description */}
+        <p className="text-sm text-[var(--text-muted-dark)] mb-6 line-clamp-3 leading-relaxed">
             {props.description}
         </p>
 
-        <div className="w-full mt-auto"> 
-            <div className="flex justify-between text-xs text-[#8F9EB3] mb-1">
+        {/* Footer: Progress Bar */}
+        <div className="w-full mt-auto pt-4 border-t border-[var(--border-dark)]"> 
+            <div className="flex justify-between text-xs font-medium text-[var(--text-muted-dark)] mb-2">
                 <span>Progress</span>
-                <span>{props.finishedMaterials}/{props.numberOfMaterials}</span>
+                {/* Calculate materials based on percentage roughly, or pass exact data if available */}
+                <span className="text-[var(--text-dark)]">
+                    {Math.round((props.progressPercentage / 100) * props.totalMaterials)} / {props.totalMaterials} Materials
+                </span>
             </div>
             
-            {/*  (Background) */}
+            {/* Progress Bar Background */}
             <div className="w-full bg-[#2A2A3C] rounded-full h-2 overflow-hidden">
-                {/*  (Foreground) */}
+                {/* Progress Bar Foreground */}
                 <div 
-                    className="bg-[#A78BFA] h-2 rounded-full transition-all duration-500 ease-out" 
-                    style={{ width: `${progress}%` }}
+                    className={`h-full rounded-full transition-all duration-700 ease-out ${props.isCompleted ? 'bg-emerald-500' : 'bg-[var(--primary-dark)]'}`}
+                    style={{ width: `${props.progressPercentage}%` }}
                 ></div>
             </div>
         </div>
-
-
-
     </div>
   )
 }
