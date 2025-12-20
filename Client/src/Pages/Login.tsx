@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import apiRequest from '../apiRequest/apiRequest.js';
+
 
 // Login component: renders the auth form and handles user sign-in
 function Login() {
@@ -19,11 +21,11 @@ function Login() {
 
     // call backend to authenticate user credentials
     try {
-      // const res = await apiRequest.post("/auth/login", {
-      //   username,
-      //   password,
-      // });
-      console.log("login attempt:", { username, password });
+      const res = await apiRequest.post("/auth/login", {
+        username,
+        password,
+      });
+      console.log("login attempt:", res.data);
       // set the authenticated user in global context
       // updateUser(res.data.user);
       navigate("/");

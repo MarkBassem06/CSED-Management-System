@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
-    "nodemon": "^3.1.10",
+    "nodemon": "^3.1.11",
     "prisma": "^6.19.0"
   }
 }

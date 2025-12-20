@@ -1,727 +1,4138 @@
 {
-  "id": "692e07f55ed4eb7ec4d4321c",
-  "username": "seed_user",
-  "email": "seed.user@example.com",
-  "password": "$2b$10$7miqTvy0LwNu0VcvuLiwm.iH3Xq/ZY6SgO7PMtlQN7DWXfti7i93a",
-  "avatar": null,
-  "createdAt": "2025-12-01T21:26:12.679Z",
-  "isAdmin": false,
-  "level": 0,
-  "timetable": [],
-  "streak": 0,
-  "stackFinishedTasks": [
-    "692e08025ed4eb7ec4d43247",
-    "692e08055ed4eb7ec4d43250",
-    "692e08055ed4eb7ec4d43252",
-    "692e08065ed4eb7ec4d43254",
-    "692e08065ed4eb7ec4d43255",
-    "692e08095ed4eb7ec4d4325d",
-    "692e080a5ed4eb7ec4d43260"
-  ],
-  "MyTasks": [
+  "metadata": {
+    "exportDate": "2025-12-20T01:56:18.364Z",
+    "description": "CSED Management System - Complete Database Export",
+    "totalUsers": 2,
+    "totalCourses": 31,
+    "totalTasks": 155,
+    "totalLectures": 37,
+    "totalLabs": 23,
+    "totalSheets": 20,
+    "totalExams": 12,
+    "totalAnnouncements": 8,
+    "totalReferences": 12,
+    "totalEnrollments": 13,
+    "totalTaskAssignments": 64
+  },
+  "academicLevels": [
     {
-      "id": "692e08025ed4eb7ec4d43247",
-      "title": "Seed Course 1 - Task 1",
-      "description": "Description for Seed Course 1 - Task 1",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07f65ed4eb7ec4d4321f",
-      "createdAt": "2025-12-01T21:26:26.615Z",
-      "isCompleted": true,
-      "deadline": "2025-12-05T23:59:59.000Z"
+      "level": 1,
+      "title": "Foundation Year",
+      "description": "Introduction to core engineering and programming concepts",
+      "totalCredits": 28,
+      "courses": [
+        {
+          "code": "CSE101",
+          "name": "Introduction to Programming"
+        },
+        {
+          "code": "CSE102",
+          "name": "Digital Logic Design"
+        },
+        {
+          "code": "MATH101",
+          "name": "Calculus I"
+        },
+        {
+          "code": "PHYS101",
+          "name": "Physics I"
+        },
+        {
+          "code": "ENG101",
+          "name": "English Communication"
+        },
+        {
+          "code": "CSE103",
+          "name": "Computer Organization"
+        },
+        {
+          "code": "MATH102",
+          "name": "Linear Algebra"
+        },
+        {
+          "code": "HUM101",
+          "name": "Engineering Ethics"
+        }
+      ]
     },
     {
-      "id": "692e08025ed4eb7ec4d43248",
-      "title": "Seed Course 1 - Task 2",
-      "description": "Description for Seed Course 1 - Task 2",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07f65ed4eb7ec4d43220",
-      "createdAt": "2025-12-01T21:26:26.902Z",
-      "isCompleted": false,
-      "deadline": "2025-12-08T23:59:59.000Z"
+      "level": 2,
+      "title": "Intermediate Level",
+      "description": "Building on fundamentals with data structures and software engineering",
+      "totalCredits": 26,
+      "courses": [
+        {
+          "code": "CSE201",
+          "name": "Data Structures"
+        },
+        {
+          "code": "CSE202",
+          "name": "Object-Oriented Programming"
+        },
+        {
+          "code": "CSE203",
+          "name": "Algorithms"
+        },
+        {
+          "code": "CSE204",
+          "name": "Discrete Mathematics"
+        },
+        {
+          "code": "MATH201",
+          "name": "Probability & Statistics"
+        },
+        {
+          "code": "CSE205",
+          "name": "Web Development"
+        },
+        {
+          "code": "ENG201",
+          "name": "Technical Writing"
+        },
+        {
+          "code": "PHYS201",
+          "name": "Electronics"
+        }
+      ]
     },
     {
-      "id": "692e08035ed4eb7ec4d43249",
-      "title": "Seed Course 1 - Task 3",
-      "description": "Description for Seed Course 1 - Task 3",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07f65ed4eb7ec4d43221",
-      "createdAt": "2025-12-01T21:26:27.208Z",
-      "isCompleted": false,
-      "deadline": "2025-12-10T23:59:59.000Z"
+      "level": 3,
+      "title": "Advanced Level",
+      "description": "Advanced topics in systems, databases, and networks",
+      "totalCredits": 28,
+      "courses": [
+        {
+          "code": "CSE301",
+          "name": "Computer Architecture"
+        },
+        {
+          "code": "CSE302",
+          "name": "Operating Systems"
+        },
+        {
+          "code": "CSE303",
+          "name": "Database Systems"
+        },
+        {
+          "code": "CSE304",
+          "name": "Computer Networks"
+        },
+        {
+          "code": "CSE305",
+          "name": "Software Engineering"
+        },
+        {
+          "code": "CSE306",
+          "name": "Theory of Computation"
+        },
+        {
+          "code": "MATH301",
+          "name": "Numerical Analysis"
+        }
+      ]
     },
     {
-      "id": "692e08035ed4eb7ec4d4324a",
-      "title": "Seed Course 1 - Task 4",
-      "description": "Description for Seed Course 1 - Task 4",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07f75ed4eb7ec4d43222",
-      "createdAt": "2025-12-01T21:26:27.490Z",
-      "isCompleted": false,
-      "deadline": "2025-12-12T23:59:59.000Z"
-    },
-    {
-      "id": "692e08035ed4eb7ec4d4324b",
-      "title": "Seed Course 1 - Task 5",
-      "description": "Description for Seed Course 1 - Task 5",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07f75ed4eb7ec4d43223",
-      "createdAt": "2025-12-01T21:26:27.758Z",
-      "isCompleted": false,
-      "deadline": "2025-12-15T23:59:59.000Z"
-    },
-    {
-      "id": "692e08045ed4eb7ec4d4324c",
-      "title": "Seed Course 1 - Task 6",
-      "description": "Description for Seed Course 1 - Task 6",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07f75ed4eb7ec4d43224",
-      "createdAt": "2025-12-01T21:26:28.038Z",
-      "isCompleted": false,
-      "deadline": "2025-12-18T23:59:59.000Z"
-    },
-    {
-      "id": "692e08045ed4eb7ec4d4324d",
-      "title": "Seed Course 2 - Task 1",
-      "description": "Description for Seed Course 2 - Task 1",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07f85ed4eb7ec4d43227",
-      "createdAt": "2025-12-01T21:26:28.321Z",
-      "isCompleted": false,
-      "deadline": "2025-12-20T23:59:59.000Z"
-    },
-    {
-      "id": "692e08045ed4eb7ec4d4324e",
-      "title": "Seed Course 2 - Task 2",
-      "description": "Description for Seed Course 2 - Task 2",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07f95ed4eb7ec4d43228",
-      "createdAt": "2025-12-01T21:26:28.592Z",
-      "isCompleted": false,
-      "deadline": "2025-12-22T23:59:59.000Z"
-    },
-    {
-      "id": "692e08045ed4eb7ec4d4324f",
-      "title": "Seed Course 2 - Task 3",
-      "description": "Description for Seed Course 2 - Task 3",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07f95ed4eb7ec4d43229",
-      "createdAt": "2025-12-01T21:26:28.863Z",
-      "isCompleted": false,
-      "deadline": "2025-12-25T23:59:59.000Z"
-    },
-    {
-      "id": "692e08055ed4eb7ec4d43250",
-      "title": "Seed Course 2 - Task 4",
-      "description": "Description for Seed Course 2 - Task 4",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07f95ed4eb7ec4d4322a",
-      "createdAt": "2025-12-01T21:26:29.139Z",
-      "isCompleted": true,
-      "deadline": "2025-12-28T23:59:59.000Z"
-    },
-    {
-      "id": "692e08055ed4eb7ec4d43251",
-      "title": "Seed Course 2 - Task 5",
-      "description": "Description for Seed Course 2 - Task 5",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fa5ed4eb7ec4d4322b",
-      "createdAt": "2025-12-01T21:26:29.411Z",
-      "isCompleted": false,
-      "deadline": "2026-01-02T23:59:59.000Z"
-    },
-    {
-      "id": "692e08055ed4eb7ec4d43252",
-      "title": "Seed Course 2 - Task 6",
-      "description": "Description for Seed Course 2 - Task 6",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fb5ed4eb7ec4d4322c",
-      "createdAt": "2025-12-01T21:26:29.679Z",
-      "isCompleted": true,
-      "deadline": "2026-01-05T23:59:59.000Z"
-    },
-    {
-      "id": "692e08065ed4eb7ec4d43253",
-      "title": "Seed Course 3 - Task 1",
-      "description": "Description for Seed Course 3 - Task 1",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fb5ed4eb7ec4d4322f",
-      "createdAt": "2025-12-01T21:26:29.999Z",
-      "isCompleted": false,
-      "deadline": "2026-01-08T23:59:59.000Z"
-    },
-    {
-      "id": "692e08065ed4eb7ec4d43254",
-      "title": "Seed Course 3 - Task 2",
-      "description": "Description for Seed Course 3 - Task 2",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fc5ed4eb7ec4d43230",
-      "createdAt": "2025-12-01T21:26:30.273Z",
-      "isCompleted": true,
-      "deadline": "2026-01-10T23:59:59.000Z"
-    },
-    {
-      "id": "692e08065ed4eb7ec4d43255",
-      "title": "Seed Course 3 - Task 3",
-      "description": "Description for Seed Course 3 - Task 3",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fc5ed4eb7ec4d43231",
-      "createdAt": "2025-12-01T21:26:30.551Z",
-      "isCompleted": true,
-      "deadline": "2026-01-12T23:59:59.000Z"
-    },
-    {
-      "id": "692e08065ed4eb7ec4d43256",
-      "title": "Seed Course 3 - Task 4",
-      "description": "Description for Seed Course 3 - Task 4",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fc5ed4eb7ec4d43232",
-      "createdAt": "2025-12-01T21:26:30.825Z",
-      "isCompleted": false,
-      "deadline": "2026-01-15T23:59:59.000Z"
-    },
-    {
-      "id": "692e08075ed4eb7ec4d43257",
-      "title": "Seed Course 4 - Task 1",
-      "description": "Description for Seed Course 4 - Task 1",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fd5ed4eb7ec4d43235",
-      "createdAt": "2025-12-01T21:26:31.096Z",
-      "isCompleted": false,
-      "deadline": "2026-01-18T23:59:59.000Z"
-    },
-    {
-      "id": "692e08075ed4eb7ec4d43258",
-      "title": "Seed Course 4 - Task 2",
-      "description": "Description for Seed Course 4 - Task 2",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fd5ed4eb7ec4d43236",
-      "createdAt": "2025-12-01T21:26:31.367Z",
-      "isCompleted": false,
-      "deadline": "2026-01-20T23:59:59.000Z"
-    },
-    {
-      "id": "692e08075ed4eb7ec4d43259",
-      "title": "Seed Course 4 - Task 3",
-      "description": "Description for Seed Course 4 - Task 3",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fd5ed4eb7ec4d43237",
-      "createdAt": "2025-12-01T21:26:31.661Z",
-      "isCompleted": false,
-      "deadline": "2026-01-22T23:59:59.000Z"
-    },
-    {
-      "id": "692e08085ed4eb7ec4d4325a",
-      "title": "Seed Course 4 - Task 4",
-      "description": "Description for Seed Course 4 - Task 4",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fe5ed4eb7ec4d43238",
-      "createdAt": "2025-12-01T21:26:31.945Z",
-      "isCompleted": false,
-      "deadline": "2026-01-25T23:59:59.000Z"
-    },
-    {
-      "id": "692e08085ed4eb7ec4d4325b",
-      "title": "Seed Course 4 - Task 5",
-      "description": "Description for Seed Course 4 - Task 5",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fe5ed4eb7ec4d43239",
-      "createdAt": "2025-12-01T21:26:32.570Z",
-      "isCompleted": false,
-      "deadline": "2026-01-28T23:59:59.000Z"
-    },
-    {
-      "id": "692e08095ed4eb7ec4d4325c",
-      "title": "Seed Course 4 - Task 6",
-      "description": "Description for Seed Course 4 - Task 6",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07fe5ed4eb7ec4d4323a",
-      "createdAt": "2025-12-01T21:26:33.153Z",
-      "isCompleted": false,
-      "deadline": "2026-02-01T23:59:59.000Z"
-    },
-    {
-      "id": "692e08095ed4eb7ec4d4325d",
-      "title": "Seed Course 5 - Task 1",
-      "description": "Description for Seed Course 5 - Task 1",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07ff5ed4eb7ec4d4323d",
-      "createdAt": "2025-12-01T21:26:33.753Z",
-      "isCompleted": true,
-      "deadline": "2026-02-03T23:59:59.000Z"
-    },
-    {
-      "id": "692e080a5ed4eb7ec4d4325e",
-      "title": "Seed Course 5 - Task 2",
-      "description": "Description for Seed Course 5 - Task 2",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07ff5ed4eb7ec4d4323e",
-      "createdAt": "2025-12-01T21:26:34.030Z",
-      "isCompleted": false,
-      "deadline": "2026-02-05T23:59:59.000Z"
-    },
-    {
-      "id": "692e080a5ed4eb7ec4d4325f",
-      "title": "Seed Course 5 - Task 3",
-      "description": "Description for Seed Course 5 - Task 3",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e07ff5ed4eb7ec4d4323f",
-      "createdAt": "2025-12-01T21:26:34.316Z",
-      "isCompleted": false,
-      "deadline": "2026-02-08T23:59:59.000Z"
-    },
-    {
-      "id": "692e080a5ed4eb7ec4d43260",
-      "title": "Seed Course 5 - Task 4",
-      "description": "Description for Seed Course 5 - Task 4",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e08005ed4eb7ec4d43240",
-      "createdAt": "2025-12-01T21:26:34.672Z",
-      "isCompleted": true,
-      "deadline": "2026-02-10T23:59:59.000Z"
-    },
-    {
-      "id": "692e080b5ed4eb7ec4d43261",
-      "title": "Seed Course 6 - Task 1",
-      "description": "Description for Seed Course 6 - Task 1",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e08005ed4eb7ec4d43243",
-      "createdAt": "2025-12-01T21:26:34.980Z",
-      "isCompleted": false,
-      "deadline": "2026-02-12T23:59:59.000Z"
-    },
-    {
-      "id": "692e080b5ed4eb7ec4d43262",
-      "title": "Seed Course 6 - Task 2",
-      "description": "Description for Seed Course 6 - Task 2",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e08015ed4eb7ec4d43244",
-      "createdAt": "2025-12-01T21:26:35.257Z",
-      "isCompleted": false,
-      "deadline": "2026-02-15T23:59:59.000Z"
-    },
-    {
-      "id": "692e080b5ed4eb7ec4d43263",
-      "title": "Seed Course 6 - Task 3",
-      "description": "Description for Seed Course 6 - Task 3",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e08015ed4eb7ec4d43245",
-      "createdAt": "2025-12-01T21:26:35.546Z",
-      "isCompleted": false,
-      "deadline": "2026-02-18T23:59:59.000Z"
-    },
-    {
-      "id": "692e080c5ed4eb7ec4d43264",
-      "title": "Seed Course 6 - Task 4",
-      "description": "Description for Seed Course 6 - Task 4",
-      "userID": "692e07f55ed4eb7ec4d4321c",
-      "taskId": "692e08025ed4eb7ec4d43246",
-      "createdAt": "2025-12-01T21:26:36.123Z",
-      "isCompleted": false,
-      "deadline": "2026-02-20T23:59:59.000Z"
+      "level": 4,
+      "title": "Specialization Year",
+      "description": "Advanced specialization courses and graduation project",
+      "totalCredits": 30,
+      "courses": [
+        {
+          "code": "CSE401",
+          "name": "Artificial Intelligence"
+        },
+        {
+          "code": "CSE402",
+          "name": "Compiler Design"
+        },
+        {
+          "code": "CSE403",
+          "name": "Machine Learning"
+        },
+        {
+          "code": "CSE404",
+          "name": "Cybersecurity"
+        },
+        {
+          "code": "CSE405",
+          "name": "Cloud Computing"
+        },
+        {
+          "code": "CSE406",
+          "name": "IoT Systems"
+        },
+        {
+          "code": "CSE499",
+          "name": "Graduation Project"
+        },
+        {
+          "code": "MGMT401",
+          "name": "Project Management"
+        }
+      ]
     }
   ],
-  "userCourses": [
+  "users": [
     {
-      "id": "692e07f55ed4eb7ec4d4321e",
-      "userId": "692e07f55ed4eb7ec4d4321c",
-      "courseId": "692e07f55ed4eb7ec4d4321d",
-      "isCompleted": false,
-      "progress": 62,
-      "enrolledAt": "2025-12-01T21:26:13.867Z",
-      "completedAt": null,
-      "course": {
-        "id": "692e07f55ed4eb7ec4d4321d",
-        "title": "Seed Course 1",
-        "description": "This is the description for Seed Course 1",
-        "createdAt": "2025-12-01T21:26:13.666Z",
-        "comments": [],
-        "materialIDs": [],
-        "level": 0,
-        "totalTasks": 10,
-        "code": "",
-        "tasks": [
-          {
-            "id": "692e07f65ed4eb7ec4d4321f",
-            "title": "Seed Course 1 - Task 1",
-            "description": "Description for Seed Course 1 - Task 1",
-            "courseID": "692e07f55ed4eb7ec4d4321d",
-            "createdAt": "2025-12-01T21:26:14.091Z",
-            "isCompleted": false,
-            "deadline": "2025-12-05T23:59:59.000Z"
-          },
-          {
-            "id": "692e07f65ed4eb7ec4d43220",
-            "title": "Seed Course 1 - Task 2",
-            "description": "Description for Seed Course 1 - Task 2",
-            "courseID": "692e07f55ed4eb7ec4d4321d",
-            "createdAt": "2025-12-01T21:26:14.441Z",
-            "isCompleted": false,
-            "deadline": "2025-12-08T23:59:59.000Z"
-          },
-          {
-            "id": "692e07f65ed4eb7ec4d43221",
-            "title": "Seed Course 1 - Task 3",
-            "description": "Description for Seed Course 1 - Task 3",
-            "courseID": "692e07f55ed4eb7ec4d4321d",
-            "createdAt": "2025-12-01T21:26:14.709Z",
-            "isCompleted": false,
-            "deadline": "2025-12-10T23:59:59.000Z"
-          },
-          {
-            "id": "692e07f75ed4eb7ec4d43222",
-            "title": "Seed Course 1 - Task 4",
-            "description": "Description for Seed Course 1 - Task 4",
-            "courseID": "692e07f55ed4eb7ec4d4321d",
-            "createdAt": "2025-12-01T21:26:14.995Z",
-            "isCompleted": false,
-            "deadline": "2025-12-12T23:59:59.000Z"
-          },
-          {
-            "id": "692e07f75ed4eb7ec4d43223",
-            "title": "Seed Course 1 - Task 5",
-            "description": "Description for Seed Course 1 - Task 5",
-            "courseID": "692e07f55ed4eb7ec4d4321d",
-            "createdAt": "2025-12-01T21:26:15.340Z",
-            "isCompleted": false,
-            "deadline": "2025-12-15T23:59:59.000Z"
-          },
-          {
-            "id": "692e07f75ed4eb7ec4d43224",
-            "title": "Seed Course 1 - Task 6",
-            "description": "Description for Seed Course 1 - Task 6",
-            "courseID": "692e07f55ed4eb7ec4d4321d",
-            "createdAt": "2025-12-01T21:26:15.675Z",
-            "isCompleted": false,
-            "deadline": "2025-12-18T23:59:59.000Z"
-          }
-        ]
-      }
+      "id": "694600e8314518c73d213337",
+      "username": "ahmed_student",
+      "email": "ahmed@student.edu",
+      "password": "$2b$10$vqmqJn3voVbB54ZE.gwhb.a47fr9KIlB2d1MZWTH3u6Sas/M4s4xq",
+      "avatar": "https://i.pravatar.cc/150?img=12",
+      "level": 3,
+      "currentLevelName": "Computer Engineering",
+      "overallProgress": 68,
+      "streak": 12,
+      "completedTasksCount": 42,
+      "totalCreditsEarned": 59,
+      "isAdmin": false,
+      "createdAt": "2025-12-20T01:50:32.056Z",
+      "enrolledCourses": [
+        {
+          "courseId": "694600ee314518c73d213341",
+          "courseCode": "CSE201",
+          "courseName": "Data Structures",
+          "progress": 100,
+          "isCompleted": true,
+          "enrolledAt": "2025-12-20T01:53:08.447Z",
+          "completedAt": "2025-06-15T00:00:00.000Z"
+        },
+        {
+          "courseId": "694600ef314518c73d213342",
+          "courseCode": "CSE202",
+          "courseName": "Object-Oriented Programming",
+          "progress": 100,
+          "isCompleted": true,
+          "enrolledAt": "2025-12-20T01:53:08.657Z",
+          "completedAt": "2025-07-20T00:00:00.000Z"
+        },
+        {
+          "courseId": "694600f1314518c73d213349",
+          "courseCode": "CSE301",
+          "courseName": "Computer Architecture",
+          "progress": 80,
+          "isCompleted": false,
+          "enrolledAt": "2025-12-20T01:53:08.992Z",
+          "completedAt": null
+        },
+        {
+          "courseId": "694600f1314518c73d21334a",
+          "courseCode": "CSE302",
+          "courseName": "Operating Systems",
+          "progress": 64,
+          "isCompleted": false,
+          "enrolledAt": "2025-12-20T01:53:09.192Z",
+          "completedAt": null
+        },
+        {
+          "courseId": "694600f2314518c73d21334b",
+          "courseCode": "CSE303",
+          "courseName": "Database Systems",
+          "progress": 75,
+          "isCompleted": false,
+          "enrolledAt": "2025-12-20T01:53:09.391Z",
+          "completedAt": null
+        },
+        {
+          "courseId": "694600f2314518c73d21334c",
+          "courseCode": "CSE304",
+          "courseName": "Computer Networks",
+          "progress": 67,
+          "isCompleted": false,
+          "enrolledAt": "2025-12-20T01:53:09.622Z",
+          "completedAt": null
+        }
+      ],
+      "tasks": [
+        {
+          "taskMapId": "69460187314518c73d213470",
+          "taskDataId": "69460107314518c73d213381",
+          "taskTitle": "CSE201 - Lab 1",
+          "courseCode": "CSE201",
+          "isCompleted": true,
+          "deadline": "2025-12-25T01:51:03.752Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460187314518c73d213471",
+          "taskDataId": "6946010a314518c73d213382",
+          "taskTitle": "CSE201 - Assignment 1",
+          "courseCode": "CSE201",
+          "isCompleted": false,
+          "deadline": "2025-12-30T01:51:06.882Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460187314518c73d213472",
+          "taskDataId": "69460111314518c73d213383",
+          "taskTitle": "CSE201 - Quiz 1",
+          "courseCode": "CSE201",
+          "isCompleted": true,
+          "deadline": "2025-12-27T01:51:13.741Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460187314518c73d213473",
+          "taskDataId": "69460119314518c73d213384",
+          "taskTitle": "CSE201 - Lab 2",
+          "courseCode": "CSE201",
+          "isCompleted": true,
+          "deadline": "2026-01-01T01:51:21.762Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460188314518c73d213474",
+          "taskDataId": "6946011f314518c73d213385",
+          "taskTitle": "CSE201 - Project Milestone",
+          "courseCode": "CSE201",
+          "isCompleted": false,
+          "deadline": "2026-01-07T01:51:27.397Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460188314518c73d213475",
+          "taskDataId": "69460120314518c73d213386",
+          "taskTitle": "CSE202 - Lab 1",
+          "courseCode": "CSE202",
+          "isCompleted": true,
+          "deadline": "2025-12-25T01:51:28.721Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460188314518c73d213476",
+          "taskDataId": "69460121314518c73d213387",
+          "taskTitle": "CSE202 - Assignment 1",
+          "courseCode": "CSE202",
+          "isCompleted": true,
+          "deadline": "2025-12-30T01:51:29.642Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460188314518c73d213477",
+          "taskDataId": "69460122314518c73d213388",
+          "taskTitle": "CSE202 - Quiz 1",
+          "courseCode": "CSE202",
+          "isCompleted": true,
+          "deadline": "2025-12-27T01:51:30.640Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460188314518c73d213478",
+          "taskDataId": "69460124314518c73d213389",
+          "taskTitle": "CSE202 - Lab 2",
+          "courseCode": "CSE202",
+          "isCompleted": true,
+          "deadline": "2026-01-01T01:51:32.223Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460189314518c73d213479",
+          "taskDataId": "6946013b314518c73d2133aa",
+          "taskTitle": "CSE301 - Lab 1",
+          "courseCode": "CSE301",
+          "isCompleted": true,
+          "deadline": "2025-12-25T01:51:55.181Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460189314518c73d21347a",
+          "taskDataId": "6946013b314518c73d2133ab",
+          "taskTitle": "CSE301 - Assignment 1",
+          "courseCode": "CSE301",
+          "isCompleted": false,
+          "deadline": "2025-12-30T01:51:55.568Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460189314518c73d21347b",
+          "taskDataId": "6946013c314518c73d2133ac",
+          "taskTitle": "CSE301 - Quiz 1",
+          "courseCode": "CSE301",
+          "isCompleted": true,
+          "deadline": "2025-12-27T01:51:56.196Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460189314518c73d21347c",
+          "taskDataId": "6946013d314518c73d2133ad",
+          "taskTitle": "CSE301 - Lab 2",
+          "courseCode": "CSE301",
+          "isCompleted": true,
+          "deadline": "2026-01-01T01:51:57.080Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018b314518c73d21347d",
+          "taskDataId": "6946013d314518c73d2133ae",
+          "taskTitle": "CSE302 - Lab 1",
+          "courseCode": "CSE302",
+          "isCompleted": true,
+          "deadline": "2025-12-25T01:51:57.825Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018b314518c73d21347e",
+          "taskDataId": "6946013e314518c73d2133af",
+          "taskTitle": "CSE302 - Assignment 1",
+          "courseCode": "CSE302",
+          "isCompleted": false,
+          "deadline": "2025-12-30T01:51:58.714Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "6946018b314518c73d21347f",
+          "taskDataId": "6946013f314518c73d2133b0",
+          "taskTitle": "CSE302 - Quiz 1",
+          "courseCode": "CSE302",
+          "isCompleted": false,
+          "deadline": "2025-12-27T01:51:59.401Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018b314518c73d213480",
+          "taskDataId": "6946013f314518c73d2133b1",
+          "taskTitle": "CSE302 - Lab 2",
+          "courseCode": "CSE302",
+          "isCompleted": true,
+          "deadline": "2026-01-01T01:51:59.758Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018b314518c73d213481",
+          "taskDataId": "69460140314518c73d2133b2",
+          "taskTitle": "CSE302 - Project Milestone",
+          "courseCode": "CSE302",
+          "isCompleted": true,
+          "deadline": "2026-01-07T01:52:00.487Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "6946018c314518c73d213482",
+          "taskDataId": "69460141314518c73d2133b3",
+          "taskTitle": "CSE302 - Lab 3",
+          "courseCode": "CSE302",
+          "isCompleted": true,
+          "deadline": "2026-01-10T01:52:01.293Z",
+          "priority": "low"
+        },
+        {
+          "taskMapId": "6946018c314518c73d213483",
+          "taskDataId": "69460141314518c73d2133b4",
+          "taskTitle": "CSE303 - Lab 1",
+          "courseCode": "CSE303",
+          "isCompleted": true,
+          "deadline": "2025-12-25T01:52:01.497Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018c314518c73d213484",
+          "taskDataId": "69460141314518c73d2133b5",
+          "taskTitle": "CSE303 - Assignment 1",
+          "courseCode": "CSE303",
+          "isCompleted": true,
+          "deadline": "2025-12-30T01:52:01.960Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "6946018c314518c73d213485",
+          "taskDataId": "69460142314518c73d2133b6",
+          "taskTitle": "CSE303 - Quiz 1",
+          "courseCode": "CSE303",
+          "isCompleted": true,
+          "deadline": "2025-12-27T01:52:02.358Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018c314518c73d213486",
+          "taskDataId": "69460142314518c73d2133b7",
+          "taskTitle": "CSE303 - Lab 2",
+          "courseCode": "CSE303",
+          "isCompleted": false,
+          "deadline": "2026-01-01T01:52:02.911Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018d314518c73d213487",
+          "taskDataId": "69460143314518c73d2133b8",
+          "taskTitle": "CSE304 - Lab 1",
+          "courseCode": "CSE304",
+          "isCompleted": false,
+          "deadline": "2025-12-25T01:52:03.302Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018d314518c73d213488",
+          "taskDataId": "69460143314518c73d2133b9",
+          "taskTitle": "CSE304 - Assignment 1",
+          "courseCode": "CSE304",
+          "isCompleted": true,
+          "deadline": "2025-12-30T01:52:03.515Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "6946018d314518c73d213489",
+          "taskDataId": "69460143314518c73d2133ba",
+          "taskTitle": "CSE304 - Quiz 1",
+          "courseCode": "CSE304",
+          "isCompleted": true,
+          "deadline": "2025-12-27T01:52:03.938Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018d314518c73d21348a",
+          "taskDataId": "69460144314518c73d2133bb",
+          "taskTitle": "CSE304 - Lab 2",
+          "courseCode": "CSE304",
+          "isCompleted": true,
+          "deadline": "2026-01-01T01:52:04.248Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018e314518c73d21348b",
+          "taskDataId": "69460144314518c73d2133bc",
+          "taskTitle": "CSE304 - Project Milestone",
+          "courseCode": "CSE304",
+          "isCompleted": false,
+          "deadline": "2026-01-07T01:52:04.865Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "6946018e314518c73d21348c",
+          "taskDataId": "69460145314518c73d2133bd",
+          "taskTitle": "CSE304 - Lab 3",
+          "courseCode": "CSE304",
+          "isCompleted": true,
+          "deadline": "2026-01-10T01:52:05.118Z",
+          "priority": "low"
+        }
+      ]
     },
     {
-      "id": "692e07f85ed4eb7ec4d43226",
-      "userId": "692e07f55ed4eb7ec4d4321c",
-      "courseId": "692e07f75ed4eb7ec4d43225",
-      "isCompleted": true,
-      "progress": 100,
-      "enrolledAt": "2025-12-01T21:26:16.162Z",
-      "completedAt": "2025-12-01T21:26:16.153Z",
-      "course": {
-        "id": "692e07f75ed4eb7ec4d43225",
-        "title": "Seed Course 2",
-        "description": "This is the description for Seed Course 2",
-        "createdAt": "2025-12-01T21:26:15.945Z",
-        "comments": [],
-        "materialIDs": [],
-        "level": 0,
-        "totalTasks": 12,
-        "code": "",
-        "tasks": [
-          {
-            "id": "692e07f85ed4eb7ec4d43227",
-            "title": "Seed Course 2 - Task 1",
-            "description": "Description for Seed Course 2 - Task 1",
-            "courseID": "692e07f75ed4eb7ec4d43225",
-            "createdAt": "2025-12-01T21:26:16.362Z",
-            "isCompleted": false,
-            "deadline": "2025-12-20T23:59:59.000Z"
-          },
-          {
-            "id": "692e07f95ed4eb7ec4d43228",
-            "title": "Seed Course 2 - Task 2",
-            "description": "Description for Seed Course 2 - Task 2",
-            "courseID": "692e07f75ed4eb7ec4d43225",
-            "createdAt": "2025-12-01T21:26:17.015Z",
-            "isCompleted": false,
-            "deadline": "2025-12-22T23:59:59.000Z"
-          },
-          {
-            "id": "692e07f95ed4eb7ec4d43229",
-            "title": "Seed Course 2 - Task 3",
-            "description": "Description for Seed Course 2 - Task 3",
-            "courseID": "692e07f75ed4eb7ec4d43225",
-            "createdAt": "2025-12-01T21:26:17.287Z",
-            "isCompleted": false,
-            "deadline": "2025-12-25T23:59:59.000Z"
-          },
-          {
-            "id": "692e07f95ed4eb7ec4d4322a",
-            "title": "Seed Course 2 - Task 4",
-            "description": "Description for Seed Course 2 - Task 4",
-            "courseID": "692e07f75ed4eb7ec4d43225",
-            "createdAt": "2025-12-01T21:26:17.574Z",
-            "isCompleted": false,
-            "deadline": "2025-12-28T23:59:59.000Z"
-          },
-          {
-            "id": "692e07fa5ed4eb7ec4d4322b",
-            "title": "Seed Course 2 - Task 5",
-            "description": "Description for Seed Course 2 - Task 5",
-            "courseID": "692e07f75ed4eb7ec4d43225",
-            "createdAt": "2025-12-01T21:26:18.723Z",
-            "isCompleted": false,
-            "deadline": "2026-01-02T23:59:59.000Z"
-          },
-          {
-            "id": "692e07fb5ed4eb7ec4d4322c",
-            "title": "Seed Course 2 - Task 6",
-            "description": "Description for Seed Course 2 - Task 6",
-            "courseID": "692e07f75ed4eb7ec4d43225",
-            "createdAt": "2025-12-01T21:26:18.991Z",
-            "isCompleted": false,
-            "deadline": "2026-01-05T23:59:59.000Z"
-          }
-        ]
-      }
+      "id": "694600e8314518c73d213338",
+      "username": "sara_ahmed",
+      "email": "sara@student.edu",
+      "password": "$2b$10$vqmqJn3voVbB54ZE.gwhb.a47fr9KIlB2d1MZWTH3u6Sas/M4s4xq",
+      "avatar": "https://i.pravatar.cc/150?img=45",
+      "level": 2,
+      "currentLevelName": "Intermediate Level",
+      "overallProgress": 52,
+      "streak": 8,
+      "completedTasksCount": 28,
+      "totalCreditsEarned": 36,
+      "isAdmin": false,
+      "createdAt": "2025-12-20T01:50:32.963Z",
+      "enrolledCourses": [
+        {
+          "courseId": "694600e9314518c73d213339",
+          "courseCode": "CSE101",
+          "courseName": "Introduction to Programming",
+          "progress": 100,
+          "isCompleted": true,
+          "enrolledAt": "2025-12-20T01:53:09.824Z",
+          "completedAt": "2025-09-21T01:53:08.446Z"
+        },
+        {
+          "courseId": "694600ea314518c73d21333a",
+          "courseCode": "CSE102",
+          "courseName": "Digital Logic Design",
+          "progress": 100,
+          "isCompleted": true,
+          "enrolledAt": "2025-12-20T01:53:10.063Z",
+          "completedAt": "2025-10-11T01:53:08.446Z"
+        },
+        {
+          "courseId": "694600eb314518c73d21333b",
+          "courseCode": "MATH101",
+          "courseName": "Calculus I",
+          "progress": 100,
+          "isCompleted": true,
+          "enrolledAt": "2025-12-20T01:53:10.268Z",
+          "completedAt": "2025-10-31T01:53:08.446Z"
+        },
+        {
+          "courseId": "694600ee314518c73d213341",
+          "courseCode": "CSE201",
+          "courseName": "Data Structures",
+          "progress": 40,
+          "isCompleted": false,
+          "enrolledAt": "2025-12-20T01:53:10.471Z",
+          "completedAt": null
+        },
+        {
+          "courseId": "694600ef314518c73d213342",
+          "courseCode": "CSE202",
+          "courseName": "Object-Oriented Programming",
+          "progress": 43,
+          "isCompleted": false,
+          "enrolledAt": "2025-12-20T01:53:10.683Z",
+          "completedAt": null
+        },
+        {
+          "courseId": "694600ef314518c73d213343",
+          "courseCode": "CSE203",
+          "courseName": "Algorithms",
+          "progress": 53,
+          "isCompleted": false,
+          "enrolledAt": "2025-12-20T01:53:10.885Z",
+          "completedAt": null
+        },
+        {
+          "courseId": "694600ef314518c73d213344",
+          "courseCode": "CSE204",
+          "courseName": "Discrete Mathematics",
+          "progress": 62,
+          "isCompleted": false,
+          "enrolledAt": "2025-12-20T01:53:11.135Z",
+          "completedAt": null
+        }
+      ],
+      "tasks": [
+        {
+          "taskMapId": "6946018e314518c73d21348d",
+          "taskDataId": "694600f6314518c73d213358",
+          "taskTitle": "CSE101 - Lab 1",
+          "courseCode": "CSE101",
+          "isCompleted": false,
+          "deadline": "2025-12-25T01:50:46.266Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018e314518c73d21348e",
+          "taskDataId": "694600f6314518c73d213359",
+          "taskTitle": "CSE101 - Assignment 1",
+          "courseCode": "CSE101",
+          "isCompleted": false,
+          "deadline": "2025-12-30T01:50:46.500Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "6946018e314518c73d21348f",
+          "taskDataId": "694600f6314518c73d21335a",
+          "taskTitle": "CSE101 - Quiz 1",
+          "courseCode": "CSE101",
+          "isCompleted": true,
+          "deadline": "2025-12-27T01:50:46.708Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018f314518c73d213490",
+          "taskDataId": "694600f6314518c73d21335b",
+          "taskTitle": "CSE101 - Lab 2",
+          "courseCode": "CSE101",
+          "isCompleted": true,
+          "deadline": "2026-01-01T01:50:46.925Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018f314518c73d213491",
+          "taskDataId": "694600f7314518c73d21335c",
+          "taskTitle": "CSE101 - Project Milestone",
+          "courseCode": "CSE101",
+          "isCompleted": true,
+          "deadline": "2026-01-07T01:50:47.142Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "6946018f314518c73d213492",
+          "taskDataId": "694600f7314518c73d21335d",
+          "taskTitle": "CSE102 - Lab 1",
+          "courseCode": "CSE102",
+          "isCompleted": false,
+          "deadline": "2025-12-25T01:50:47.370Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "6946018f314518c73d213493",
+          "taskDataId": "694600f7314518c73d21335e",
+          "taskTitle": "CSE102 - Assignment 1",
+          "courseCode": "CSE102",
+          "isCompleted": true,
+          "deadline": "2025-12-30T01:50:47.582Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "6946018f314518c73d213494",
+          "taskDataId": "694600f7314518c73d21335f",
+          "taskTitle": "CSE102 - Quiz 1",
+          "courseCode": "CSE102",
+          "isCompleted": false,
+          "deadline": "2025-12-27T01:50:47.781Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460190314518c73d213495",
+          "taskDataId": "694600f8314518c73d213360",
+          "taskTitle": "CSE102 - Lab 2",
+          "courseCode": "CSE102",
+          "isCompleted": false,
+          "deadline": "2026-01-01T01:50:48.002Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460190314518c73d213496",
+          "taskDataId": "694600f8314518c73d213361",
+          "taskTitle": "CSE102 - Project Milestone",
+          "courseCode": "CSE102",
+          "isCompleted": true,
+          "deadline": "2026-01-07T01:50:48.228Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460190314518c73d213497",
+          "taskDataId": "694600f8314518c73d213362",
+          "taskTitle": "MATH101 - Lab 1",
+          "courseCode": "MATH101",
+          "isCompleted": true,
+          "deadline": "2025-12-25T01:50:48.483Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460190314518c73d213498",
+          "taskDataId": "694600f8314518c73d213363",
+          "taskTitle": "MATH101 - Assignment 1",
+          "courseCode": "MATH101",
+          "isCompleted": false,
+          "deadline": "2025-12-30T01:50:48.709Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460190314518c73d213499",
+          "taskDataId": "694600f8314518c73d213364",
+          "taskTitle": "MATH101 - Quiz 1",
+          "courseCode": "MATH101",
+          "isCompleted": false,
+          "deadline": "2025-12-27T01:50:48.913Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460191314518c73d21349a",
+          "taskDataId": "694600f9314518c73d213365",
+          "taskTitle": "MATH101 - Lab 2",
+          "courseCode": "MATH101",
+          "isCompleted": false,
+          "deadline": "2026-01-01T01:50:49.119Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460191314518c73d21349b",
+          "taskDataId": "694600f9314518c73d213366",
+          "taskTitle": "MATH101 - Project Milestone",
+          "courseCode": "MATH101",
+          "isCompleted": true,
+          "deadline": "2026-01-07T01:50:49.333Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460191314518c73d21349c",
+          "taskDataId": "694600f9314518c73d213367",
+          "taskTitle": "MATH101 - Lab 3",
+          "courseCode": "MATH101",
+          "isCompleted": false,
+          "deadline": "2026-01-10T01:50:49.557Z",
+          "priority": "low"
+        },
+        {
+          "taskMapId": "69460191314518c73d21349d",
+          "taskDataId": "69460107314518c73d213381",
+          "taskTitle": "CSE201 - Lab 1",
+          "courseCode": "CSE201",
+          "isCompleted": true,
+          "deadline": "2025-12-25T01:51:03.752Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460191314518c73d21349e",
+          "taskDataId": "6946010a314518c73d213382",
+          "taskTitle": "CSE201 - Assignment 1",
+          "courseCode": "CSE201",
+          "isCompleted": false,
+          "deadline": "2025-12-30T01:51:06.882Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460192314518c73d21349f",
+          "taskDataId": "69460111314518c73d213383",
+          "taskTitle": "CSE201 - Quiz 1",
+          "courseCode": "CSE201",
+          "isCompleted": true,
+          "deadline": "2025-12-27T01:51:13.741Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460192314518c73d2134a0",
+          "taskDataId": "69460119314518c73d213384",
+          "taskTitle": "CSE201 - Lab 2",
+          "courseCode": "CSE201",
+          "isCompleted": true,
+          "deadline": "2026-01-01T01:51:21.762Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460192314518c73d2134a1",
+          "taskDataId": "6946011f314518c73d213385",
+          "taskTitle": "CSE201 - Project Milestone",
+          "courseCode": "CSE201",
+          "isCompleted": false,
+          "deadline": "2026-01-07T01:51:27.397Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460192314518c73d2134a2",
+          "taskDataId": "69460120314518c73d213386",
+          "taskTitle": "CSE202 - Lab 1",
+          "courseCode": "CSE202",
+          "isCompleted": false,
+          "deadline": "2025-12-25T01:51:28.721Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460193314518c73d2134a3",
+          "taskDataId": "69460121314518c73d213387",
+          "taskTitle": "CSE202 - Assignment 1",
+          "courseCode": "CSE202",
+          "isCompleted": false,
+          "deadline": "2025-12-30T01:51:29.642Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460193314518c73d2134a4",
+          "taskDataId": "69460122314518c73d213388",
+          "taskTitle": "CSE202 - Quiz 1",
+          "courseCode": "CSE202",
+          "isCompleted": true,
+          "deadline": "2025-12-27T01:51:30.640Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460193314518c73d2134a5",
+          "taskDataId": "69460124314518c73d213389",
+          "taskTitle": "CSE202 - Lab 2",
+          "courseCode": "CSE202",
+          "isCompleted": true,
+          "deadline": "2026-01-01T01:51:32.223Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460194314518c73d2134a6",
+          "taskDataId": "69460124314518c73d21338a",
+          "taskTitle": "CSE203 - Lab 1",
+          "courseCode": "CSE203",
+          "isCompleted": false,
+          "deadline": "2025-12-25T01:51:32.474Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460194314518c73d2134a7",
+          "taskDataId": "69460125314518c73d21338b",
+          "taskTitle": "CSE203 - Assignment 1",
+          "courseCode": "CSE203",
+          "isCompleted": true,
+          "deadline": "2025-12-30T01:51:33.002Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460194314518c73d2134a8",
+          "taskDataId": "69460126314518c73d21338c",
+          "taskTitle": "CSE203 - Quiz 1",
+          "courseCode": "CSE203",
+          "isCompleted": true,
+          "deadline": "2025-12-27T01:51:34.094Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460195314518c73d2134a9",
+          "taskDataId": "69460126314518c73d21338d",
+          "taskTitle": "CSE203 - Lab 2",
+          "courseCode": "CSE203",
+          "isCompleted": true,
+          "deadline": "2026-01-01T01:51:34.346Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460196314518c73d2134aa",
+          "taskDataId": "69460126314518c73d21338e",
+          "taskTitle": "CSE203 - Project Milestone",
+          "courseCode": "CSE203",
+          "isCompleted": true,
+          "deadline": "2026-01-07T01:51:34.931Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460196314518c73d2134ab",
+          "taskDataId": "69460127314518c73d21338f",
+          "taskTitle": "CSE204 - Lab 1",
+          "courseCode": "CSE204",
+          "isCompleted": true,
+          "deadline": "2025-12-25T01:51:35.797Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460196314518c73d2134ac",
+          "taskDataId": "69460128314518c73d213390",
+          "taskTitle": "CSE204 - Assignment 1",
+          "courseCode": "CSE204",
+          "isCompleted": true,
+          "deadline": "2025-12-30T01:51:36.547Z",
+          "priority": "high"
+        },
+        {
+          "taskMapId": "69460197314518c73d2134ad",
+          "taskDataId": "69460129314518c73d213391",
+          "taskTitle": "CSE204 - Quiz 1",
+          "courseCode": "CSE204",
+          "isCompleted": false,
+          "deadline": "2025-12-27T01:51:37.349Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460198314518c73d2134ae",
+          "taskDataId": "6946012a314518c73d213392",
+          "taskTitle": "CSE204 - Lab 2",
+          "courseCode": "CSE204",
+          "isCompleted": true,
+          "deadline": "2026-01-01T01:51:38.043Z",
+          "priority": "medium"
+        },
+        {
+          "taskMapId": "69460198314518c73d2134af",
+          "taskDataId": "6946012a314518c73d213393",
+          "taskTitle": "CSE204 - Project Milestone",
+          "courseCode": "CSE204",
+          "isCompleted": false,
+          "deadline": "2026-01-07T01:51:38.784Z",
+          "priority": "high"
+        }
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "694600e9314518c73d213339",
+      "code": "CSE101",
+      "title": "Introduction to Programming",
+      "description": "Introduction to Programming - Foundation Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Ahmed Hassan",
+      "level": 1,
+      "credits": 4,
+      "totalMaterials": 37,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:33.916Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213338",
+          "progress": 100,
+          "isCompleted": true
+        }
+      ]
     },
     {
-      "id": "692e07fb5ed4eb7ec4d4322e",
-      "userId": "692e07f55ed4eb7ec4d4321c",
-      "courseId": "692e07fb5ed4eb7ec4d4322d",
-      "isCompleted": true,
-      "progress": 100,
-      "enrolledAt": "2025-12-01T21:26:19.471Z",
-      "completedAt": "2025-12-01T21:26:19.470Z",
-      "course": {
-        "id": "692e07fb5ed4eb7ec4d4322d",
-        "title": "Seed Course 3",
-        "description": "This is the description for Seed Course 3",
-        "createdAt": "2025-12-01T21:26:19.266Z",
-        "comments": [],
-        "materialIDs": [],
-        "level": 0,
-        "totalTasks": 8,
-        "code": "",
-        "tasks": [
-          {
-            "id": "692e07fb5ed4eb7ec4d4322f",
-            "title": "Seed Course 3 - Task 1",
-            "description": "Description for Seed Course 3 - Task 1",
-            "courseID": "692e07fb5ed4eb7ec4d4322d",
-            "createdAt": "2025-12-01T21:26:19.680Z",
-            "isCompleted": false,
-            "deadline": "2026-01-08T23:59:59.000Z"
-          },
-          {
-            "id": "692e07fc5ed4eb7ec4d43230",
-            "title": "Seed Course 3 - Task 2",
-            "description": "Description for Seed Course 3 - Task 2",
-            "courseID": "692e07fb5ed4eb7ec4d4322d",
-            "createdAt": "2025-12-01T21:26:19.952Z",
-            "isCompleted": false,
-            "deadline": "2026-01-10T23:59:59.000Z"
-          },
-          {
-            "id": "692e07fc5ed4eb7ec4d43231",
-            "title": "Seed Course 3 - Task 3",
-            "description": "Description for Seed Course 3 - Task 3",
-            "courseID": "692e07fb5ed4eb7ec4d4322d",
-            "createdAt": "2025-12-01T21:26:20.219Z",
-            "isCompleted": false,
-            "deadline": "2026-01-12T23:59:59.000Z"
-          },
-          {
-            "id": "692e07fc5ed4eb7ec4d43232",
-            "title": "Seed Course 3 - Task 4",
-            "description": "Description for Seed Course 3 - Task 4",
-            "courseID": "692e07fb5ed4eb7ec4d4322d",
-            "createdAt": "2025-12-01T21:26:20.502Z",
-            "isCompleted": false,
-            "deadline": "2026-01-15T23:59:59.000Z"
-          }
-        ]
-      }
+      "id": "694600ea314518c73d21333a",
+      "code": "CSE102",
+      "title": "Digital Logic Design",
+      "description": "Digital Logic Design - Foundation Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Sarah Mohamed",
+      "level": 1,
+      "credits": 3,
+      "totalMaterials": 37,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:34.398Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213338",
+          "progress": 100,
+          "isCompleted": true
+        }
+      ]
     },
     {
-      "id": "692e07fd5ed4eb7ec4d43234",
-      "userId": "692e07f55ed4eb7ec4d4321c",
-      "courseId": "692e07fc5ed4eb7ec4d43233",
-      "isCompleted": true,
-      "progress": 100,
-      "enrolledAt": "2025-12-01T21:26:21.026Z",
-      "completedAt": "2025-12-01T21:26:21.025Z",
-      "course": {
-        "id": "692e07fc5ed4eb7ec4d43233",
-        "title": "Seed Course 4",
-        "description": "This is the description for Seed Course 4",
-        "createdAt": "2025-12-01T21:26:20.819Z",
-        "comments": [],
-        "materialIDs": [],
-        "level": 0,
-        "totalTasks": 15,
-        "code": "",
-        "tasks": [
-          {
-            "id": "692e07fd5ed4eb7ec4d43235",
-            "title": "Seed Course 4 - Task 1",
-            "description": "Description for Seed Course 4 - Task 1",
-            "courseID": "692e07fc5ed4eb7ec4d43233",
-            "createdAt": "2025-12-01T21:26:21.247Z",
-            "isCompleted": false,
-            "deadline": "2026-01-18T23:59:59.000Z"
-          },
-          {
-            "id": "692e07fd5ed4eb7ec4d43236",
-            "title": "Seed Course 4 - Task 2",
-            "description": "Description for Seed Course 4 - Task 2",
-            "courseID": "692e07fc5ed4eb7ec4d43233",
-            "createdAt": "2025-12-01T21:26:21.596Z",
-            "isCompleted": false,
-            "deadline": "2026-01-20T23:59:59.000Z"
-          },
-          {
-            "id": "692e07fd5ed4eb7ec4d43237",
-            "title": "Seed Course 4 - Task 3",
-            "description": "Description for Seed Course 4 - Task 3",
-            "courseID": "692e07fc5ed4eb7ec4d43233",
-            "createdAt": "2025-12-01T21:26:21.875Z",
-            "isCompleted": false,
-            "deadline": "2026-01-22T23:59:59.000Z"
-          },
-          {
-            "id": "692e07fe5ed4eb7ec4d43238",
-            "title": "Seed Course 4 - Task 4",
-            "description": "Description for Seed Course 4 - Task 4",
-            "courseID": "692e07fc5ed4eb7ec4d43233",
-            "createdAt": "2025-12-01T21:26:22.146Z",
-            "isCompleted": false,
-            "deadline": "2026-01-25T23:59:59.000Z"
-          },
-          {
-            "id": "692e07fe5ed4eb7ec4d43239",
-            "title": "Seed Course 4 - Task 5",
-            "description": "Description for Seed Course 4 - Task 5",
-            "courseID": "692e07fc5ed4eb7ec4d43233",
-            "createdAt": "2025-12-01T21:26:22.416Z",
-            "isCompleted": false,
-            "deadline": "2026-01-28T23:59:59.000Z"
-          },
-          {
-            "id": "692e07fe5ed4eb7ec4d4323a",
-            "title": "Seed Course 4 - Task 6",
-            "description": "Description for Seed Course 4 - Task 6",
-            "courseID": "692e07fc5ed4eb7ec4d43233",
-            "createdAt": "2025-12-01T21:26:22.686Z",
-            "isCompleted": false,
-            "deadline": "2026-02-01T23:59:59.000Z"
-          }
-        ]
-      }
+      "id": "694600eb314518c73d21333b",
+      "code": "MATH101",
+      "title": "Calculus I",
+      "description": "Calculus I - Foundation Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Mahmoud Ali",
+      "level": 1,
+      "credits": 4,
+      "totalMaterials": 44,
+      "totalTasks": 6,
+      "createdAt": "2025-12-20T01:50:35.021Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213338",
+          "progress": 100,
+          "isCompleted": true
+        }
+      ]
     },
     {
-      "id": "692e07ff5ed4eb7ec4d4323c",
-      "userId": "692e07f55ed4eb7ec4d4321c",
-      "courseId": "692e07fe5ed4eb7ec4d4323b",
-      "isCompleted": true,
-      "progress": 100,
-      "enrolledAt": "2025-12-01T21:26:23.182Z",
-      "completedAt": "2025-12-01T21:26:23.180Z",
-      "course": {
-        "id": "692e07fe5ed4eb7ec4d4323b",
-        "title": "Seed Course 5",
-        "description": "This is the description for Seed Course 5",
-        "createdAt": "2025-12-01T21:26:22.979Z",
-        "comments": [],
-        "materialIDs": [],
-        "level": 0,
-        "totalTasks": 9,
-        "code": "",
-        "tasks": [
-          {
-            "id": "692e07ff5ed4eb7ec4d4323d",
-            "title": "Seed Course 5 - Task 1",
-            "description": "Description for Seed Course 5 - Task 1",
-            "courseID": "692e07fe5ed4eb7ec4d4323b",
-            "createdAt": "2025-12-01T21:26:23.385Z",
-            "isCompleted": false,
-            "deadline": "2026-02-03T23:59:59.000Z"
-          },
-          {
-            "id": "692e07ff5ed4eb7ec4d4323e",
-            "title": "Seed Course 5 - Task 2",
-            "description": "Description for Seed Course 5 - Task 2",
-            "courseID": "692e07fe5ed4eb7ec4d4323b",
-            "createdAt": "2025-12-01T21:26:23.655Z",
-            "isCompleted": false,
-            "deadline": "2026-02-05T23:59:59.000Z"
-          },
-          {
-            "id": "692e07ff5ed4eb7ec4d4323f",
-            "title": "Seed Course 5 - Task 3",
-            "description": "Description for Seed Course 5 - Task 3",
-            "courseID": "692e07fe5ed4eb7ec4d4323b",
-            "createdAt": "2025-12-01T21:26:23.925Z",
-            "isCompleted": false,
-            "deadline": "2026-02-08T23:59:59.000Z"
-          },
-          {
-            "id": "692e08005ed4eb7ec4d43240",
-            "title": "Seed Course 5 - Task 4",
-            "description": "Description for Seed Course 5 - Task 4",
-            "courseID": "692e07fe5ed4eb7ec4d4323b",
-            "createdAt": "2025-12-01T21:26:24.196Z",
-            "isCompleted": false,
-            "deadline": "2026-02-10T23:59:59.000Z"
-          }
-        ]
-      }
+      "id": "694600eb314518c73d21333c",
+      "code": "PHYS101",
+      "title": "Physics I",
+      "description": "Physics I - Foundation Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Fatma Ibrahim",
+      "level": 1,
+      "credits": 3,
+      "totalMaterials": 46,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:35.505Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
     },
     {
-      "id": "692e08005ed4eb7ec4d43242",
-      "userId": "692e07f55ed4eb7ec4d4321c",
-      "courseId": "692e08005ed4eb7ec4d43241",
-      "isCompleted": false,
-      "progress": 67,
-      "enrolledAt": "2025-12-01T21:26:24.672Z",
-      "completedAt": null,
-      "course": {
-        "id": "692e08005ed4eb7ec4d43241",
-        "title": "Seed Course 6",
-        "description": "This is the description for Seed Course 6",
-        "createdAt": "2025-12-01T21:26:24.465Z",
-        "comments": [],
-        "materialIDs": [],
-        "level": 0,
-        "totalTasks": 11,
-        "code": "",
-        "tasks": [
-          {
-            "id": "692e08005ed4eb7ec4d43243",
-            "title": "Seed Course 6 - Task 1",
-            "description": "Description for Seed Course 6 - Task 1",
-            "courseID": "692e08005ed4eb7ec4d43241",
-            "createdAt": "2025-12-01T21:26:24.876Z",
-            "isCompleted": false,
-            "deadline": "2026-02-12T23:59:59.000Z"
-          },
-          {
-            "id": "692e08015ed4eb7ec4d43244",
-            "title": "Seed Course 6 - Task 2",
-            "description": "Description for Seed Course 6 - Task 2",
-            "courseID": "692e08005ed4eb7ec4d43241",
-            "createdAt": "2025-12-01T21:26:25.157Z",
-            "isCompleted": false,
-            "deadline": "2026-02-15T23:59:59.000Z"
-          },
-          {
-            "id": "692e08015ed4eb7ec4d43245",
-            "title": "Seed Course 6 - Task 3",
-            "description": "Description for Seed Course 6 - Task 3",
-            "courseID": "692e08005ed4eb7ec4d43241",
-            "createdAt": "2025-12-01T21:26:25.752Z",
-            "isCompleted": false,
-            "deadline": "2026-02-18T23:59:59.000Z"
-          },
-          {
-            "id": "692e08025ed4eb7ec4d43246",
-            "title": "Seed Course 6 - Task 4",
-            "description": "Description for Seed Course 6 - Task 4",
-            "courseID": "692e08005ed4eb7ec4d43241",
-            "createdAt": "2025-12-01T21:26:26.028Z",
-            "isCompleted": false,
-            "deadline": "2026-02-20T23:59:59.000Z"
-          }
-        ]
-      }
+      "id": "694600eb314518c73d21333d",
+      "code": "ENG101",
+      "title": "English Communication",
+      "description": "English Communication - Foundation Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Laila Youssef",
+      "level": 1,
+      "credits": 3,
+      "totalMaterials": 40,
+      "totalTasks": 4,
+      "createdAt": "2025-12-20T01:50:35.970Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600ec314518c73d21333e",
+      "code": "CSE103",
+      "title": "Computer Organization",
+      "description": "Computer Organization - Foundation Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Omar Khaled",
+      "level": 1,
+      "credits": 4,
+      "totalMaterials": 30,
+      "totalTasks": 6,
+      "createdAt": "2025-12-20T01:50:36.319Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600ed314518c73d21333f",
+      "code": "MATH102",
+      "title": "Linear Algebra",
+      "description": "Linear Algebra - Foundation Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Hoda Mahmoud",
+      "level": 1,
+      "credits": 4,
+      "totalMaterials": 41,
+      "totalTasks": 6,
+      "createdAt": "2025-12-20T01:50:37.223Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600ed314518c73d213340",
+      "code": "HUM101",
+      "title": "Engineering Ethics",
+      "description": "Engineering Ethics - Foundation Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Nadia Said",
+      "level": 1,
+      "credits": 3,
+      "totalMaterials": 33,
+      "totalTasks": 4,
+      "createdAt": "2025-12-20T01:50:37.969Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600ee314518c73d213341",
+      "code": "CSE201",
+      "title": "Data Structures",
+      "description": "Data Structures - Intermediate Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Laila Mahmoud",
+      "level": 2,
+      "credits": 3,
+      "totalMaterials": 35,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:38.451Z",
+      "lectures": [
+        {
+          "id": "6946015f314518c73d2133f3",
+          "title": "Arrays and Linked Lists",
+          "week": 1,
+          "duration": 45,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE201/arrays-and-linked-lists.pdf",
+          "videoUrl": "https://video.example.com/CSE201/1",
+          "createdAt": "2025-12-20T01:52:31.126Z"
+        },
+        {
+          "id": "6946015f314518c73d2133f4",
+          "title": "Stacks and Queues",
+          "week": 2,
+          "duration": 50,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE201/stacks-and-queues.pdf",
+          "videoUrl": "https://video.example.com/CSE201/2",
+          "createdAt": "2025-12-20T01:52:31.379Z"
+        },
+        {
+          "id": "69460160314518c73d2133f5",
+          "title": "Trees and Binary Search Trees",
+          "week": 3,
+          "duration": 48,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE201/trees-and-binary-search-trees.pdf",
+          "videoUrl": "https://video.example.com/CSE201/3",
+          "createdAt": "2025-12-20T01:52:32.206Z"
+        },
+        {
+          "id": "69460160314518c73d2133f6",
+          "title": "Graph Algorithms",
+          "week": 4,
+          "duration": 52,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE201/graph-algorithms.pdf",
+          "videoUrl": "https://video.example.com/CSE201/4",
+          "createdAt": "2025-12-20T01:52:32.503Z"
+        },
+        {
+          "id": "69460160314518c73d2133f7",
+          "title": "Sorting Algorithms",
+          "week": 5,
+          "duration": 45,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE201/sorting-algorithms.pdf",
+          "videoUrl": "https://video.example.com/CSE201/5",
+          "createdAt": "2025-12-20T01:52:32.771Z"
+        },
+        {
+          "id": "69460161314518c73d2133f8",
+          "title": "Hash Tables",
+          "week": 6,
+          "duration": 50,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE201/hash-tables.pdf",
+          "videoUrl": "https://video.example.com/CSE201/6",
+          "createdAt": "2025-12-20T01:52:33.096Z"
+        }
+      ],
+      "labs": [
+        {
+          "id": "6946016c314518c73d213418",
+          "title": "Lab 1: Linked List Implementation",
+          "labUrl": "/labs/CSE201/lab-1:-linked-list-implementation.pdf",
+          "createdAt": "2025-11-06T01:52:44.361Z"
+        },
+        {
+          "id": "6946016c314518c73d213419",
+          "title": "Lab 2: Stack and Queue",
+          "labUrl": "/labs/CSE201/lab-2:-stack-and-queue.pdf",
+          "createdAt": "2025-11-13T01:52:44.361Z"
+        },
+        {
+          "id": "6946016d314518c73d21341a",
+          "title": "Lab 3: Binary Search Tree",
+          "labUrl": "/labs/CSE201/lab-3:-binary-search-tree.pdf",
+          "createdAt": "2025-11-20T01:52:44.361Z"
+        },
+        {
+          "id": "6946016d314518c73d21341b",
+          "title": "Lab 4: Graph Traversal",
+          "labUrl": "/labs/CSE201/lab-4:-graph-traversal.pdf",
+          "createdAt": "2025-11-27T01:52:44.361Z"
+        }
+      ],
+      "sheets": [
+        {
+          "id": "69460174314518c73d21342f",
+          "title": "Problem Set 1: Arrays and Lists",
+          "sheetUrl": "/sheets/CSE201/problem-set-1:-arrays-and-lists.pdf",
+          "createdAt": "2025-12-20T01:52:52.623Z"
+        },
+        {
+          "id": "69460174314518c73d213430",
+          "title": "Problem Set 2: Trees",
+          "sheetUrl": "/sheets/CSE201/problem-set-2:-trees.pdf",
+          "createdAt": "2025-12-20T01:52:52.834Z"
+        },
+        {
+          "id": "69460175314518c73d213431",
+          "title": "Problem Set 3: Graphs",
+          "sheetUrl": "/sheets/CSE201/problem-set-3:-graphs.pdf",
+          "createdAt": "2025-12-20T01:52:53.042Z"
+        }
+      ],
+      "exams": [
+        {
+          "id": "6946017b314518c73d213443",
+          "title": "Midterm Exam",
+          "examUrl": "/exams/CSE201/midterm-exam.pdf",
+          "date": "2025-06-10T00:00:00.000Z"
+        },
+        {
+          "id": "6946017c314518c73d213444",
+          "title": "Final Exam",
+          "examUrl": "/exams/CSE201/final-exam.pdf",
+          "date": "2025-08-15T00:00:00.000Z"
+        }
+      ],
+      "announcements": [
+        {
+          "id": "6946017e314518c73d21344f",
+          "title": "Data Structures - Course Complete",
+          "content": "Congratulations on completing the course! Final grades will be posted soon.",
+          "createdAt": "2025-12-20T01:53:02.552Z"
+        }
+      ],
+      "references": [
+        {
+          "id": "69460180314518c73d213457",
+          "title": "Introduction to Algorithms",
+          "description": "Cormen, Leiserson, Rivest, Stein - CLRS",
+          "referenceurl": "https://www.example.com/ref8"
+        },
+        {
+          "id": "69460181314518c73d213458",
+          "title": "Data Structures and Algorithms in Java",
+          "description": "Goodrich & Tamassia - Java implementation",
+          "referenceurl": "https://www.example.com/ref9"
+        }
+      ],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213337",
+          "progress": 100,
+          "isCompleted": true
+        },
+        {
+          "userId": "694600e8314518c73d213338",
+          "progress": 40,
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "id": "694600ef314518c73d213342",
+      "code": "CSE202",
+      "title": "Object-Oriented Programming",
+      "description": "Object-Oriented Programming - Intermediate Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Omar Youssef",
+      "level": 2,
+      "credits": 4,
+      "totalMaterials": 45,
+      "totalTasks": 4,
+      "createdAt": "2025-12-20T01:50:39.312Z",
+      "lectures": [
+        {
+          "id": "69460161314518c73d2133f9",
+          "title": "Introduction to Java",
+          "week": 1,
+          "duration": 45,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE202/introduction-to-java.pdf",
+          "videoUrl": "https://video.example.com/CSE202/1",
+          "createdAt": "2025-12-20T01:52:33.325Z"
+        },
+        {
+          "id": "69460161314518c73d2133fa",
+          "title": "Classes and Objects",
+          "week": 2,
+          "duration": 50,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE202/classes-and-objects.pdf",
+          "videoUrl": "https://video.example.com/CSE202/2",
+          "createdAt": "2025-12-20T01:52:33.555Z"
+        },
+        {
+          "id": "69460161314518c73d2133fb",
+          "title": "Inheritance",
+          "week": 3,
+          "duration": 48,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE202/inheritance.pdf",
+          "videoUrl": "https://video.example.com/CSE202/3",
+          "createdAt": "2025-12-20T01:52:33.787Z"
+        },
+        {
+          "id": "69460162314518c73d2133fc",
+          "title": "Polymorphism",
+          "week": 4,
+          "duration": 52,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE202/polymorphism.pdf",
+          "videoUrl": "https://video.example.com/CSE202/4",
+          "createdAt": "2025-12-20T01:52:34.031Z"
+        },
+        {
+          "id": "69460162314518c73d2133fd",
+          "title": "Abstract Classes and Interfaces",
+          "week": 5,
+          "duration": 45,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE202/abstract-classes-and-interfaces.pdf",
+          "videoUrl": "https://video.example.com/CSE202/5",
+          "createdAt": "2025-12-20T01:52:34.430Z"
+        },
+        {
+          "id": "69460162314518c73d2133fe",
+          "title": "Design Patterns",
+          "week": 6,
+          "duration": 50,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE202/design-patterns.pdf",
+          "videoUrl": "https://video.example.com/CSE202/6",
+          "createdAt": "2025-12-20T01:52:34.930Z"
+        }
+      ],
+      "labs": [
+        {
+          "id": "6946016d314518c73d21341c",
+          "title": "Lab 1: Java Basics",
+          "labUrl": "/labs/CSE202/lab-1:-java-basics.pdf",
+          "createdAt": "2025-11-11T01:52:44.361Z"
+        },
+        {
+          "id": "6946016e314518c73d21341d",
+          "title": "Lab 2: Inheritance Practice",
+          "labUrl": "/labs/CSE202/lab-2:-inheritance-practice.pdf",
+          "createdAt": "2025-11-18T01:52:44.361Z"
+        },
+        {
+          "id": "6946016e314518c73d21341e",
+          "title": "Lab 3: Polymorphism Examples",
+          "labUrl": "/labs/CSE202/lab-3:-polymorphism-examples.pdf",
+          "createdAt": "2025-11-25T01:52:44.361Z"
+        },
+        {
+          "id": "6946016f314518c73d21341f",
+          "title": "Lab 4: Design Patterns",
+          "labUrl": "/labs/CSE202/lab-4:-design-patterns.pdf",
+          "createdAt": "2025-12-02T01:52:44.361Z"
+        }
+      ],
+      "sheets": [
+        {
+          "id": "69460175314518c73d213432",
+          "title": "Problem Set 1: OOP Basics",
+          "sheetUrl": "/sheets/CSE202/problem-set-1:-oop-basics.pdf",
+          "createdAt": "2025-12-20T01:52:53.242Z"
+        },
+        {
+          "id": "69460175314518c73d213433",
+          "title": "Problem Set 2: Inheritance",
+          "sheetUrl": "/sheets/CSE202/problem-set-2:-inheritance.pdf",
+          "createdAt": "2025-12-20T01:52:53.443Z"
+        },
+        {
+          "id": "69460175314518c73d213434",
+          "title": "Problem Set 3: Design Patterns",
+          "sheetUrl": "/sheets/CSE202/problem-set-3:-design-patterns.pdf",
+          "createdAt": "2025-12-20T01:52:53.723Z"
+        }
+      ],
+      "exams": [
+        {
+          "id": "6946017c314518c73d213445",
+          "title": "Midterm Exam",
+          "examUrl": "/exams/CSE202/midterm-exam.pdf",
+          "date": "2025-06-12T00:00:00.000Z"
+        },
+        {
+          "id": "6946017c314518c73d213446",
+          "title": "Final Exam",
+          "examUrl": "/exams/CSE202/final-exam.pdf",
+          "date": "2025-08-18T00:00:00.000Z"
+        }
+      ],
+      "announcements": [
+        {
+          "id": "6946017e314518c73d213450",
+          "title": "OOP Course Complete",
+          "content": "Great work everyone! Check your final project grades in the portal.",
+          "createdAt": "2025-12-20T01:53:02.790Z"
+        }
+      ],
+      "references": [
+        {
+          "id": "69460181314518c73d213459",
+          "title": "Effective Java",
+          "description": "Joshua Bloch - Best practices for Java programming",
+          "referenceurl": "https://www.example.com/ref10"
+        },
+        {
+          "id": "69460181314518c73d21345a",
+          "title": "Design Patterns",
+          "description": "Gang of Four - Classic design patterns book",
+          "referenceurl": "https://www.example.com/ref11"
+        }
+      ],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213337",
+          "progress": 100,
+          "isCompleted": true
+        },
+        {
+          "userId": "694600e8314518c73d213338",
+          "progress": 43,
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "id": "694600ef314518c73d213343",
+      "code": "CSE203",
+      "title": "Algorithms",
+      "description": "Algorithms - Intermediate Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Khaled Ahmed",
+      "level": 2,
+      "credits": 3,
+      "totalMaterials": 39,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:39.607Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213338",
+          "progress": 53,
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "id": "694600ef314518c73d213344",
+      "code": "CSE204",
+      "title": "Discrete Mathematics",
+      "description": "Discrete Mathematics - Intermediate Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Hany Mohamed",
+      "level": 2,
+      "credits": 3,
+      "totalMaterials": 43,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:39.846Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213338",
+          "progress": 62,
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "id": "694600f0314518c73d213345",
+      "code": "MATH201",
+      "title": "Probability & Statistics",
+      "description": "Probability & Statistics - Intermediate Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Mona Hassan",
+      "level": 2,
+      "credits": 3,
+      "totalMaterials": 32,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:40.130Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f0314518c73d213346",
+      "code": "CSE205",
+      "title": "Web Development",
+      "description": "Web Development - Intermediate Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Youssef Ali",
+      "level": 2,
+      "credits": 3,
+      "totalMaterials": 41,
+      "totalTasks": 6,
+      "createdAt": "2025-12-20T01:50:40.381Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f0314518c73d213347",
+      "code": "ENG201",
+      "title": "Technical Writing",
+      "description": "Technical Writing - Intermediate Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Rania Ibrahim",
+      "level": 2,
+      "credits": 3,
+      "totalMaterials": 45,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:40.611Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f0314518c73d213348",
+      "code": "PHYS201",
+      "title": "Electronics",
+      "description": "Electronics - Intermediate Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Sherif Mahmoud",
+      "level": 2,
+      "credits": 4,
+      "totalMaterials": 33,
+      "totalTasks": 6,
+      "createdAt": "2025-12-20T01:50:40.851Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f1314518c73d213349",
+      "code": "CSE301",
+      "title": "Computer Architecture",
+      "description": "Computer Architecture - Advanced Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Sarah Ahmed",
+      "level": 3,
+      "credits": 4,
+      "totalMaterials": 40,
+      "totalTasks": 4,
+      "createdAt": "2025-12-20T01:50:41.091Z",
+      "lectures": [
+        {
+          "id": "69460163314518c73d2133ff",
+          "title": "Introduction to Computer Architecture",
+          "week": 1,
+          "duration": 45,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE301/introduction-to-computer-architecture.pdf",
+          "videoUrl": "https://video.example.com/CSE301/1",
+          "createdAt": "2025-12-20T01:52:35.613Z"
+        },
+        {
+          "id": "69460163314518c73d213400",
+          "title": "Data Representation",
+          "week": 2,
+          "duration": 50,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE301/data-representation.pdf",
+          "videoUrl": "https://video.example.com/CSE301/2",
+          "createdAt": "2025-12-20T01:52:35.882Z"
+        },
+        {
+          "id": "69460164314518c73d213401",
+          "title": "CPU Design and Organization",
+          "week": 3,
+          "duration": 48,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE301/cpu-design-and-organization.pdf",
+          "videoUrl": "https://video.example.com/CSE301/3",
+          "createdAt": "2025-12-20T01:52:36.214Z"
+        },
+        {
+          "id": "69460164314518c73d213402",
+          "title": "Memory Hierarchy",
+          "week": 4,
+          "duration": 52,
+          "status": "current",
+          "slidesUrl": "/materials/CSE301/memory-hierarchy.pdf",
+          "videoUrl": "https://video.example.com/CSE301/4",
+          "createdAt": "2025-12-20T01:52:36.795Z"
+        },
+        {
+          "id": "69460165314518c73d213403",
+          "title": "Cache Memory Systems",
+          "week": 5,
+          "duration": 45,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE301/cache-memory-systems.pdf",
+          "videoUrl": "https://video.example.com/CSE301/5",
+          "createdAt": "2025-12-20T01:52:37.214Z"
+        },
+        {
+          "id": "69460165314518c73d213404",
+          "title": "I/O Systems",
+          "week": 6,
+          "duration": 50,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE301/i/o-systems.pdf",
+          "videoUrl": "https://video.example.com/CSE301/6",
+          "createdAt": "2025-12-20T01:52:37.453Z"
+        }
+      ],
+      "labs": [
+        {
+          "id": "69460170314518c73d213420",
+          "title": "Lab 1: Binary Arithmetic",
+          "labUrl": "/labs/CSE301/lab-1:-binary-arithmetic.pdf",
+          "createdAt": "2025-12-08T01:52:44.361Z"
+        },
+        {
+          "id": "69460171314518c73d213421",
+          "title": "Lab 2: Assembly Language Programming",
+          "labUrl": "/labs/CSE301/lab-2:-assembly-language-programming.pdf",
+          "createdAt": "2025-12-15T01:52:44.361Z"
+        },
+        {
+          "id": "69460171314518c73d213422",
+          "title": "Lab 3: CPU Simulation",
+          "labUrl": "/labs/CSE301/lab-3:-cpu-simulation.pdf",
+          "createdAt": "2025-12-22T01:52:44.361Z"
+        },
+        {
+          "id": "69460171314518c73d213423",
+          "title": "Lab 4: Cache Memory Analysis",
+          "labUrl": "/labs/CSE301/lab-4:-cache-memory-analysis.pdf",
+          "createdAt": "2025-12-29T01:52:44.361Z"
+        }
+      ],
+      "sheets": [
+        {
+          "id": "69460175314518c73d213435",
+          "title": "Problem Set 1: OS Fundamentals",
+          "sheetUrl": "/sheets/CSE301/problem-set-1:-os-fundamentals.pdf",
+          "createdAt": "2025-12-20T01:52:53.997Z"
+        },
+        {
+          "id": "69460176314518c73d213436",
+          "title": "Problem Set 2: Process Scheduling",
+          "sheetUrl": "/sheets/CSE301/problem-set-2:-process-scheduling.pdf",
+          "createdAt": "2025-12-20T01:52:54.964Z"
+        },
+        {
+          "id": "69460177314518c73d213437",
+          "title": "Problem Set 3: Synchronization",
+          "sheetUrl": "/sheets/CSE301/problem-set-3:-synchronization.pdf",
+          "createdAt": "2025-12-20T01:52:55.974Z"
+        },
+        {
+          "id": "69460178314518c73d213438",
+          "title": "Problem Set 4: Memory Management",
+          "sheetUrl": "/sheets/CSE301/problem-set-4:-memory-management.pdf",
+          "createdAt": "2025-12-20T01:52:56.400Z"
+        }
+      ],
+      "exams": [
+        {
+          "id": "6946017c314518c73d213447",
+          "title": "Midterm Exam",
+          "examUrl": "/exams/CSE301/midterm-exam.pdf",
+          "date": "2025-11-15T00:00:00.000Z"
+        },
+        {
+          "id": "6946017d314518c73d213448",
+          "title": "Final Exam",
+          "examUrl": "/exams/CSE301/final-exam.pdf",
+          "date": "2026-01-20T00:00:00.000Z"
+        }
+      ],
+      "announcements": [
+        {
+          "id": "6946017e314518c73d213451",
+          "title": "Welcome to Computer Architecture",
+          "content": "Welcome to CSE301! Please review the syllabus and prepare for our first lecture.",
+          "createdAt": "2025-12-20T01:53:02.995Z"
+        },
+        {
+          "id": "6946017f314518c73d213452",
+          "title": "Lab 2 Extended Deadline",
+          "content": "The deadline for Lab 2 has been extended by 3 days due to technical issues.",
+          "createdAt": "2025-12-20T01:53:03.224Z"
+        }
+      ],
+      "references": [
+        {
+          "id": "69460181314518c73d21345b",
+          "title": "Computer Organization and Design",
+          "description": "Patterson & Hennessy - Classic textbook on computer architecture",
+          "referenceurl": "https://www.example.com/ref1"
+        },
+        {
+          "id": "69460182314518c73d21345c",
+          "title": "Digital Design and Computer Architecture",
+          "description": "Harris & Harris - Modern approach to digital design",
+          "referenceurl": "https://www.example.com/ref2"
+        }
+      ],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213337",
+          "progress": 80,
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "id": "694600f1314518c73d21334a",
+      "code": "CSE302",
+      "title": "Operating Systems",
+      "description": "Operating Systems - Advanced Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Mohamed Hassan",
+      "level": 3,
+      "credits": 4,
+      "totalMaterials": 41,
+      "totalTasks": 6,
+      "createdAt": "2025-12-20T01:50:41.769Z",
+      "lectures": [
+        {
+          "id": "69460165314518c73d213405",
+          "title": "Introduction to Operating Systems",
+          "week": 1,
+          "duration": 45,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE302/introduction-to-operating-systems.pdf",
+          "videoUrl": "https://video.example.com/CSE302/1",
+          "createdAt": "2025-12-20T01:52:37.740Z"
+        },
+        {
+          "id": "69460166314518c73d213406",
+          "title": "Process Management",
+          "week": 2,
+          "duration": 50,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE302/process-management.pdf",
+          "videoUrl": "https://video.example.com/CSE302/2",
+          "createdAt": "2025-12-20T01:52:38.331Z"
+        },
+        {
+          "id": "69460166314518c73d213407",
+          "title": "CPU Scheduling Algorithms",
+          "week": 3,
+          "duration": 48,
+          "status": "current",
+          "slidesUrl": "/materials/CSE302/cpu-scheduling-algorithms.pdf",
+          "videoUrl": "https://video.example.com/CSE302/3",
+          "createdAt": "2025-12-20T01:52:38.574Z"
+        },
+        {
+          "id": "69460166314518c73d213408",
+          "title": "Process Synchronization",
+          "week": 4,
+          "duration": 52,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE302/process-synchronization.pdf",
+          "videoUrl": "https://video.example.com/CSE302/4",
+          "createdAt": "2025-12-20T01:52:38.791Z"
+        },
+        {
+          "id": "69460167314518c73d213409",
+          "title": "Deadlocks",
+          "week": 5,
+          "duration": 45,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE302/deadlocks.pdf",
+          "videoUrl": "https://video.example.com/CSE302/5",
+          "createdAt": "2025-12-20T01:52:39.031Z"
+        },
+        {
+          "id": "69460167314518c73d21340a",
+          "title": "Memory Management",
+          "week": 6,
+          "duration": 50,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE302/memory-management.pdf",
+          "videoUrl": "https://video.example.com/CSE302/6",
+          "createdAt": "2025-12-20T01:52:39.289Z"
+        },
+        {
+          "id": "69460167314518c73d21340b",
+          "title": "Virtual Memory",
+          "week": 7,
+          "duration": 55,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE302/virtual-memory.pdf",
+          "videoUrl": "https://video.example.com/CSE302/7",
+          "createdAt": "2025-12-20T01:52:39.569Z"
+        },
+        {
+          "id": "69460167314518c73d21340c",
+          "title": "File Systems Interface",
+          "week": 8,
+          "duration": 48,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE302/file-systems-interface.pdf",
+          "videoUrl": "https://video.example.com/CSE302/8",
+          "createdAt": "2025-12-20T01:52:39.798Z"
+        }
+      ],
+      "labs": [
+        {
+          "id": "69460171314518c73d213424",
+          "title": "Lab 1: Linux Commands and Shell Scripting",
+          "labUrl": "/labs/CSE302/lab-1:-linux-commands-and-shell-scripting.pdf",
+          "createdAt": "2025-11-16T01:52:44.361Z"
+        },
+        {
+          "id": "69460172314518c73d213425",
+          "title": "Lab 2: Process Creation and Management",
+          "labUrl": "/labs/CSE302/lab-2:-process-creation-and-management.pdf",
+          "createdAt": "2025-12-09T01:52:44.361Z"
+        },
+        {
+          "id": "69460172314518c73d213426",
+          "title": "Lab 3: CPU Scheduling Simulation",
+          "labUrl": "/labs/CSE302/lab-3:-cpu-scheduling-simulation.pdf",
+          "createdAt": "2025-12-16T01:52:44.361Z"
+        },
+        {
+          "id": "69460172314518c73d213427",
+          "title": "Lab 4: Synchronization Problems",
+          "labUrl": "/labs/CSE302/lab-4:-synchronization-problems.pdf",
+          "createdAt": "2025-12-23T01:52:44.361Z"
+        }
+      ],
+      "sheets": [
+        {
+          "id": "69460178314518c73d213439",
+          "title": "Problem Set 1: OS Fundamentals",
+          "sheetUrl": "/sheets/CSE302/problem-set-1:-os-fundamentals.pdf",
+          "createdAt": "2025-12-20T01:52:56.891Z"
+        },
+        {
+          "id": "69460179314518c73d21343a",
+          "title": "Problem Set 2: Process Scheduling",
+          "sheetUrl": "/sheets/CSE302/problem-set-2:-process-scheduling.pdf",
+          "createdAt": "2025-12-20T01:52:57.238Z"
+        },
+        {
+          "id": "69460179314518c73d21343b",
+          "title": "Problem Set 3: Synchronization",
+          "sheetUrl": "/sheets/CSE302/problem-set-3:-synchronization.pdf",
+          "createdAt": "2025-12-20T01:52:57.708Z"
+        },
+        {
+          "id": "69460179314518c73d21343c",
+          "title": "Problem Set 4: Memory Management",
+          "sheetUrl": "/sheets/CSE302/problem-set-4:-memory-management.pdf",
+          "createdAt": "2025-12-20T01:52:57.910Z"
+        }
+      ],
+      "exams": [
+        {
+          "id": "6946017d314518c73d213449",
+          "title": "Midterm Exam",
+          "examUrl": "/exams/CSE302/midterm-exam.pdf",
+          "date": "2025-11-18T00:00:00.000Z"
+        },
+        {
+          "id": "6946017d314518c73d21344a",
+          "title": "Final Exam",
+          "examUrl": "/exams/CSE302/final-exam.pdf",
+          "date": "2026-01-22T00:00:00.000Z"
+        }
+      ],
+      "announcements": [
+        {
+          "id": "6946017f314518c73d213453",
+          "title": "Course Introduction",
+          "content": "Welcome to Operating Systems! This course will cover fundamental OS concepts.",
+          "createdAt": "2025-12-20T01:53:03.452Z"
+        },
+        {
+          "id": "6946017f314518c73d213454",
+          "title": "Midterm Exam Announcement",
+          "content": "The midterm exam will be held on November 18th. It will cover weeks 1-6 material.",
+          "createdAt": "2025-12-20T01:53:03.706Z"
+        }
+      ],
+      "references": [
+        {
+          "id": "69460182314518c73d21345d",
+          "title": "Operating System Concepts",
+          "description": "Silberschatz, Galvin, Gagne - The dinosaur book",
+          "referenceurl": "https://www.example.com/ref3"
+        },
+        {
+          "id": "69460182314518c73d21345e",
+          "title": "Modern Operating Systems",
+          "description": "Tanenbaum - Comprehensive OS textbook",
+          "referenceurl": "https://www.example.com/ref4"
+        }
+      ],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213337",
+          "progress": 64,
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "id": "694600f2314518c73d21334b",
+      "code": "CSE303",
+      "title": "Database Systems",
+      "description": "Database Systems - Advanced Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Fatma Ali",
+      "level": 3,
+      "credits": 3,
+      "totalMaterials": 48,
+      "totalTasks": 4,
+      "createdAt": "2025-12-20T01:50:42.064Z",
+      "lectures": [
+        {
+          "id": "69460168314518c73d21340d",
+          "title": "Database Fundamentals",
+          "week": 1,
+          "duration": 45,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE303/database-fundamentals.pdf",
+          "videoUrl": "https://video.example.com/CSE303/1",
+          "createdAt": "2025-12-20T01:52:40.173Z"
+        },
+        {
+          "id": "69460168314518c73d21340e",
+          "title": "Relational Model",
+          "week": 2,
+          "duration": 50,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE303/relational-model.pdf",
+          "videoUrl": "https://video.example.com/CSE303/2",
+          "createdAt": "2025-12-20T01:52:40.538Z"
+        },
+        {
+          "id": "69460168314518c73d21340f",
+          "title": "SQL Basics",
+          "week": 3,
+          "duration": 48,
+          "status": "current",
+          "slidesUrl": "/materials/CSE303/sql-basics.pdf",
+          "videoUrl": "https://video.example.com/CSE303/3",
+          "createdAt": "2025-12-20T01:52:40.816Z"
+        },
+        {
+          "id": "69460169314518c73d213410",
+          "title": "Advanced SQL",
+          "week": 4,
+          "duration": 52,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE303/advanced-sql.pdf",
+          "videoUrl": "https://video.example.com/CSE303/4",
+          "createdAt": "2025-12-20T01:52:41.186Z"
+        },
+        {
+          "id": "69460169314518c73d213411",
+          "title": "Database Design",
+          "week": 5,
+          "duration": 45,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE303/database-design.pdf",
+          "videoUrl": "https://video.example.com/CSE303/5",
+          "createdAt": "2025-12-20T01:52:41.492Z"
+        },
+        {
+          "id": "69460169314518c73d213412",
+          "title": "Normalization",
+          "week": 6,
+          "duration": 50,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE303/normalization.pdf",
+          "videoUrl": "https://video.example.com/CSE303/6",
+          "createdAt": "2025-12-20T01:52:41.833Z"
+        }
+      ],
+      "labs": [
+        {
+          "id": "69460172314518c73d213428",
+          "title": "Lab 1: SQL Basics",
+          "labUrl": "/labs/CSE303/lab-1:-sql-basics.pdf",
+          "createdAt": "2025-11-21T01:52:44.361Z"
+        },
+        {
+          "id": "69460173314518c73d213429",
+          "title": "Lab 2: Database Design",
+          "labUrl": "/labs/CSE303/lab-2:-database-design.pdf",
+          "createdAt": "2025-12-11T01:52:44.361Z"
+        },
+        {
+          "id": "69460173314518c73d21342a",
+          "title": "Lab 3: Advanced Queries",
+          "labUrl": "/labs/CSE303/lab-3:-advanced-queries.pdf",
+          "createdAt": "2025-12-18T01:52:44.361Z"
+        },
+        {
+          "id": "69460173314518c73d21342b",
+          "title": "Lab 4: Transaction Management",
+          "labUrl": "/labs/CSE303/lab-4:-transaction-management.pdf",
+          "createdAt": "2025-12-25T01:52:44.361Z"
+        }
+      ],
+      "sheets": [
+        {
+          "id": "6946017a314518c73d21343d",
+          "title": "Problem Set 1: SQL Practice",
+          "sheetUrl": "/sheets/CSE303/problem-set-1:-sql-practice.pdf",
+          "createdAt": "2025-12-20T01:52:58.698Z"
+        },
+        {
+          "id": "6946017a314518c73d21343e",
+          "title": "Problem Set 2: Database Design",
+          "sheetUrl": "/sheets/CSE303/problem-set-2:-database-design.pdf",
+          "createdAt": "2025-12-20T01:52:58.898Z"
+        },
+        {
+          "id": "6946017b314518c73d21343f",
+          "title": "Problem Set 3: Normalization",
+          "sheetUrl": "/sheets/CSE303/problem-set-3:-normalization.pdf",
+          "createdAt": "2025-12-20T01:52:59.098Z"
+        }
+      ],
+      "exams": [
+        {
+          "id": "6946017d314518c73d21344b",
+          "title": "Midterm Exam",
+          "examUrl": "/exams/CSE303/midterm-exam.pdf",
+          "date": "2025-11-20T00:00:00.000Z"
+        },
+        {
+          "id": "6946017d314518c73d21344c",
+          "title": "Final Exam",
+          "examUrl": "/exams/CSE303/final-exam.pdf",
+          "date": "2026-01-25T00:00:00.000Z"
+        }
+      ],
+      "announcements": [
+        {
+          "id": "6946017f314518c73d213455",
+          "title": "Database Systems Overview",
+          "content": "Welcome! We will be using PostgreSQL for practical exercises.",
+          "createdAt": "2025-12-20T01:53:03.929Z"
+        }
+      ],
+      "references": [
+        {
+          "id": "69460183314518c73d21345f",
+          "title": "Database System Concepts",
+          "description": "Silberschatz, Korth, Sudarshan - Fundamental database concepts",
+          "referenceurl": "https://www.example.com/ref5"
+        },
+        {
+          "id": "69460183314518c73d213460",
+          "title": "SQL Tutorial",
+          "description": "W3Schools SQL reference and tutorials",
+          "referenceurl": "https://www.w3schools.com/sql/"
+        }
+      ],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213337",
+          "progress": 75,
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "id": "694600f2314518c73d21334c",
+      "code": "CSE304",
+      "title": "Computer Networks",
+      "description": "Computer Networks - Advanced Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Khaled Ibrahim",
+      "level": 3,
+      "credits": 3,
+      "totalMaterials": 46,
+      "totalTasks": 6,
+      "createdAt": "2025-12-20T01:50:42.331Z",
+      "lectures": [
+        {
+          "id": "6946016a314518c73d213413",
+          "title": "Introduction to Networks",
+          "week": 1,
+          "duration": 45,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE304/introduction-to-networks.pdf",
+          "videoUrl": "https://video.example.com/CSE304/1",
+          "createdAt": "2025-12-20T01:52:42.351Z"
+        },
+        {
+          "id": "6946016a314518c73d213414",
+          "title": "Network Protocols",
+          "week": 2,
+          "duration": 50,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE304/network-protocols.pdf",
+          "videoUrl": "https://video.example.com/CSE304/2",
+          "createdAt": "2025-12-20T01:52:42.811Z"
+        },
+        {
+          "id": "6946016b314518c73d213415",
+          "title": "TCP/IP Stack",
+          "week": 3,
+          "duration": 48,
+          "status": "completed",
+          "slidesUrl": "/materials/CSE304/tcp/ip-stack.pdf",
+          "videoUrl": "https://video.example.com/CSE304/3",
+          "createdAt": "2025-12-20T01:52:43.083Z"
+        },
+        {
+          "id": "6946016b314518c73d213416",
+          "title": "Network Security",
+          "week": 4,
+          "duration": 52,
+          "status": "current",
+          "slidesUrl": "/materials/CSE304/network-security.pdf",
+          "videoUrl": "https://video.example.com/CSE304/4",
+          "createdAt": "2025-12-20T01:52:43.795Z"
+        },
+        {
+          "id": "6946016c314518c73d213417",
+          "title": "Routing Algorithms",
+          "week": 5,
+          "duration": 45,
+          "status": "locked",
+          "slidesUrl": "/materials/CSE304/routing-algorithms.pdf",
+          "videoUrl": "https://video.example.com/CSE304/5",
+          "createdAt": "2025-12-20T01:52:44.063Z"
+        }
+      ],
+      "labs": [
+        {
+          "id": "69460173314518c73d21342c",
+          "title": "Lab 1: Network Configuration",
+          "labUrl": "/labs/CSE304/lab-1:-network-configuration.pdf",
+          "createdAt": "2025-11-26T01:52:44.361Z"
+        },
+        {
+          "id": "69460174314518c73d21342d",
+          "title": "Lab 2: Socket Programming",
+          "labUrl": "/labs/CSE304/lab-2:-socket-programming.pdf",
+          "createdAt": "2025-12-13T01:52:44.361Z"
+        },
+        {
+          "id": "69460174314518c73d21342e",
+          "title": "Lab 3: Network Security",
+          "labUrl": "/labs/CSE304/lab-3:-network-security.pdf",
+          "createdAt": "2025-12-20T01:52:44.361Z"
+        }
+      ],
+      "sheets": [
+        {
+          "id": "6946017b314518c73d213440",
+          "title": "Problem Set 1: Network Basics",
+          "sheetUrl": "/sheets/CSE304/problem-set-1:-network-basics.pdf",
+          "createdAt": "2025-12-20T01:52:59.352Z"
+        },
+        {
+          "id": "6946017b314518c73d213441",
+          "title": "Problem Set 2: TCP/IP",
+          "sheetUrl": "/sheets/CSE304/problem-set-2:-tcp/ip.pdf",
+          "createdAt": "2025-12-20T01:52:59.555Z"
+        },
+        {
+          "id": "6946017b314518c73d213442",
+          "title": "Problem Set 3: Routing",
+          "sheetUrl": "/sheets/CSE304/problem-set-3:-routing.pdf",
+          "createdAt": "2025-12-20T01:52:59.762Z"
+        }
+      ],
+      "exams": [
+        {
+          "id": "6946017e314518c73d21344d",
+          "title": "Midterm Exam",
+          "examUrl": "/exams/CSE304/midterm-exam.pdf",
+          "date": "2025-11-22T00:00:00.000Z"
+        },
+        {
+          "id": "6946017e314518c73d21344e",
+          "title": "Final Exam",
+          "examUrl": "/exams/CSE304/final-exam.pdf",
+          "date": "2026-01-27T00:00:00.000Z"
+        }
+      ],
+      "announcements": [
+        {
+          "id": "69460180314518c73d213456",
+          "title": "Networks Course Start",
+          "content": "Welcome to Computer Networks! Please install Wireshark for network analysis labs.",
+          "createdAt": "2025-12-20T01:53:04.146Z"
+        }
+      ],
+      "references": [
+        {
+          "id": "69460183314518c73d213461",
+          "title": "Computer Networks",
+          "description": "Tanenbaum & Wetherall - Classic networks textbook",
+          "referenceurl": "https://www.example.com/ref6"
+        },
+        {
+          "id": "69460184314518c73d213462",
+          "title": "TCP/IP Illustrated",
+          "description": "Stevens - Detailed TCP/IP protocol analysis",
+          "referenceurl": "https://www.example.com/ref7"
+        }
+      ],
+      "enrolledStudents": [
+        {
+          "userId": "694600e8314518c73d213337",
+          "progress": 67,
+          "isCompleted": false
+        }
+      ]
+    },
+    {
+      "id": "694600f2314518c73d21334d",
+      "code": "CSE305",
+      "title": "Software Engineering",
+      "description": "Software Engineering - Advanced Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Amr Youssef",
+      "level": 3,
+      "credits": 4,
+      "totalMaterials": 30,
+      "totalTasks": 4,
+      "createdAt": "2025-12-20T01:50:42.588Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f2314518c73d21334e",
+      "code": "CSE306",
+      "title": "Theory of Computation",
+      "description": "Theory of Computation - Advanced Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Nabil Ahmed",
+      "level": 3,
+      "credits": 3,
+      "totalMaterials": 49,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:42.840Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f3314518c73d21334f",
+      "code": "MATH301",
+      "title": "Numerical Analysis",
+      "description": "Numerical Analysis - Advanced Level course covering essential topics and practical applications.",
+      "instructor": "Dr. Hoda Said",
+      "level": 3,
+      "credits": 3,
+      "totalMaterials": 47,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:43.132Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f3314518c73d213350",
+      "code": "CSE401",
+      "title": "Artificial Intelligence",
+      "description": "Artificial Intelligence - Specialization Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Ahmed Farouk",
+      "level": 4,
+      "credits": 4,
+      "totalMaterials": 41,
+      "totalTasks": 6,
+      "createdAt": "2025-12-20T01:50:43.392Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f3314518c73d213351",
+      "code": "CSE402",
+      "title": "Compiler Design",
+      "description": "Compiler Design - Specialization Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Hossam Ali",
+      "level": 4,
+      "credits": 3,
+      "totalMaterials": 49,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:43.743Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f4314518c73d213352",
+      "code": "CSE403",
+      "title": "Machine Learning",
+      "description": "Machine Learning - Specialization Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Sara Hassan",
+      "level": 4,
+      "credits": 4,
+      "totalMaterials": 33,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:44.342Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f5314518c73d213353",
+      "code": "CSE404",
+      "title": "Cybersecurity",
+      "description": "Cybersecurity - Specialization Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Tarek Mohamed",
+      "level": 4,
+      "credits": 3,
+      "totalMaterials": 34,
+      "totalTasks": 6,
+      "createdAt": "2025-12-20T01:50:45.131Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f5314518c73d213354",
+      "code": "CSE405",
+      "title": "Cloud Computing",
+      "description": "Cloud Computing - Specialization Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Yasser Ibrahim",
+      "level": 4,
+      "credits": 3,
+      "totalMaterials": 39,
+      "totalTasks": 4,
+      "createdAt": "2025-12-20T01:50:45.356Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f5314518c73d213355",
+      "code": "CSE406",
+      "title": "IoT Systems",
+      "description": "IoT Systems - Specialization Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Marwa Ahmed",
+      "level": 4,
+      "credits": 3,
+      "totalMaterials": 47,
+      "totalTasks": 4,
+      "createdAt": "2025-12-20T01:50:45.620Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f5314518c73d213356",
+      "code": "CSE499",
+      "title": "Graduation Project",
+      "description": "Graduation Project - Specialization Year course covering essential topics and practical applications.",
+      "instructor": "Various Supervisors",
+      "level": 4,
+      "credits": 6,
+      "totalMaterials": 36,
+      "totalTasks": 5,
+      "createdAt": "2025-12-20T01:50:45.838Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    },
+    {
+      "id": "694600f6314518c73d213357",
+      "code": "MGMT401",
+      "title": "Project Management",
+      "description": "Project Management - Specialization Year course covering essential topics and practical applications.",
+      "instructor": "Dr. Noha Mahmoud",
+      "level": 4,
+      "credits": 4,
+      "totalMaterials": 34,
+      "totalTasks": 4,
+      "createdAt": "2025-12-20T01:50:46.050Z",
+      "lectures": [],
+      "labs": [],
+      "sheets": [],
+      "exams": [],
+      "announcements": [],
+      "references": [],
+      "enrolledStudents": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "694600f6314518c73d213358",
+      "title": "CSE101 - Lab 1",
+      "description": "Lab for Introduction to Programming. Complete all requirements and submit before deadline.",
+      "courseId": "694600e9314518c73d213339",
+      "courseCode": "CSE101",
+      "deadline": "2025-12-25T01:50:46.266Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:46.273Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600f6314518c73d213359",
+      "title": "CSE101 - Assignment 1",
+      "description": "Assignment for Introduction to Programming. Complete all requirements and submit before deadline.",
+      "courseId": "694600e9314518c73d213339",
+      "courseCode": "CSE101",
+      "deadline": "2025-12-30T01:50:46.500Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:46.502Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600f6314518c73d21335a",
+      "title": "CSE101 - Quiz 1",
+      "description": "Quiz for Introduction to Programming. Complete all requirements and submit before deadline.",
+      "courseId": "694600e9314518c73d213339",
+      "courseCode": "CSE101",
+      "deadline": "2025-12-27T01:50:46.708Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:46.709Z",
+      "completionRate": 100
+    },
+    {
+      "id": "694600f6314518c73d21335b",
+      "title": "CSE101 - Lab 2",
+      "description": "Lab for Introduction to Programming. Complete all requirements and submit before deadline.",
+      "courseId": "694600e9314518c73d213339",
+      "courseCode": "CSE101",
+      "deadline": "2026-01-01T01:50:46.925Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:46.927Z",
+      "completionRate": 100
+    },
+    {
+      "id": "694600f7314518c73d21335c",
+      "title": "CSE101 - Project Milestone",
+      "description": "Project for Introduction to Programming. Complete all requirements and submit before deadline.",
+      "courseId": "694600e9314518c73d213339",
+      "courseCode": "CSE101",
+      "deadline": "2026-01-07T01:50:47.142Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:47.144Z",
+      "completionRate": 100
+    },
+    {
+      "id": "694600f7314518c73d21335d",
+      "title": "CSE102 - Lab 1",
+      "description": "Lab for Digital Logic Design. Complete all requirements and submit before deadline.",
+      "courseId": "694600ea314518c73d21333a",
+      "courseCode": "CSE102",
+      "deadline": "2025-12-25T01:50:47.370Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:47.372Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600f7314518c73d21335e",
+      "title": "CSE102 - Assignment 1",
+      "description": "Assignment for Digital Logic Design. Complete all requirements and submit before deadline.",
+      "courseId": "694600ea314518c73d21333a",
+      "courseCode": "CSE102",
+      "deadline": "2025-12-30T01:50:47.582Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:47.583Z",
+      "completionRate": 100
+    },
+    {
+      "id": "694600f7314518c73d21335f",
+      "title": "CSE102 - Quiz 1",
+      "description": "Quiz for Digital Logic Design. Complete all requirements and submit before deadline.",
+      "courseId": "694600ea314518c73d21333a",
+      "courseCode": "CSE102",
+      "deadline": "2025-12-27T01:50:47.781Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:47.782Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600f8314518c73d213360",
+      "title": "CSE102 - Lab 2",
+      "description": "Lab for Digital Logic Design. Complete all requirements and submit before deadline.",
+      "courseId": "694600ea314518c73d21333a",
+      "courseCode": "CSE102",
+      "deadline": "2026-01-01T01:50:48.002Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:48.004Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600f8314518c73d213361",
+      "title": "CSE102 - Project Milestone",
+      "description": "Project for Digital Logic Design. Complete all requirements and submit before deadline.",
+      "courseId": "694600ea314518c73d21333a",
+      "courseCode": "CSE102",
+      "deadline": "2026-01-07T01:50:48.228Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:48.229Z",
+      "completionRate": 100
+    },
+    {
+      "id": "694600f8314518c73d213362",
+      "title": "MATH101 - Lab 1",
+      "description": "Lab for Calculus I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333b",
+      "courseCode": "MATH101",
+      "deadline": "2025-12-25T01:50:48.483Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:48.484Z",
+      "completionRate": 100
+    },
+    {
+      "id": "694600f8314518c73d213363",
+      "title": "MATH101 - Assignment 1",
+      "description": "Assignment for Calculus I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333b",
+      "courseCode": "MATH101",
+      "deadline": "2025-12-30T01:50:48.709Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:48.710Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600f8314518c73d213364",
+      "title": "MATH101 - Quiz 1",
+      "description": "Quiz for Calculus I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333b",
+      "courseCode": "MATH101",
+      "deadline": "2025-12-27T01:50:48.913Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:48.915Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600f9314518c73d213365",
+      "title": "MATH101 - Lab 2",
+      "description": "Lab for Calculus I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333b",
+      "courseCode": "MATH101",
+      "deadline": "2026-01-01T01:50:49.119Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:49.121Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600f9314518c73d213366",
+      "title": "MATH101 - Project Milestone",
+      "description": "Project for Calculus I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333b",
+      "courseCode": "MATH101",
+      "deadline": "2026-01-07T01:50:49.333Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:49.335Z",
+      "completionRate": 100
+    },
+    {
+      "id": "694600f9314518c73d213367",
+      "title": "MATH101 - Lab 3",
+      "description": "Lab for Calculus I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333b",
+      "courseCode": "MATH101",
+      "deadline": "2026-01-10T01:50:49.557Z",
+      "priority": "low",
+      "createdAt": "2025-12-20T01:50:49.558Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600f9314518c73d213368",
+      "title": "PHYS101 - Lab 1",
+      "description": "Lab for Physics I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333c",
+      "courseCode": "PHYS101",
+      "deadline": "2025-12-25T01:50:49.923Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:49.924Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fa314518c73d213369",
+      "title": "PHYS101 - Assignment 1",
+      "description": "Assignment for Physics I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333c",
+      "courseCode": "PHYS101",
+      "deadline": "2025-12-30T01:50:50.121Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:50.123Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fa314518c73d21336a",
+      "title": "PHYS101 - Quiz 1",
+      "description": "Quiz for Physics I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333c",
+      "courseCode": "PHYS101",
+      "deadline": "2025-12-27T01:50:50.807Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:50.808Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fb314518c73d21336b",
+      "title": "PHYS101 - Lab 2",
+      "description": "Lab for Physics I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333c",
+      "courseCode": "PHYS101",
+      "deadline": "2026-01-01T01:50:51.119Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:51.121Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fb314518c73d21336c",
+      "title": "PHYS101 - Project Milestone",
+      "description": "Project for Physics I. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333c",
+      "courseCode": "PHYS101",
+      "deadline": "2026-01-07T01:50:51.319Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:51.321Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fb314518c73d21336d",
+      "title": "ENG101 - Lab 1",
+      "description": "Lab for English Communication. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333d",
+      "courseCode": "ENG101",
+      "deadline": "2025-12-25T01:50:51.521Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:51.522Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fb314518c73d21336e",
+      "title": "ENG101 - Assignment 1",
+      "description": "Assignment for English Communication. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333d",
+      "courseCode": "ENG101",
+      "deadline": "2025-12-30T01:50:51.722Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:51.723Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fb314518c73d21336f",
+      "title": "ENG101 - Quiz 1",
+      "description": "Quiz for English Communication. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333d",
+      "courseCode": "ENG101",
+      "deadline": "2025-12-27T01:50:51.926Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:51.928Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fc314518c73d213370",
+      "title": "ENG101 - Lab 2",
+      "description": "Lab for English Communication. Complete all requirements and submit before deadline.",
+      "courseId": "694600eb314518c73d21333d",
+      "courseCode": "ENG101",
+      "deadline": "2026-01-01T01:50:52.125Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:52.127Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fc314518c73d213371",
+      "title": "CSE103 - Lab 1",
+      "description": "Lab for Computer Organization. Complete all requirements and submit before deadline.",
+      "courseId": "694600ec314518c73d21333e",
+      "courseCode": "CSE103",
+      "deadline": "2025-12-25T01:50:52.326Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:52.328Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fc314518c73d213372",
+      "title": "CSE103 - Assignment 1",
+      "description": "Assignment for Computer Organization. Complete all requirements and submit before deadline.",
+      "courseId": "694600ec314518c73d21333e",
+      "courseCode": "CSE103",
+      "deadline": "2025-12-30T01:50:52.535Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:52.537Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fd314518c73d213373",
+      "title": "CSE103 - Quiz 1",
+      "description": "Quiz for Computer Organization. Complete all requirements and submit before deadline.",
+      "courseId": "694600ec314518c73d21333e",
+      "courseCode": "CSE103",
+      "deadline": "2025-12-27T01:50:53.354Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:53.356Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fd314518c73d213374",
+      "title": "CSE103 - Lab 2",
+      "description": "Lab for Computer Organization. Complete all requirements and submit before deadline.",
+      "courseId": "694600ec314518c73d21333e",
+      "courseCode": "CSE103",
+      "deadline": "2026-01-01T01:50:53.560Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:53.562Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fd314518c73d213375",
+      "title": "CSE103 - Project Milestone",
+      "description": "Project for Computer Organization. Complete all requirements and submit before deadline.",
+      "courseId": "694600ec314518c73d21333e",
+      "courseCode": "CSE103",
+      "deadline": "2026-01-07T01:50:53.767Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:53.769Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fd314518c73d213376",
+      "title": "CSE103 - Lab 3",
+      "description": "Lab for Computer Organization. Complete all requirements and submit before deadline.",
+      "courseId": "694600ec314518c73d21333e",
+      "courseCode": "CSE103",
+      "deadline": "2026-01-10T01:50:53.981Z",
+      "priority": "low",
+      "createdAt": "2025-12-20T01:50:53.983Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fe314518c73d213377",
+      "title": "MATH102 - Lab 1",
+      "description": "Lab for Linear Algebra. Complete all requirements and submit before deadline.",
+      "courseId": "694600ed314518c73d21333f",
+      "courseCode": "MATH102",
+      "deadline": "2025-12-25T01:50:54.180Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:54.181Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fe314518c73d213378",
+      "title": "MATH102 - Assignment 1",
+      "description": "Assignment for Linear Algebra. Complete all requirements and submit before deadline.",
+      "courseId": "694600ed314518c73d21333f",
+      "courseCode": "MATH102",
+      "deadline": "2025-12-30T01:50:54.382Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:54.383Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fe314518c73d213379",
+      "title": "MATH102 - Quiz 1",
+      "description": "Quiz for Linear Algebra. Complete all requirements and submit before deadline.",
+      "courseId": "694600ed314518c73d21333f",
+      "courseCode": "MATH102",
+      "deadline": "2025-12-27T01:50:54.590Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:54.591Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fe314518c73d21337a",
+      "title": "MATH102 - Lab 2",
+      "description": "Lab for Linear Algebra. Complete all requirements and submit before deadline.",
+      "courseId": "694600ed314518c73d21333f",
+      "courseCode": "MATH102",
+      "deadline": "2026-01-01T01:50:54.789Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:54.790Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600fe314518c73d21337b",
+      "title": "MATH102 - Project Milestone",
+      "description": "Project for Linear Algebra. Complete all requirements and submit before deadline.",
+      "courseId": "694600ed314518c73d21333f",
+      "courseCode": "MATH102",
+      "deadline": "2026-01-07T01:50:54.994Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:54.995Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600ff314518c73d21337c",
+      "title": "MATH102 - Lab 3",
+      "description": "Lab for Linear Algebra. Complete all requirements and submit before deadline.",
+      "courseId": "694600ed314518c73d21333f",
+      "courseCode": "MATH102",
+      "deadline": "2026-01-10T01:50:55.204Z",
+      "priority": "low",
+      "createdAt": "2025-12-20T01:50:55.205Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600ff314518c73d21337d",
+      "title": "HUM101 - Lab 1",
+      "description": "Lab for Engineering Ethics. Complete all requirements and submit before deadline.",
+      "courseId": "694600ed314518c73d213340",
+      "courseCode": "HUM101",
+      "deadline": "2025-12-25T01:50:55.405Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:55.406Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600ff314518c73d21337e",
+      "title": "HUM101 - Assignment 1",
+      "description": "Assignment for Engineering Ethics. Complete all requirements and submit before deadline.",
+      "courseId": "694600ed314518c73d213340",
+      "courseCode": "HUM101",
+      "deadline": "2025-12-30T01:50:55.618Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:50:55.620Z",
+      "completionRate": 0
+    },
+    {
+      "id": "694600ff314518c73d21337f",
+      "title": "HUM101 - Quiz 1",
+      "description": "Quiz for Engineering Ethics. Complete all requirements and submit before deadline.",
+      "courseId": "694600ed314518c73d213340",
+      "courseCode": "HUM101",
+      "deadline": "2025-12-27T01:50:55.862Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:50:55.864Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460105314518c73d213380",
+      "title": "HUM101 - Lab 2",
+      "description": "Lab for Engineering Ethics. Complete all requirements and submit before deadline.",
+      "courseId": "694600ed314518c73d213340",
+      "courseCode": "HUM101",
+      "deadline": "2026-01-01T01:51:01.273Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:01.275Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460107314518c73d213381",
+      "title": "CSE201 - Lab 1",
+      "description": "Lab for Data Structures. Complete all requirements and submit before deadline.",
+      "courseId": "694600ee314518c73d213341",
+      "courseCode": "CSE201",
+      "deadline": "2025-12-25T01:51:03.752Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:03.754Z",
+      "completionRate": 100
+    },
+    {
+      "id": "6946010a314518c73d213382",
+      "title": "CSE201 - Assignment 1",
+      "description": "Assignment for Data Structures. Complete all requirements and submit before deadline.",
+      "courseId": "694600ee314518c73d213341",
+      "courseCode": "CSE201",
+      "deadline": "2025-12-30T01:51:06.882Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:06.884Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460111314518c73d213383",
+      "title": "CSE201 - Quiz 1",
+      "description": "Quiz for Data Structures. Complete all requirements and submit before deadline.",
+      "courseId": "694600ee314518c73d213341",
+      "courseCode": "CSE201",
+      "deadline": "2025-12-27T01:51:13.741Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:13.743Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460119314518c73d213384",
+      "title": "CSE201 - Lab 2",
+      "description": "Lab for Data Structures. Complete all requirements and submit before deadline.",
+      "courseId": "694600ee314518c73d213341",
+      "courseCode": "CSE201",
+      "deadline": "2026-01-01T01:51:21.762Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:21.763Z",
+      "completionRate": 100
+    },
+    {
+      "id": "6946011f314518c73d213385",
+      "title": "CSE201 - Project Milestone",
+      "description": "Project for Data Structures. Complete all requirements and submit before deadline.",
+      "courseId": "694600ee314518c73d213341",
+      "courseCode": "CSE201",
+      "deadline": "2026-01-07T01:51:27.397Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:27.398Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460120314518c73d213386",
+      "title": "CSE202 - Lab 1",
+      "description": "Lab for Object-Oriented Programming. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213342",
+      "courseCode": "CSE202",
+      "deadline": "2025-12-25T01:51:28.721Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:28.722Z",
+      "completionRate": 50
+    },
+    {
+      "id": "69460121314518c73d213387",
+      "title": "CSE202 - Assignment 1",
+      "description": "Assignment for Object-Oriented Programming. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213342",
+      "courseCode": "CSE202",
+      "deadline": "2025-12-30T01:51:29.642Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:29.643Z",
+      "completionRate": 50
+    },
+    {
+      "id": "69460122314518c73d213388",
+      "title": "CSE202 - Quiz 1",
+      "description": "Quiz for Object-Oriented Programming. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213342",
+      "courseCode": "CSE202",
+      "deadline": "2025-12-27T01:51:30.640Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:30.641Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460124314518c73d213389",
+      "title": "CSE202 - Lab 2",
+      "description": "Lab for Object-Oriented Programming. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213342",
+      "courseCode": "CSE202",
+      "deadline": "2026-01-01T01:51:32.223Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:32.224Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460124314518c73d21338a",
+      "title": "CSE203 - Lab 1",
+      "description": "Lab for Algorithms. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213343",
+      "courseCode": "CSE203",
+      "deadline": "2025-12-25T01:51:32.474Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:32.476Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460125314518c73d21338b",
+      "title": "CSE203 - Assignment 1",
+      "description": "Assignment for Algorithms. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213343",
+      "courseCode": "CSE203",
+      "deadline": "2025-12-30T01:51:33.002Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:33.003Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460126314518c73d21338c",
+      "title": "CSE203 - Quiz 1",
+      "description": "Quiz for Algorithms. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213343",
+      "courseCode": "CSE203",
+      "deadline": "2025-12-27T01:51:34.094Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:34.095Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460126314518c73d21338d",
+      "title": "CSE203 - Lab 2",
+      "description": "Lab for Algorithms. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213343",
+      "courseCode": "CSE203",
+      "deadline": "2026-01-01T01:51:34.346Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:34.347Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460126314518c73d21338e",
+      "title": "CSE203 - Project Milestone",
+      "description": "Project for Algorithms. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213343",
+      "courseCode": "CSE203",
+      "deadline": "2026-01-07T01:51:34.931Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:34.932Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460127314518c73d21338f",
+      "title": "CSE204 - Lab 1",
+      "description": "Lab for Discrete Mathematics. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213344",
+      "courseCode": "CSE204",
+      "deadline": "2025-12-25T01:51:35.797Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:35.799Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460128314518c73d213390",
+      "title": "CSE204 - Assignment 1",
+      "description": "Assignment for Discrete Mathematics. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213344",
+      "courseCode": "CSE204",
+      "deadline": "2025-12-30T01:51:36.547Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:36.548Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460129314518c73d213391",
+      "title": "CSE204 - Quiz 1",
+      "description": "Quiz for Discrete Mathematics. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213344",
+      "courseCode": "CSE204",
+      "deadline": "2025-12-27T01:51:37.349Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:37.351Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946012a314518c73d213392",
+      "title": "CSE204 - Lab 2",
+      "description": "Lab for Discrete Mathematics. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213344",
+      "courseCode": "CSE204",
+      "deadline": "2026-01-01T01:51:38.043Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:38.044Z",
+      "completionRate": 100
+    },
+    {
+      "id": "6946012a314518c73d213393",
+      "title": "CSE204 - Project Milestone",
+      "description": "Project for Discrete Mathematics. Complete all requirements and submit before deadline.",
+      "courseId": "694600ef314518c73d213344",
+      "courseCode": "CSE204",
+      "deadline": "2026-01-07T01:51:38.784Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:38.785Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946012b314518c73d213394",
+      "title": "MATH201 - Lab 1",
+      "description": "Lab for Probability & Statistics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213345",
+      "courseCode": "MATH201",
+      "deadline": "2025-12-25T01:51:39.229Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:39.230Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946012c314518c73d213395",
+      "title": "MATH201 - Assignment 1",
+      "description": "Assignment for Probability & Statistics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213345",
+      "courseCode": "MATH201",
+      "deadline": "2025-12-30T01:51:40.501Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:40.502Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946012d314518c73d213396",
+      "title": "MATH201 - Quiz 1",
+      "description": "Quiz for Probability & Statistics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213345",
+      "courseCode": "MATH201",
+      "deadline": "2025-12-27T01:51:41.504Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:41.506Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946012e314518c73d213397",
+      "title": "MATH201 - Lab 2",
+      "description": "Lab for Probability & Statistics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213345",
+      "courseCode": "MATH201",
+      "deadline": "2026-01-01T01:51:42.185Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:42.186Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946012f314518c73d213398",
+      "title": "MATH201 - Project Milestone",
+      "description": "Project for Probability & Statistics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213345",
+      "courseCode": "MATH201",
+      "deadline": "2026-01-07T01:51:43.171Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:43.172Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460131314518c73d213399",
+      "title": "CSE205 - Lab 1",
+      "description": "Lab for Web Development. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213346",
+      "courseCode": "CSE205",
+      "deadline": "2025-12-25T01:51:45.056Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:45.057Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460132314518c73d21339a",
+      "title": "CSE205 - Assignment 1",
+      "description": "Assignment for Web Development. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213346",
+      "courseCode": "CSE205",
+      "deadline": "2025-12-30T01:51:46.244Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:46.245Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460132314518c73d21339b",
+      "title": "CSE205 - Quiz 1",
+      "description": "Quiz for Web Development. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213346",
+      "courseCode": "CSE205",
+      "deadline": "2025-12-27T01:51:46.678Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:46.679Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460132314518c73d21339c",
+      "title": "CSE205 - Lab 2",
+      "description": "Lab for Web Development. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213346",
+      "courseCode": "CSE205",
+      "deadline": "2026-01-01T01:51:46.957Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:46.958Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460133314518c73d21339d",
+      "title": "CSE205 - Project Milestone",
+      "description": "Project for Web Development. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213346",
+      "courseCode": "CSE205",
+      "deadline": "2026-01-07T01:51:47.189Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:47.190Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460133314518c73d21339e",
+      "title": "CSE205 - Lab 3",
+      "description": "Lab for Web Development. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213346",
+      "courseCode": "CSE205",
+      "deadline": "2026-01-10T01:51:47.407Z",
+      "priority": "low",
+      "createdAt": "2025-12-20T01:51:47.408Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460133314518c73d21339f",
+      "title": "ENG201 - Lab 1",
+      "description": "Lab for Technical Writing. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213347",
+      "courseCode": "ENG201",
+      "deadline": "2025-12-25T01:51:47.625Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:47.626Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460133314518c73d2133a0",
+      "title": "ENG201 - Assignment 1",
+      "description": "Assignment for Technical Writing. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213347",
+      "courseCode": "ENG201",
+      "deadline": "2025-12-30T01:51:47.845Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:47.846Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460134314518c73d2133a1",
+      "title": "ENG201 - Quiz 1",
+      "description": "Quiz for Technical Writing. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213347",
+      "courseCode": "ENG201",
+      "deadline": "2025-12-27T01:51:48.055Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:48.056Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460134314518c73d2133a2",
+      "title": "ENG201 - Lab 2",
+      "description": "Lab for Technical Writing. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213347",
+      "courseCode": "ENG201",
+      "deadline": "2026-01-01T01:51:48.356Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:48.357Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460134314518c73d2133a3",
+      "title": "ENG201 - Project Milestone",
+      "description": "Project for Technical Writing. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213347",
+      "courseCode": "ENG201",
+      "deadline": "2026-01-07T01:51:48.634Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:48.636Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460135314518c73d2133a4",
+      "title": "PHYS201 - Lab 1",
+      "description": "Lab for Electronics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213348",
+      "courseCode": "PHYS201",
+      "deadline": "2025-12-25T01:51:49.308Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:49.309Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460136314518c73d2133a5",
+      "title": "PHYS201 - Assignment 1",
+      "description": "Assignment for Electronics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213348",
+      "courseCode": "PHYS201",
+      "deadline": "2025-12-30T01:51:50.418Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:50.419Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460138314518c73d2133a6",
+      "title": "PHYS201 - Quiz 1",
+      "description": "Quiz for Electronics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213348",
+      "courseCode": "PHYS201",
+      "deadline": "2025-12-27T01:51:52.189Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:52.190Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460139314518c73d2133a7",
+      "title": "PHYS201 - Lab 2",
+      "description": "Lab for Electronics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213348",
+      "courseCode": "PHYS201",
+      "deadline": "2026-01-01T01:51:53.261Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:53.262Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460139314518c73d2133a8",
+      "title": "PHYS201 - Project Milestone",
+      "description": "Project for Electronics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213348",
+      "courseCode": "PHYS201",
+      "deadline": "2026-01-07T01:51:53.559Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:53.561Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460139314518c73d2133a9",
+      "title": "PHYS201 - Lab 3",
+      "description": "Lab for Electronics. Complete all requirements and submit before deadline.",
+      "courseId": "694600f0314518c73d213348",
+      "courseCode": "PHYS201",
+      "deadline": "2026-01-10T01:51:53.847Z",
+      "priority": "low",
+      "createdAt": "2025-12-20T01:51:53.849Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946013b314518c73d2133aa",
+      "title": "CSE301 - Lab 1",
+      "description": "Lab for Computer Architecture. Complete all requirements and submit before deadline.",
+      "courseId": "694600f1314518c73d213349",
+      "courseCode": "CSE301",
+      "deadline": "2025-12-25T01:51:55.181Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:55.182Z",
+      "completionRate": 100
+    },
+    {
+      "id": "6946013b314518c73d2133ab",
+      "title": "CSE301 - Assignment 1",
+      "description": "Assignment for Computer Architecture. Complete all requirements and submit before deadline.",
+      "courseId": "694600f1314518c73d213349",
+      "courseCode": "CSE301",
+      "deadline": "2025-12-30T01:51:55.568Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:55.570Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946013c314518c73d2133ac",
+      "title": "CSE301 - Quiz 1",
+      "description": "Quiz for Computer Architecture. Complete all requirements and submit before deadline.",
+      "courseId": "694600f1314518c73d213349",
+      "courseCode": "CSE301",
+      "deadline": "2025-12-27T01:51:56.196Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:56.197Z",
+      "completionRate": 100
+    },
+    {
+      "id": "6946013d314518c73d2133ad",
+      "title": "CSE301 - Lab 2",
+      "description": "Lab for Computer Architecture. Complete all requirements and submit before deadline.",
+      "courseId": "694600f1314518c73d213349",
+      "courseCode": "CSE301",
+      "deadline": "2026-01-01T01:51:57.080Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:57.082Z",
+      "completionRate": 100
+    },
+    {
+      "id": "6946013d314518c73d2133ae",
+      "title": "CSE302 - Lab 1",
+      "description": "Lab for Operating Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f1314518c73d21334a",
+      "courseCode": "CSE302",
+      "deadline": "2025-12-25T01:51:57.825Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:57.827Z",
+      "completionRate": 100
+    },
+    {
+      "id": "6946013e314518c73d2133af",
+      "title": "CSE302 - Assignment 1",
+      "description": "Assignment for Operating Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f1314518c73d21334a",
+      "courseCode": "CSE302",
+      "deadline": "2025-12-30T01:51:58.714Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:51:58.715Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946013f314518c73d2133b0",
+      "title": "CSE302 - Quiz 1",
+      "description": "Quiz for Operating Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f1314518c73d21334a",
+      "courseCode": "CSE302",
+      "deadline": "2025-12-27T01:51:59.401Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:59.402Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946013f314518c73d2133b1",
+      "title": "CSE302 - Lab 2",
+      "description": "Lab for Operating Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f1314518c73d21334a",
+      "courseCode": "CSE302",
+      "deadline": "2026-01-01T01:51:59.758Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:51:59.759Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460140314518c73d2133b2",
+      "title": "CSE302 - Project Milestone",
+      "description": "Project for Operating Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f1314518c73d21334a",
+      "courseCode": "CSE302",
+      "deadline": "2026-01-07T01:52:00.487Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:00.489Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460141314518c73d2133b3",
+      "title": "CSE302 - Lab 3",
+      "description": "Lab for Operating Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f1314518c73d21334a",
+      "courseCode": "CSE302",
+      "deadline": "2026-01-10T01:52:01.293Z",
+      "priority": "low",
+      "createdAt": "2025-12-20T01:52:01.294Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460141314518c73d2133b4",
+      "title": "CSE303 - Lab 1",
+      "description": "Lab for Database Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334b",
+      "courseCode": "CSE303",
+      "deadline": "2025-12-25T01:52:01.497Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:01.499Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460141314518c73d2133b5",
+      "title": "CSE303 - Assignment 1",
+      "description": "Assignment for Database Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334b",
+      "courseCode": "CSE303",
+      "deadline": "2025-12-30T01:52:01.960Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:01.961Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460142314518c73d2133b6",
+      "title": "CSE303 - Quiz 1",
+      "description": "Quiz for Database Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334b",
+      "courseCode": "CSE303",
+      "deadline": "2025-12-27T01:52:02.358Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:02.359Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460142314518c73d2133b7",
+      "title": "CSE303 - Lab 2",
+      "description": "Lab for Database Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334b",
+      "courseCode": "CSE303",
+      "deadline": "2026-01-01T01:52:02.911Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:02.912Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460143314518c73d2133b8",
+      "title": "CSE304 - Lab 1",
+      "description": "Lab for Computer Networks. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334c",
+      "courseCode": "CSE304",
+      "deadline": "2025-12-25T01:52:03.302Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:03.303Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460143314518c73d2133b9",
+      "title": "CSE304 - Assignment 1",
+      "description": "Assignment for Computer Networks. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334c",
+      "courseCode": "CSE304",
+      "deadline": "2025-12-30T01:52:03.515Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:03.516Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460143314518c73d2133ba",
+      "title": "CSE304 - Quiz 1",
+      "description": "Quiz for Computer Networks. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334c",
+      "courseCode": "CSE304",
+      "deadline": "2025-12-27T01:52:03.938Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:03.939Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460144314518c73d2133bb",
+      "title": "CSE304 - Lab 2",
+      "description": "Lab for Computer Networks. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334c",
+      "courseCode": "CSE304",
+      "deadline": "2026-01-01T01:52:04.248Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:04.250Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460144314518c73d2133bc",
+      "title": "CSE304 - Project Milestone",
+      "description": "Project for Computer Networks. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334c",
+      "courseCode": "CSE304",
+      "deadline": "2026-01-07T01:52:04.865Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:04.866Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460145314518c73d2133bd",
+      "title": "CSE304 - Lab 3",
+      "description": "Lab for Computer Networks. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334c",
+      "courseCode": "CSE304",
+      "deadline": "2026-01-10T01:52:05.118Z",
+      "priority": "low",
+      "createdAt": "2025-12-20T01:52:05.119Z",
+      "completionRate": 100
+    },
+    {
+      "id": "69460145314518c73d2133be",
+      "title": "CSE305 - Lab 1",
+      "description": "Lab for Software Engineering. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334d",
+      "courseCode": "CSE305",
+      "deadline": "2025-12-25T01:52:05.559Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:05.560Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460146314518c73d2133bf",
+      "title": "CSE305 - Assignment 1",
+      "description": "Assignment for Software Engineering. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334d",
+      "courseCode": "CSE305",
+      "deadline": "2025-12-30T01:52:06.076Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:06.077Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460147314518c73d2133c0",
+      "title": "CSE305 - Quiz 1",
+      "description": "Quiz for Software Engineering. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334d",
+      "courseCode": "CSE305",
+      "deadline": "2025-12-27T01:52:07.961Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:07.963Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460148314518c73d2133c1",
+      "title": "CSE305 - Lab 2",
+      "description": "Lab for Software Engineering. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334d",
+      "courseCode": "CSE305",
+      "deadline": "2026-01-01T01:52:08.530Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:08.531Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460148314518c73d2133c2",
+      "title": "CSE306 - Lab 1",
+      "description": "Lab for Theory of Computation. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334e",
+      "courseCode": "CSE306",
+      "deadline": "2025-12-25T01:52:08.818Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:08.819Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460149314518c73d2133c3",
+      "title": "CSE306 - Assignment 1",
+      "description": "Assignment for Theory of Computation. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334e",
+      "courseCode": "CSE306",
+      "deadline": "2025-12-30T01:52:09.290Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:09.291Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460149314518c73d2133c4",
+      "title": "CSE306 - Quiz 1",
+      "description": "Quiz for Theory of Computation. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334e",
+      "courseCode": "CSE306",
+      "deadline": "2025-12-27T01:52:09.994Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:09.995Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946014c314518c73d2133c5",
+      "title": "CSE306 - Lab 2",
+      "description": "Lab for Theory of Computation. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334e",
+      "courseCode": "CSE306",
+      "deadline": "2026-01-01T01:52:12.744Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:12.746Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946014e314518c73d2133c6",
+      "title": "CSE306 - Project Milestone",
+      "description": "Project for Theory of Computation. Complete all requirements and submit before deadline.",
+      "courseId": "694600f2314518c73d21334e",
+      "courseCode": "CSE306",
+      "deadline": "2026-01-07T01:52:14.159Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:14.160Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946014f314518c73d2133c7",
+      "title": "MATH301 - Lab 1",
+      "description": "Lab for Numerical Analysis. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d21334f",
+      "courseCode": "MATH301",
+      "deadline": "2025-12-25T01:52:15.711Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:15.712Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460150314518c73d2133c8",
+      "title": "MATH301 - Assignment 1",
+      "description": "Assignment for Numerical Analysis. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d21334f",
+      "courseCode": "MATH301",
+      "deadline": "2025-12-30T01:52:16.704Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:16.705Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460151314518c73d2133c9",
+      "title": "MATH301 - Quiz 1",
+      "description": "Quiz for Numerical Analysis. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d21334f",
+      "courseCode": "MATH301",
+      "deadline": "2025-12-27T01:52:17.076Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:17.077Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460151314518c73d2133ca",
+      "title": "MATH301 - Lab 2",
+      "description": "Lab for Numerical Analysis. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d21334f",
+      "courseCode": "MATH301",
+      "deadline": "2026-01-01T01:52:17.301Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:17.302Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460151314518c73d2133cb",
+      "title": "MATH301 - Project Milestone",
+      "description": "Project for Numerical Analysis. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d21334f",
+      "courseCode": "MATH301",
+      "deadline": "2026-01-07T01:52:17.522Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:17.523Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460151314518c73d2133cc",
+      "title": "CSE401 - Lab 1",
+      "description": "Lab for Artificial Intelligence. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213350",
+      "courseCode": "CSE401",
+      "deadline": "2025-12-25T01:52:17.768Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:17.770Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460152314518c73d2133cd",
+      "title": "CSE401 - Assignment 1",
+      "description": "Assignment for Artificial Intelligence. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213350",
+      "courseCode": "CSE401",
+      "deadline": "2025-12-30T01:52:18.009Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:18.010Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460152314518c73d2133ce",
+      "title": "CSE401 - Quiz 1",
+      "description": "Quiz for Artificial Intelligence. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213350",
+      "courseCode": "CSE401",
+      "deadline": "2025-12-27T01:52:18.216Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:18.217Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460152314518c73d2133cf",
+      "title": "CSE401 - Lab 2",
+      "description": "Lab for Artificial Intelligence. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213350",
+      "courseCode": "CSE401",
+      "deadline": "2026-01-01T01:52:18.429Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:18.430Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460152314518c73d2133d0",
+      "title": "CSE401 - Project Milestone",
+      "description": "Project for Artificial Intelligence. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213350",
+      "courseCode": "CSE401",
+      "deadline": "2026-01-07T01:52:18.691Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:18.692Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460152314518c73d2133d1",
+      "title": "CSE401 - Lab 3",
+      "description": "Lab for Artificial Intelligence. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213350",
+      "courseCode": "CSE401",
+      "deadline": "2026-01-10T01:52:18.905Z",
+      "priority": "low",
+      "createdAt": "2025-12-20T01:52:18.905Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460153314518c73d2133d2",
+      "title": "CSE402 - Lab 1",
+      "description": "Lab for Compiler Design. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213351",
+      "courseCode": "CSE402",
+      "deadline": "2025-12-25T01:52:19.143Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:19.144Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460153314518c73d2133d3",
+      "title": "CSE402 - Assignment 1",
+      "description": "Assignment for Compiler Design. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213351",
+      "courseCode": "CSE402",
+      "deadline": "2025-12-30T01:52:19.367Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:19.367Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460153314518c73d2133d4",
+      "title": "CSE402 - Quiz 1",
+      "description": "Quiz for Compiler Design. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213351",
+      "courseCode": "CSE402",
+      "deadline": "2025-12-27T01:52:19.589Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:19.590Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460153314518c73d2133d5",
+      "title": "CSE402 - Lab 2",
+      "description": "Lab for Compiler Design. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213351",
+      "courseCode": "CSE402",
+      "deadline": "2026-01-01T01:52:19.890Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:19.891Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460154314518c73d2133d6",
+      "title": "CSE402 - Project Milestone",
+      "description": "Project for Compiler Design. Complete all requirements and submit before deadline.",
+      "courseId": "694600f3314518c73d213351",
+      "courseCode": "CSE402",
+      "deadline": "2026-01-07T01:52:20.173Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:20.174Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460154314518c73d2133d7",
+      "title": "CSE403 - Lab 1",
+      "description": "Lab for Machine Learning. Complete all requirements and submit before deadline.",
+      "courseId": "694600f4314518c73d213352",
+      "courseCode": "CSE403",
+      "deadline": "2025-12-25T01:52:20.379Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:20.380Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460154314518c73d2133d8",
+      "title": "CSE403 - Assignment 1",
+      "description": "Assignment for Machine Learning. Complete all requirements and submit before deadline.",
+      "courseId": "694600f4314518c73d213352",
+      "courseCode": "CSE403",
+      "deadline": "2025-12-30T01:52:20.631Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:20.632Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460155314518c73d2133d9",
+      "title": "CSE403 - Quiz 1",
+      "description": "Quiz for Machine Learning. Complete all requirements and submit before deadline.",
+      "courseId": "694600f4314518c73d213352",
+      "courseCode": "CSE403",
+      "deadline": "2025-12-27T01:52:21.172Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:21.173Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460155314518c73d2133da",
+      "title": "CSE403 - Lab 2",
+      "description": "Lab for Machine Learning. Complete all requirements and submit before deadline.",
+      "courseId": "694600f4314518c73d213352",
+      "courseCode": "CSE403",
+      "deadline": "2026-01-01T01:52:21.591Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:21.592Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460155314518c73d2133db",
+      "title": "CSE403 - Project Milestone",
+      "description": "Project for Machine Learning. Complete all requirements and submit before deadline.",
+      "courseId": "694600f4314518c73d213352",
+      "courseCode": "CSE403",
+      "deadline": "2026-01-07T01:52:21.903Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:21.904Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460156314518c73d2133dc",
+      "title": "CSE404 - Lab 1",
+      "description": "Lab for Cybersecurity. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213353",
+      "courseCode": "CSE404",
+      "deadline": "2025-12-25T01:52:22.221Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:22.222Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460157314518c73d2133dd",
+      "title": "CSE404 - Assignment 1",
+      "description": "Assignment for Cybersecurity. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213353",
+      "courseCode": "CSE404",
+      "deadline": "2025-12-30T01:52:23.105Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:23.106Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460157314518c73d2133de",
+      "title": "CSE404 - Quiz 1",
+      "description": "Quiz for Cybersecurity. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213353",
+      "courseCode": "CSE404",
+      "deadline": "2025-12-27T01:52:23.597Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:23.598Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460158314518c73d2133df",
+      "title": "CSE404 - Lab 2",
+      "description": "Lab for Cybersecurity. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213353",
+      "courseCode": "CSE404",
+      "deadline": "2026-01-01T01:52:24.497Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:24.498Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460159314518c73d2133e0",
+      "title": "CSE404 - Project Milestone",
+      "description": "Project for Cybersecurity. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213353",
+      "courseCode": "CSE404",
+      "deadline": "2026-01-07T01:52:25.061Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:25.062Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460159314518c73d2133e1",
+      "title": "CSE404 - Lab 3",
+      "description": "Lab for Cybersecurity. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213353",
+      "courseCode": "CSE404",
+      "deadline": "2026-01-10T01:52:25.447Z",
+      "priority": "low",
+      "createdAt": "2025-12-20T01:52:25.448Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460159314518c73d2133e2",
+      "title": "CSE405 - Lab 1",
+      "description": "Lab for Cloud Computing. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213354",
+      "courseCode": "CSE405",
+      "deadline": "2025-12-25T01:52:25.655Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:25.656Z",
+      "completionRate": 0
+    },
+    {
+      "id": "69460159314518c73d2133e3",
+      "title": "CSE405 - Assignment 1",
+      "description": "Assignment for Cloud Computing. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213354",
+      "courseCode": "CSE405",
+      "deadline": "2025-12-30T01:52:25.906Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:25.907Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015a314518c73d2133e4",
+      "title": "CSE405 - Quiz 1",
+      "description": "Quiz for Cloud Computing. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213354",
+      "courseCode": "CSE405",
+      "deadline": "2025-12-27T01:52:26.748Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:26.749Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015a314518c73d2133e5",
+      "title": "CSE405 - Lab 2",
+      "description": "Lab for Cloud Computing. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213354",
+      "courseCode": "CSE405",
+      "deadline": "2026-01-01T01:52:26.983Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:26.984Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015b314518c73d2133e6",
+      "title": "CSE406 - Lab 1",
+      "description": "Lab for IoT Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213355",
+      "courseCode": "CSE406",
+      "deadline": "2025-12-25T01:52:27.213Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:27.214Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015b314518c73d2133e7",
+      "title": "CSE406 - Assignment 1",
+      "description": "Assignment for IoT Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213355",
+      "courseCode": "CSE406",
+      "deadline": "2025-12-30T01:52:27.444Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:27.445Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015b314518c73d2133e8",
+      "title": "CSE406 - Quiz 1",
+      "description": "Quiz for IoT Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213355",
+      "courseCode": "CSE406",
+      "deadline": "2025-12-27T01:52:27.673Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:27.674Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015c314518c73d2133e9",
+      "title": "CSE406 - Lab 2",
+      "description": "Lab for IoT Systems. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213355",
+      "courseCode": "CSE406",
+      "deadline": "2026-01-01T01:52:28.609Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:28.610Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015c314518c73d2133ea",
+      "title": "CSE499 - Lab 1",
+      "description": "Lab for Graduation Project. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213356",
+      "courseCode": "CSE499",
+      "deadline": "2025-12-25T01:52:28.824Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:28.825Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015d314518c73d2133eb",
+      "title": "CSE499 - Assignment 1",
+      "description": "Assignment for Graduation Project. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213356",
+      "courseCode": "CSE499",
+      "deadline": "2025-12-30T01:52:29.092Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:29.093Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015d314518c73d2133ec",
+      "title": "CSE499 - Quiz 1",
+      "description": "Quiz for Graduation Project. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213356",
+      "courseCode": "CSE499",
+      "deadline": "2025-12-27T01:52:29.318Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:29.318Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015d314518c73d2133ed",
+      "title": "CSE499 - Lab 2",
+      "description": "Lab for Graduation Project. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213356",
+      "courseCode": "CSE499",
+      "deadline": "2026-01-01T01:52:29.557Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:29.558Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015d314518c73d2133ee",
+      "title": "CSE499 - Project Milestone",
+      "description": "Project for Graduation Project. Complete all requirements and submit before deadline.",
+      "courseId": "694600f5314518c73d213356",
+      "courseCode": "CSE499",
+      "deadline": "2026-01-07T01:52:29.787Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:29.788Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015e314518c73d2133ef",
+      "title": "MGMT401 - Lab 1",
+      "description": "Lab for Project Management. Complete all requirements and submit before deadline.",
+      "courseId": "694600f6314518c73d213357",
+      "courseCode": "MGMT401",
+      "deadline": "2025-12-25T01:52:30.048Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:30.049Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015e314518c73d2133f0",
+      "title": "MGMT401 - Assignment 1",
+      "description": "Assignment for Project Management. Complete all requirements and submit before deadline.",
+      "courseId": "694600f6314518c73d213357",
+      "courseCode": "MGMT401",
+      "deadline": "2025-12-30T01:52:30.316Z",
+      "priority": "high",
+      "createdAt": "2025-12-20T01:52:30.317Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015e314518c73d2133f1",
+      "title": "MGMT401 - Quiz 1",
+      "description": "Quiz for Project Management. Complete all requirements and submit before deadline.",
+      "courseId": "694600f6314518c73d213357",
+      "courseCode": "MGMT401",
+      "deadline": "2025-12-27T01:52:30.632Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:30.633Z",
+      "completionRate": 0
+    },
+    {
+      "id": "6946015e314518c73d2133f2",
+      "title": "MGMT401 - Lab 2",
+      "description": "Lab for Project Management. Complete all requirements and submit before deadline.",
+      "courseId": "694600f6314518c73d213357",
+      "courseCode": "MGMT401",
+      "deadline": "2026-01-01T01:52:30.876Z",
+      "priority": "medium",
+      "createdAt": "2025-12-20T01:52:30.877Z",
+      "completionRate": 0
     }
   ]
 }

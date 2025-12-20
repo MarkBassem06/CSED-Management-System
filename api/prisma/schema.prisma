@@ -20,12 +20,16 @@ model User {
   avatar    String?
   createdAt DateTime @default(now())
   isAdmin   Boolean  @default(false)
-  level     Int      @default(0)
+  level     Int      @default(1)
+  currentLevelName String @default("Foundation Year")
   userCourses UserCourse[]  // relation to courses through join table
   timetable String[] @default([]) 
   MyTasks   TaskUserMap[]  // user self created tasks , tasks published by the representive
   streak     Int      @default(0) 
   stackFinishedTasks   String[] @default([])
+  completedTasksCount Int @default(0)
+  overallProgress Int @default(0) // percentage 0-100
+  totalCreditsEarned Int @default(0)
 }
 
 model TaskUserMap { // mapping between users and their tasks
@@ -46,6 +50,7 @@ model TaskData { // task template or definition
   courseID String  @db.ObjectId
   createdAt DateTime @default(now())
   deadline    DateTime
+  priority  String  @default("medium") // low, medium, high
   taskUserMaps TaskUserMap[]
 }
 
@@ -79,9 +84,12 @@ model Course {
   labs      Labs[]
   sheets    Sheets[]
   references References[]
-  level     Int      @default(0)
+  level     Int      @default(1)
   totalTasks Int      @default(0)
   code      String    @default("")
+  instructor String   @default("")
+  credits   Int      @default(3)
+  totalMaterials Int  @default(0)
 }
 
 model Material {
@@ -110,7 +118,9 @@ model Lecture {
   createdAt DateTime @default(now())
   course   Course  @relation(fields: [courseIDs], references: [id])
   courseIDs String  @db.ObjectId
-
+  week      Int     @default(1)
+  duration  Int     @default(45) // in minutes
+  status    String  @default("locked") // locked, current, completed
 }
 
 model Exams {

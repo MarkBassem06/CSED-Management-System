@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import apiRequest from "../apiRequest/apiRequest";
 
 function Register() {
   const [error, setError] = useState("");
@@ -24,12 +25,13 @@ function Register() {
     });
     try {
       // Call backend to create a new user
-      // const res = await apiRequest.post("/auth/register", {
-      //   username,
-      //   email,
-      //   password,
-      // });
+      const res = await apiRequest.post("/auth/register", {
+        username,
+        email,
+        password,
+      });
 
+      console.log("register attempt:", res.data);
       // On success redirect users to login screen
       navigate("/login");
     } catch (err) {
