@@ -1,23 +1,79 @@
-import React from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import userData from "../lib/user-data.json";
+import apiRequest from '../apiRequest/apiRequest';
+
+interface Task {
+  id: string;
+  isCompleted: boolean;
+  taskData: {
+    title: string;
+    deadline: string;
+    priority: string;
+    course: {
+      code: string;
+    };
+  };
+}
+
+interface UserCourse {
+  id: string;
+  courseId: string;
+  progress: number;
+  isCompleted: boolean;
+  course: {
+    title: string;
+    code: string;
+  };
+}
+
 const Home = () => {
-  // We'll use the first user (Ahmed) as seen in the screenshot
-  const user = userData.users[0];
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  
+  useEffect(() => {
+    const fetchUserDashboard = async () => {
+      try {
+        const userId = localStorage.getItem("user");
+        if (!userId) {
+          setError("User ID not found");
+          setLoading(false);
+          return;
+        }
+        
+        const response = await apiRequest.get(`/users/dashboard/${userId}`);
+        setUser(response.data.user);
+        setLoading(false);
+      } catch (err) {
+        console.error("Problem at api endpoint:", err);
+        setError("Failed to fetch dashboard data");
+        setLoading(false);
+      }
+    };
+    
+    fetchUserDashboard();
+  }, []);
+  
+  if (loading) {
+    return <div className="text-white">Loading...</div>;
+  }
+  
+  if (error || !user) {
+    return <div className="text-red-500">{error || "User data not available"}</div>;
+  }
   
   // Calculate active courses (not completed)
-  const activeCourses = user.enrolledCourses.filter(course => !course.isCompleted);
+  const activeCourses = user.userCourses?.filter((course: UserCourse) => !course.isCompleted) || [];
   
-  // Calculate total tasks count (completed + pending based on the tasks array)
-  // The JSON metadata says 62 assignments, but for this specific user's view, we count their task list.
-  const totalUserTasks = user.tasks.length; 
-  // In the screenshot it's a specific number, we'll calculate logic based on provided data:
-  const completedRate = Math.round((user.completedTasksCount / totalUserTasks) * 100);
+  // Calculate total tasks count
+  const totalUserTasks = user.MyTasks?.length || 0; 
+  const completedTasksCount = user.completedTasksCount || 0;
+  const completedRate = totalUserTasks > 0 ? Math.round((completedTasksCount / totalUserTasks) * 100) : 0;
 
   // Get upcoming tasks (incomplete tasks sorted by deadline)
-  const upcomingTasks = user.tasks
-    .filter(task => !task.isCompleted)
-    .sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime())
+  const upcomingTasks = (user.MyTasks || [])
+    .filter((task: Task) => !task.isCompleted)
+    .sort((a: Task, b: Task) => new Date(a.taskData.deadline).getTime() - new Date(b.taskData.deadline).getTime())
     .slice(0, 3); // Show top 3
 
   return (
@@ -76,7 +132,7 @@ const Home = () => {
             </div>
           </div>
           <div>
-            <h3 className="text-2xl font-bold text-white mb-1">{user.completedTasksCount} / {totalUserTasks}</h3>
+            <h3 className="text-2xl font-bold text-white mb-1">{completedTasksCount} / {totalUserTasks}</h3>
             <p className="text-xs text-emerald-400/80">{completedRate}% completion rate</p>
           </div>
           <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-all"></div>
@@ -94,7 +150,7 @@ const Home = () => {
             <h3 className="text-2xl font-bold text-white mb-3">{user.overallProgress}%</h3>
             <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-fuchsia-600 to-pink-600 rounded-full" 
+                className="h-full bg-linear-to-r from-fuchsia-600 to-pink-600 rounded-full" 
                 style={{ width: `${user.overallProgress}%` }}
               ></div>
             </div>
@@ -118,13 +174,13 @@ const Home = () => {
           </div>
 
           <div className="flex flex-col gap-4">
-            {activeCourses.map((course) => (
+            {activeCourses.map((course: UserCourse) => (
               <div key={course.courseId} className="bg-surface-dark border border-white/5 rounded-xl p-5 hover:border-white/10 transition-all group">
                 <div className="flex justify-between items-start mb-4">
                   <div>
-                    <h4 className="text-white font-medium text-lg">{course.courseName}</h4>
+                    <h4 className="text-white font-medium text-lg">{course.course.title}</h4>
                     <span className="text-xs text-text-muted-dark bg-white/5 px-2 py-1 rounded mt-1 inline-block">
-                      {course.courseCode}
+                      {course.course.code}
                     </span>
                   </div>
                   <span className={`text-xs font-bold px-2 py-1 rounded-lg ${
@@ -139,7 +195,7 @@ const Home = () => {
                 <div className="space-y-2">
                   <div className="w-full h-2 bg-black/40 rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-gradient-to-r from-violet-600 to-indigo-600 rounded-full transition-all duration-500" 
+                      className="h-full bg-linear-to-r from-violet-600 to-indigo-600 rounded-full transition-all duration-500" 
                       style={{ width: `${course.progress}%` }}
                     ></div>
                   </div>
@@ -166,13 +222,13 @@ const Home = () => {
 
           <div className="flex flex-col gap-3">
             {upcomingTasks.length > 0 ? (
-              upcomingTasks.map((task) => {
-                const isHighPriority = task.priority === 'high';
-                const dueDate = new Date(task.deadline).toLocaleDateString('en-CA');
+              upcomingTasks.map((task: Task) => {
+                const isHighPriority = task.taskData.priority === 'high';
+                const dueDate = new Date(task.taskData.deadline).toLocaleDateString('en-CA');
                 
                 return (
                   <div 
-                    key={task.taskMapId} 
+                    key={task.id} 
                     className={`p-4 rounded-xl border transition-all cursor-pointer ${
                       isHighPriority 
                         ? 'bg-red-500/5 border-red-500/20 hover:border-red-500/40' 
@@ -180,14 +236,14 @@ const Home = () => {
                     }`}
                   >
                     <div className="flex justify-between items-start mb-2">
-                      <h4 className="text-white text-sm font-medium line-clamp-1">{task.taskTitle}</h4>
+                      <h4 className="text-white text-sm font-medium line-clamp-1">{task.taskData.title}</h4>
                       {isHighPriority && (
                         <i className="fa-solid fa-circle-exclamation text-red-500 text-xs" title="High Priority"></i>
                       )}
                     </div>
                     
                     <div className="flex justify-between items-end mt-2">
-                      <span className="text-xs text-text-muted-dark">{task.courseCode}</span>
+                      <span className="text-xs text-text-muted-dark">{task.taskData.course.code}</span>
                       <span className={`text-xs font-medium ${isHighPriority ? 'text-red-400' : 'text-blue-400'}`}>
                         Due {dueDate}
                       </span>

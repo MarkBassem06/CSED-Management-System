@@ -1,57 +1,57 @@
-import React, { useState, useEffect } from 'react';
-
-// ------------------------------------------------------------------
-// 🚧 DEMO MODE IMPORT: Delete this line when connecting to Backend
-import userData from '../lib/user-data.json';
+import { useState, useEffect } from 'react';
 import type { CourseItem } from '../components/LevelCard';
 import LevelCard from '../components/LevelCard';
-// ------------------------------------------------------------------
+import apiRequest from '../apiRequest/apiRequest';
 
 // Define TypeScript interfaces for your data
-interface EnrolledCourse {
-  courseCode: string;
-  isCompleted: boolean;
-}
-
 interface UserProfile {
+  id: string;
+  username: string;
   level: number;
   totalCreditsEarned: number;
   overallProgress: number;
-  enrolledCourses: EnrolledCourse[];
+  userCourses: any[];
 }
 
 interface AcademicLevel {
+  id: string;
   level: number;
   title: string;
-  description: string;
-  totalCredits: number;
-  courses: { code: string; name: string }[];
+  courses: {
+    id: string;
+    code: string;
+    title: string;
+    description: string;
+    credits: number;
+  }[];
 }
 
 const Levels = () => {
-  // ------------------------------------------------------------------
-  // 🚧 BACKEND INTEGRATION STATE 🚧
-  // Uncomment these lines when you are ready to fetch real data
-  // ------------------------------------------------------------------
-  /*
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [curriculum, setCurriculum] = useState<AcademicLevel[]>([]);
+  const [levels, setLevels] = useState<AcademicLevel[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // 1. Fetch User Profile (Dynamic Data)
-        // const userRes = await fetch('/api/student/profile');
-        // const userData = await userRes.json();
-        
-        // 2. Fetch Curriculum (Static Data)
-        // const currRes = await fetch('/api/academic-levels');
-        // const currData = await currRes.json();
+        const userId = localStorage.getItem("user");
+        if (!userId) {
+          setError("User ID not found");
+          setLoading(false);
+          return;
+        }
 
-        // setUser(userData);
-        // setCurriculum(currData);
+        // Fetch User Dashboard
+        const userRes = await apiRequest.get(`/users/dashboard/${userId}`);
+        const userData = userRes.data.user;
+        
+        // Fetch All Levels with Courses
+        const levelsRes = await apiRequest.get('/levels');
+        const levelsData = levelsRes.data.levels;
+
+        setUser(userData);
+        setLevels(levelsData);
       } catch (err) {
         console.error("Failed to load levels data:", err);
         setError("Could not load academic data.");
@@ -65,27 +65,17 @@ const Levels = () => {
 
   if (loading) return <div className="text-white p-10">Loading academic path...</div>;
   if (error || !user) return <div className="text-red-400 p-10">Error: {error}</div>;
-  */
-
-  // ------------------------------------------------------------------
-  // 🚧 DEMO DATA MAPPING 🚧
-  // Comment out/Delete this block when Backend is active
-  // ------------------------------------------------------------------
-  const user = userData.users[0]; // Simulating the logged-in user
-  const curriculum = userData.academicLevels; // Simulating the curriculum API
-  // ------------------------------------------------------------------
 
 
   // ==================================================================
-  //  CORE LOGIC (Works for both Demo and Real Backend)
-  //  This merges the "Curriculum Plan" with the "User's Progress"
+  //  CORE LOGIC - Merges Curriculum with User's Progress
   // ==================================================================
-  const levelsData = curriculum.map((level) => {
+  const levelsData = levels.map((level) => {
     
-    // Map the static courses to the user's actual progress
-    const mergedCourses: CourseItem[] = level.courses.map((staticCourse) => {
+    // Map the courses to the user's actual progress
+    const mergedCourses: CourseItem[] = level.courses.map((course) => {
       // Check if user is enrolled in this specific course
-      const enrolled = user.enrolledCourses.find((c: any) => c.courseCode === staticCourse.code);
+      const enrolled = user.userCourses?.find((uc: any) => uc.courseId === course.id);
       
       let isCompleted = false;
       let isLocked = true;
@@ -109,8 +99,8 @@ const Levels = () => {
       }
 
       return {
-        code: staticCourse.code,
-        name: staticCourse.name,
+        code: course.code,
+        name: course.title,
         isCompleted,
         isLocked,
         isActive: !isLocked && !isCompleted
@@ -127,11 +117,17 @@ const Levels = () => {
     else if (user.level === level.level) status = 'in-progress';
     else if (user.level > level.level) status = 'completed';
 
+    // Calculate total credits for this level
+    const totalCredits = level.courses.reduce((acc, c) => acc + (c.credits || 0), 0);
+
     return {
-      ...level,
+      level: level.level,
+      title: level.title,
+      description: `Level ${level.level} courses`,
       status,
       progress,
       completedCount,
+      totalCredits,
       courses: mergedCourses
     };
   });
@@ -155,14 +151,14 @@ const Levels = () => {
 
          <div className="md:border-r border-white/5 pr-4">
             <span className="text-xs text-text-muted-dark uppercase tracking-wider block mb-1">Total Credits</span>
-            <div className="text-2xl font-bold text-white">{user.totalCreditsEarned} <span className="text-base text-text-muted-dark font-normal">/ 108</span></div>
+            <div className="text-2xl font-bold text-white">{user.totalCreditsEarned || 0} <span className="text-base text-text-muted-dark font-normal">/ 108</span></div>
          </div>
 
          <div className="md:border-r border-white/5 pr-4">
             <span className="text-xs text-text-muted-dark uppercase tracking-wider block mb-1">Courses Completed</span>
             <div className="text-2xl font-bold text-white">
-              {user.enrolledCourses.filter((c: any) => c.isCompleted).length} 
-              <span className="text-base text-text-muted-dark font-normal"> / {userData.metadata.totalCourses}</span>
+              {user.userCourses?.filter((c: any) => c.isCompleted).length || 0} 
+              <span className="text-base text-text-muted-dark font-normal"> / {levels.reduce((acc, l) => acc + l.courses.length, 0)}</span>
             </div>
          </div>
 
@@ -173,7 +169,7 @@ const Levels = () => {
             </div>
             <div className="w-full h-2 bg-black/40 rounded-full overflow-hidden">
                <div 
-                 className="h-full bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-full transition-all duration-1000" 
+                 className="h-full bg-linear-to-r from-violet-600 to-fuchsia-600 rounded-full transition-all duration-1000" 
                  style={{ width: `${user.overallProgress}%` }}
                ></div>
             </div>

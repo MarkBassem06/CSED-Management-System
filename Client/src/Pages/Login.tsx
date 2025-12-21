@@ -26,8 +26,12 @@ function Login() {
         password,
       });
       console.log("login attempt:", res.data);
-      // set the authenticated user in global context
-      // updateUser(res.data.user);
+      
+      // Store only the user ID in localStorage
+      if (res.data.user && res.data.user.id) {
+        localStorage.setItem("user", res.data.user.id);
+      }
+      
       navigate("/");
     } catch (err) {
       console.error("login error:", err);

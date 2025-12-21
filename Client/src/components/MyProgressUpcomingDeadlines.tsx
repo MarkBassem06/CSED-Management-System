@@ -2,19 +2,20 @@ import React from 'react';
 
 export default function MyProgressUpcomingDeadlines({ task }: { task: any }) {
     
-    const rawTitle = task.title || "";
+    const rawTitle = task.taskData?.title || task.title || "";
 
     const subject = rawTitle.split('-')[0]?.trim();
     const assignment = rawTitle.split('-')[1]?.trim() || "General Task";
 
-    const d = task.deadline;
-    const year = d.split('-')[0];
-    const month = d.split('-')[1];
-    const day = d.split('-')[2].split('T')[0];
-    const dayDate = d.split('T')[1];
-    const hour = dayDate.split(':')[0];
-    const minute = dayDate.split(':')[1];
-    const dueDate = `${day}/${month}/${year} - ${hour}:${minute}`;
+    const deadline = task.taskData?.deadline || task.deadline;
+    const d = new Date(deadline);
+    const dueDate = d.toLocaleDateString('en-GB', { 
+        day: '2-digit', 
+        month: '2-digit', 
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
 
     return (
         <div className="flex justify-between items-center py-2 border-2 border-border-dark bg-surface-dark rounded-lg p-4 my-4">

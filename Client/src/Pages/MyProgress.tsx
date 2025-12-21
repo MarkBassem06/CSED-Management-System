@@ -3,6 +3,7 @@ import { TrendingUp, CheckCircle2, CalendarDays, Clock } from "lucide-react"
 import MyProgressHeading from "../components/MyProgressHeading"
 import MyProgressCourse from "../components/MyProgressCourses"
 import MyProgressUpcomingDeadlines from "../components/MyProgressUpcomingDeadlines"
+import apiRequest from "../apiRequest/apiRequest"
 
 export default function MyProgress() {
   const [user, setUser] = useState<any>(null);
@@ -11,38 +12,18 @@ export default function MyProgress() {
   useEffect(() => {
     async function fetchData() {
       try {
-        // ---------------------------------------------------------
-        // 🔌 ENDPOINT 1: GET User Profile
-        // ---------------------------------------------------------
-        // URL:      GET /api/users/me (or /api/users/{currentUserId})
-        // Headers:  Authorization: Bearer <token>
-        // Body:     None
-        //
-        // RESPONSE (JSON):
-        // {
-        //   "id": "694600e8...",
-        //   "username": "ahmed_student",
-        //   "level": 3,
-        //   "streak": 12,
-        //   "enrolledCourses": [
-        //      { "courseCode": "CSE201", "progress": 100, "isCompleted": true, ... },
-        //      { "courseCode": "CSE301", "progress": 80, "isCompleted": false, ... }
-        //   ],
-        //   "tasks": [
-        //      { "taskTitle": "CSE201 - Lab 1", "isCompleted": true, "deadline": "...", ... }
-        //   ]
-        // }
-        // ---------------------------------------------------------
+        const userId = localStorage.getItem("user");
+        if (!userId) {
+          console.error("User ID not found");
+          setIsLoading(false);
+          return;
+        }
+
+        // Fetch user dashboard data
+        const response = await apiRequest.get(`/users/dashboard/${userId}`);
+        const userData = response.data.user;
         
-        // Integration Code:
-        // const userId = "694600e8314518c73d213337"; // Get from auth context/session
-        // const response = await fetch(`/api/users/${userId}`);
-        // const data = await response.json();
-        
-        // MOCK DATA FALLBACK:
-        const data = (await import("../lib/user-data.json")).users[0];
-        
-        setUser(data);
+        setUser(userData);
       } catch (error) {
         console.error("Failed to fetch user data", error);
       } finally {
@@ -55,15 +36,12 @@ export default function MyProgress() {
   if (isLoading) return <div className="p-8 text-white">Loading progress...</div>;
   if (!user) return <div className="p-8 text-white">User not found</div>;
 
-  // Logic to calculate completed tasks from the response
-  const userTasks = user.tasks || [];
-  let tasksCompleted = 0;
-  for (const task of userTasks) {
-    tasksCompleted += task.isCompleted ? 1 : 0;
-  }
+  // Calculate completed tasks from the MyTasks array
+  const userTasks = user.MyTasks || [];
+  const tasksCompleted = userTasks.filter((task: any) => task.isCompleted).length;
 
   const level = user.level || 0;
-  const courses = user.enrolledCourses || [];
+  const courses = user.userCourses || [];
 
   return (
     <div className="leading-10 font-sans">

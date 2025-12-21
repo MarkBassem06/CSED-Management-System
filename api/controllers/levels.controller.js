@@ -8,7 +8,17 @@ export const getAllLevels = async (req, res) => {
                 level: true,
                 title: true,
                 createdAt: true,
-                courses: {
+            },
+            orderBy: {
+                level: 'asc',
+            },
+        });
+
+        // Fetch courses for each level separately
+        const levelsWithCourses = await Promise.all(
+            levels.map(async (level) => {
+                const courses = await prisma.course.findMany({
+                    where: { level: level.level },
                     select: {
                         id: true,
                         code: true,
@@ -17,13 +27,12 @@ export const getAllLevels = async (req, res) => {
                         instructor: true,
                         credits: true,
                     },
-                },
-            },
-            orderBy: {
-                level: 'asc',
-            },
-        });
-        return res.status(200).json({ levels });
+                });
+                return { ...level, courses };
+            })
+        );
+
+        return res.status(200).json({ levels: levelsWithCourses });
     }
     catch (err) {
         console.error('getAllLevels error', err);
@@ -40,22 +49,27 @@ export const getLevelById = async (req, res) => {
                 level: true,
                 title: true,
                 createdAt: true,
-                courses: {
-                    select: {
-                        id: true,
-                        code: true,
-                        title: true,
-                        description: true,
-                        instructor: true,
-                        credits: true,
-                    },
-                },
             },
         });
+        
         if (!level) {
             return res.status(404).json({ message: 'Level not found' });
         }
-        return res.status(200).json({ level });
+
+        // Fetch courses for this level
+        const courses = await prisma.course.findMany({
+            where: { level: level.level },
+            select: {
+                id: true,
+                code: true,
+                title: true,
+                description: true,
+                instructor: true,
+                credits: true,
+            },
+        });
+
+        return res.status(200).json({ level: { ...level, courses } });
     } catch (err) {
         console.error('getLevelById error', err);
         return res.status(500).json({ error: 'failed to fetch level' });
