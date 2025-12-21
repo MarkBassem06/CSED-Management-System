@@ -1,8 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-// No interface needed. We use (props: any) to accept data flexibly.
 export default function CoursCard(props: any) {
+  
+  // Handler for the Add Task button
+  const handleAddTaskClick = (e: React.MouseEvent) => {
+    e.preventDefault(); // Prevent any parent link navigation
+    e.stopPropagation(); // Stop event bubbling
+    if (props.onAddTask) {
+      props.onAddTask(props.id);
+    }
+  };
+
   return (
     <div 
       className="
@@ -16,21 +25,48 @@ export default function CoursCard(props: any) {
         hover:shadow-xl hover:shadow-violet-900/10
       "
     >
-        {/* Header: Icon and Badge */}
-        <div className="flex justify-between w-full mb-4">
+        {/* Header: Icon and (Badge OR Admin Button) */}
+        <div className="flex justify-between items-start w-full mb-4">
+            {/* Book Icon */}
             <div className="w-12 h-12 bg-[#2A2A3C] border border-[#3A3A55] rounded-xl flex items-center justify-center group-hover:bg-violet-900/20 transition-colors">
                 <i className="fa-solid fa-book-open text-xl text-[#A78BFA]"></i>
             </div>
 
-            {props.isCompleted ? (
-                 <span className="h-fit px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold rounded-lg">
-                   Completed
-                 </span>
-            ) : props.progressPercentage > 0 ? (
-                <span className="h-fit px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-semibold rounded-lg">
-                   In Progress
-                 </span>
-            ) : null}
+            {/* Right Side: Admin Button or User Status */}
+            <div className="flex flex-col items-end">
+              {props.isAdmin ? (
+                // --- ADMIN BUTTON ---
+                <button 
+                  onClick={handleAddTaskClick}
+                  className="
+                    flex items-center gap-2 px-3 py-1.5 
+                    bg-violet-600 hover:bg-violet-500 
+                    text-white text-xs font-bold 
+                    rounded-lg transition-all 
+                    shadow-lg shadow-violet-900/20 
+                    border border-violet-500/50 
+                    hover:scale-105 active:scale-95
+                    z-10
+                  "
+                >
+                  <i className="fa-solid fa-plus"></i>
+                  <span>Add Task</span>
+                </button>
+              ) : (
+                // --- STUDENT STATUS BADGES ---
+                <>
+                  {props.isCompleted ? (
+                      <span className="h-fit px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold rounded-lg">
+                        Completed
+                      </span>
+                  ) : props.progressPercentage > 0 ? (
+                      <span className="h-fit px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-semibold rounded-lg">
+                        In Progress
+                      </span>
+                  ) : null}
+                </>
+              )}
+            </div>
         </div>
 
         {/* LINK TO DETAILS PAGE */}
