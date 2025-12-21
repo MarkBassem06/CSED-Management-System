@@ -16,13 +16,13 @@ function Login() {
     setIsLoading(true);
     setErr("");
     const formData = new FormData(e.target);
-    const username = formData.get("username");
+    const email = formData.get("email");
     const password = formData.get("password");
 
     // call backend to authenticate user credentials
     try {
       const res = await apiRequest.post("/auth/login", {
-        username,
+        email,
         password,
       });
       console.log("login attempt:", res.data);
@@ -52,13 +52,13 @@ function Login() {
             
             <div className="space-y-4">
               <input
-                name="username"
+                name="email"
                 required
                 minLength={3}
                 maxLength={20}
                 type="text"
-                placeholder="Username"
-                title="Username must be 3-20 characters"
+                placeholder="email"
+                title="email must be 3-20 characters"
                 className="w-full px-4 py-3 bg-[--surface-dark] border border-[--border-dark] rounded-lg text-white placeholder:text-[--text-muted-dark] focus:outline-none focus:border-[--primary-dark] focus:ring-1 focus:ring-[--primary-dark] transition-all"
               />
               <input

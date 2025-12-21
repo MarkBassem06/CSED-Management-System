@@ -44,16 +44,16 @@ export const register = async (req, res) => {
 
 // controller for user login
 export const login= async (req,res)=>{
-    const {username,password}=req.body;  // extract login credentials from request body
+    const {email,password}=req.body;  // extract login credentials from request body
     try{
         // find user by username in the database
         const user = await prisma.user.findUnique({
-            where:{username}
+            where:{email}
         });
         
         // if user not found, respond with error
         if(!user){
-            return res.status(401).json({message:"Invalid username!"});
+            return res.status(401).json({message:"Invalid email!"});
         }
 
         // else if the user is found, compare provided password with stored hashed password
