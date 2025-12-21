@@ -26,7 +26,6 @@ app.use(cookieParser());  // middleware to parse cookies
 // route setup
 // app.use("/api/users",userRoute);    // routes for user-related operations (dashboard, progress, courses, etc.)
 app.use("/api/auth",authRoute);     // routes for authentication operations
-<<<<<<< Updated upstream
 app.use("/api/users",userRoute);     // routes for authentication operations
 app.use("/api/courses",courseRoute);     // routes for authentication operations
 app.use("/api/tasks",taskRoute);
