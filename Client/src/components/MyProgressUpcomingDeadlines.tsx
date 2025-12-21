@@ -1,18 +1,19 @@
 import React from 'react';
-import { CheckCircle2, Loader2 } from 'lucide-react';
+import { CheckCircle2, Loader2, Info } from 'lucide-react'; // Added Info icon
 
 interface TaskProps {
     task: any;
     onComplete: (taskId: string) => void;
+    onViewDetails: (task: any) => void; // New Prop
     isCompleting: boolean;
 }
 
-export default function MyProgressUpcomingDeadlines({ task, onComplete, isCompleting }: TaskProps) {
+export default function MyProgressUpcomingDeadlines({ task, onComplete, onViewDetails, isCompleting }: TaskProps) {
     
     const rawTitle = task.taskData?.title || task.title || "";
 
     const subject = rawTitle.split('-')[0]?.trim();
-    const assignment = rawTitle.split('-')[1]?.trim() || "General Task";
+    const assignment = rawTitle.split('-')[1]?.trim() || rawTitle || "General Task";
 
     const deadline = task.taskData?.deadline || task.deadline;
     const d = new Date(deadline);
@@ -24,7 +25,6 @@ export default function MyProgressUpcomingDeadlines({ task, onComplete, isComple
         minute: '2-digit'
     });
 
-    // Check if deadline is near (within 24 hours)
     const isUrgent = new Date(deadline).getTime() - Date.now() < 24 * 60 * 60 * 1000;
 
     return (
@@ -41,7 +41,7 @@ export default function MyProgressUpcomingDeadlines({ task, onComplete, isComple
             </div>
 
             <div className="flex items-center gap-3">
-                <span className={`text-xs font-medium px-2 py-1 rounded ${
+                <span className={`text-xs font-medium px-2 py-1 rounded hidden md:inline-block ${
                     isUrgent 
                         ? 'text-red-400 bg-red-500/10' 
                         : 'text-yellow-400 bg-yellow-500/10'
@@ -49,6 +49,15 @@ export default function MyProgressUpcomingDeadlines({ task, onComplete, isComple
                     {dueDate}
                 </span>
                 
+                {/* --- NEW DETAILS BUTTON --- */}
+                <button
+                    onClick={() => onViewDetails(task)}
+                    className="p-1.5 rounded-lg text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 transition-colors"
+                    title="Task Details"
+                >
+                    <Info size={16} />
+                </button>
+
                 <button
                     onClick={() => onComplete(task.id)}
                     disabled={isCompleting}
@@ -62,12 +71,12 @@ export default function MyProgressUpcomingDeadlines({ task, onComplete, isComple
                     {isCompleting ? (
                         <>
                             <Loader2 size={14} className="animate-spin" />
-                            <span>Completing...</span>
+                            <span className="hidden sm:inline">Completing...</span>
                         </>
                     ) : (
                         <>
                             <CheckCircle2 size={14} />
-                            <span>Complete</span>
+                            <span className="hidden sm:inline">Complete</span>
                         </>
                     )}
                 </button>
