@@ -29,7 +29,7 @@ export const enrollInCourse = async (req, res) => {
     }
 
     if (course.prerequisites && course.prerequisites.length > 0) {
-      const completedCoursesCodes = await prisma.userCourse.findMany({
+      const completedCoursesData = await prisma.userCourse.findMany({
         where: {
           userId: userId,
           isCompleted: true,
@@ -40,6 +40,11 @@ export const enrollInCourse = async (req, res) => {
           },
         },
       });
+      
+      // Extract just the course codes from the nested structure
+      const completedCoursesCodes = completedCoursesData.map(uc => uc.course.code);
+      
+      // Check which prerequisites are missing
       const missingPrereqs = course.prerequisites.filter(
         (prereq) => !completedCoursesCodes.includes(prereq)
       );

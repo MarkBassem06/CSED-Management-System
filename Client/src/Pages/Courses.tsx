@@ -71,7 +71,7 @@ export default function Courses() {
         // You might need to send userId explicitly depending on your backend logic
         const userId = localStorage.getItem("user");
         
-        await apiRequest.post('/enrollCourse', { 
+        await apiRequest.post('/course/enrollCourse', { 
             courseId,
             userId: userId 
         }); 
@@ -80,9 +80,17 @@ export default function Courses() {
         
         // Reload to refresh the user data and show enrollment status
         window.location.reload(); 
-    } catch (err) {
+    } catch (err: any) {
         console.error("Enrollment failed:", err);
-        alert("Failed to enroll in course.");
+        
+        // Check if the error response has a message about prerequisites
+        if (err.response && err.response.data && err.response.data.message) {
+            alert(err.response.data.message);
+        } else if (err.response && err.response.data && err.response.data.error) {
+            alert(err.response.data.error);
+        } else {
+            alert("Failed to enroll in course.");
+        }
     }
   };
 
