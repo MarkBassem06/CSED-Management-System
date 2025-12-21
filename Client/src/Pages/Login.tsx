@@ -65,7 +65,7 @@ function Login() {
                 name="password"
                 type="password"
                 required
-                minLength={6}
+                minLength={1}
                 maxLength={50}
                 placeholder="Password"
                 title="Password must be at least 6 characters"

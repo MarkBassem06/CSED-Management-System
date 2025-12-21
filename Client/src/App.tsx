@@ -1,6 +1,6 @@
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
-import { useState, useEffect, useRef } from 'react'; // Import hooks
-import apiRequest from './apiRequest/apiRequest';   // Import your api helper
+import { useState, useEffect, useRef } from 'react'; 
+import apiRequest from './apiRequest/apiRequest';   
 
 import Home from './Pages/Home';
 import Levels from './Pages/Levels';
@@ -12,7 +12,8 @@ import Register from './Pages/Register';
 import CourseDetails from './components/CourseDetails'
 import ProtectedRoute from './components/ProtectedRoute'
 import PublicRoute from './components/PublicRoute'
-import { useAuth } from './contexts/AuthContext'
+// --- IMPORT THE NEW MODAL ---
+import EditProfileModal from './components/EditProfileModal'; 
 
 function App() {
   const location = useLocation();
@@ -22,23 +23,27 @@ function App() {
   // --- STATE FOR USER & DROPDOWN ---
   const [user, setUser] = useState<any>(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  // --- STATE FOR EDIT PROFILE MODAL ---
+  const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
+  
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // --- 1. FETCH USER DATA FOR NAVBAR ---
-  useEffect(() => {
-    const fetchUserForNavbar = async () => {
-      const userId = localStorage.getItem("user");
-      if (userId) {
-        try {
-          const response = await apiRequest.get(`/users/dashboard/${userId}`);
-          setUser(response.data.user);
-        } catch (error) {
-          console.error("Failed to fetch navbar user data", error);
-        }
+  const fetchUserForNavbar = async () => {
+    const userId = localStorage.getItem("user");
+    if (userId) {
+      try {
+        const response = await apiRequest.get(`/users/dashboard/${userId}`);
+        setUser(response.data.user);
+      } catch (error) {
+        console.error("Failed to fetch navbar user data", error);
       }
-    };
+    }
+  };
+
+  useEffect(() => {
     fetchUserForNavbar();
-  }, [location.pathname]); // Refetch if path changes (e.g. after login)
+  }, [location.pathname]);
 
   // --- 2. HANDLE CLICK OUTSIDE TO CLOSE DROPDOWN ---
   useEffect(() => {
@@ -54,19 +59,15 @@ function App() {
   // --- 3. LOGOUT HANDLER ---
   const handleLogout = () => {
     localStorage.removeItem("user");
-    // If you store a token, remove it too: localStorage.removeItem("token");
     setUser(null);
     setIsProfileOpen(false);
     navigate('/login');
   };
 
-
-  
   const isActive = (path: string) => 
     currentPath === path || (path !== '/' && currentPath.startsWith(path));
   const isAuthPage = currentPath === '/login' || currentPath === '/register';
 
-  // Helper to format name (e.g. "antoine_sobhy" -> "Antoine Sobhy")
   const formatName = (name: string) => {
     if (!name) return "User";
     return name.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
@@ -75,7 +76,6 @@ function App() {
   return (
     <div className="min-h-screen bg-background-dark font-sans text-text-dark">
       
-      {/* Only show navbar if NOT on login/register pages */}
       {!isAuthPage && (
       <nav className="flex flex-wrap items-center justify-between px-4 md:px-6 py-4 border-b border-white/5 bg-background-dark sticky top-0 z-50 gap-y-4 gap-x-4">
         
@@ -101,7 +101,6 @@ function App() {
           {/* --- USER PROFILE DROPDOWN --- */}
           <div className="relative" ref={dropdownRef}>
             
-            {/* Profile Button */}
             <button 
               onClick={() => setIsProfileOpen(!isProfileOpen)}
               className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all cursor-pointer overflow-hidden ${
@@ -110,19 +109,26 @@ function App() {
                   : 'bg-surface-dark border-white/10 text-text-muted-dark hover:text-white hover:border-primary-dark/50'
               }`}
             >
-               {/* If user has an avatar URL, use img tag, else use icon */}
-               <i className="fa-regular fa-user text-sm"></i>
+               {user?.avatar ? (
+                 <img src={user.avatar} alt="Profile" className="w-full h-full object-cover" />
+               ) : (
+                 <i className="fa-regular fa-user text-sm"></i>
+               )}
             </button>
 
             {/* Dropdown Menu */}
             {isProfileOpen && (
               <div className="absolute right-0 mt-3 w-72 bg-[#1e1e1e] border border-white/10 rounded-xl shadow-2xl shadow-black/50 overflow-hidden animate-fade-in z-50">
                 
-                {/* Header Section (User Info) */}
+                {/* Header Section */}
                 {user ? (
                   <div className="p-4 border-b border-white/5 flex gap-3 items-start">
-                    <div className="w-10 h-10 rounded-full bg-linear-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white text-lg font-bold shrink-0">
-                      {user.username.charAt(0).toUpperCase()}
+                    <div className="w-10 h-10 rounded-full bg-linear-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white text-lg font-bold shrink-0 overflow-hidden">
+                       {user.avatar ? (
+                         <img src={user.avatar} alt="" className="w-full h-full object-cover" />
+                       ) : (
+                         user.username.charAt(0).toUpperCase()
+                       )}
                     </div>
                     <div className="overflow-hidden">
                       <h4 className="text-white font-semibold truncate">{formatName(user.username)}</h4>
@@ -155,10 +161,22 @@ function App() {
                     <i className="fa-solid fa-chart-line w-5 text-center"></i>
                     Your Progress
                   </Link>
+
+                  {/* --- NEW EDIT PROFILE BUTTON --- */}
+                  <button 
+                    onClick={() => {
+                      setIsProfileOpen(false); // Close dropdown
+                      setIsEditProfileOpen(true); // Open Modal
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-text-muted-dark hover:text-white hover:bg-white/5 rounded-lg transition-colors text-left"
+                  >
+                    <i className="fa-solid fa-user-pen w-5 text-center"></i>
+                    Edit Profile
+                  </button>
                   
                   {user?.isAdmin && (
                     <Link 
-                      to="/admin/dashboard" // Assuming you have this or create it later
+                      to="/admin/dashboard"
                       onClick={() => setIsProfileOpen(false)}
                       className="flex items-center gap-3 px-3 py-2.5 text-sm text-text-muted-dark hover:text-white hover:bg-white/5 rounded-lg transition-colors"
                     >
@@ -182,7 +200,7 @@ function App() {
           </div>
         </div>
 
-        {/* 3. Search Bar */}
+        {/* ... Search Bar and Nav Links ... (No changes here) */}
         <div className="relative group order-3 md:order-3 w-full md:w-auto">
           <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-text-muted-dark group-focus-within:text-primary-dark transition-colors text-xs"></i>
           <input 
@@ -192,79 +210,46 @@ function App() {
           />
         </div>
 
-        {/* 4. Navigation Links */}
         <div className="flex items-center gap-2 order-4 md:order-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
-          <Link 
-            to="/" 
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shrink-0 ${
-              isActive('/') 
-                ? 'bg-primary-dark text-white shadow-md shadow-violet-500/10' 
-                : 'text-text-muted-dark hover:text-white hover:bg-white/5'
-            }`}
-          >
-            <i className="fa-solid fa-house"></i> 
-            <span>Home</span>
+          <Link to="/" className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shrink-0 ${isActive('/') ? 'bg-primary-dark text-white shadow-md shadow-violet-500/10' : 'text-text-muted-dark hover:text-white hover:bg-white/5'}`}>
+            <i className="fa-solid fa-house"></i> <span>Home</span>
           </Link>
-
-          <Link 
-            to="/levels" 
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shrink-0 ${
-              isActive('/levels') 
-                ? 'bg-primary-dark text-white shadow-md shadow-violet-500/10' 
-                : 'text-text-muted-dark hover:text-white hover:bg-white/5'
-            }`}
-          >
-            <i className="fa-solid fa-layer-group"></i> 
-            <span>Levels</span>
+          <Link to="/levels" className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shrink-0 ${isActive('/levels') ? 'bg-primary-dark text-white shadow-md shadow-violet-500/10' : 'text-text-muted-dark hover:text-white hover:bg-white/5'}`}>
+            <i className="fa-solid fa-layer-group"></i> <span>Levels</span>
           </Link>
-
-          <Link 
-            to="/courses" 
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shrink-0 ${
-              isActive('/courses') 
-                ? 'bg-primary-dark text-white shadow-md shadow-violet-500/10' 
-                : 'text-text-muted-dark hover:text-white hover:bg-white/5'
-            }`}
-          >
-            <i className="fa-solid fa-book-open"></i> 
-            <span>Courses</span>
+          <Link to="/courses" className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shrink-0 ${isActive('/courses') ? 'bg-primary-dark text-white shadow-md shadow-violet-500/10' : 'text-text-muted-dark hover:text-white hover:bg-white/5'}`}>
+            <i className="fa-solid fa-book-open"></i> <span>Courses</span>
           </Link>
-
-          <Link 
-            to="/myprogress" 
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shrink-0 ${
-              isActive('/myprogress') 
-                ? 'bg-primary-dark text-white shadow-md shadow-violet-500/10' 
-                : 'text-text-muted-dark hover:text-white hover:bg-white/5'
-            }`}
-          >
-            <i className="fa-solid fa-chart-line"></i> 
-            <span>My Progress</span>
+          <Link to="/myprogress" className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shrink-0 ${isActive('/myprogress') ? 'bg-primary-dark text-white shadow-md shadow-violet-500/10' : 'text-text-muted-dark hover:text-white hover:bg-white/5'}`}>
+            <i className="fa-solid fa-chart-line"></i> <span>My Progress</span>
           </Link>
         </div>
-
       </nav>
       )}
 
       {/* Main Page Content */}
       <div className={`${!isAuthPage ? 'p-4 md:p-6 max-w-7xl mx-auto' : ''}`}>
         <Routes>
-          {/* Public Routes - Only accessible when NOT logged in */}
           <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
           <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
-          
-          {/* Protected Routes - Only accessible when logged in */}
           <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
           <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
           <Route path="/levels" element={<ProtectedRoute><Levels /></ProtectedRoute>} />
           <Route path="/courses" element={<ProtectedRoute><Courses /></ProtectedRoute>} />
           <Route path="/courses/:courseId" element={<ProtectedRoute><CourseDetails /></ProtectedRoute>} />
           <Route path="/myprogress" element={<ProtectedRoute><MyProgress /></ProtectedRoute>} />
-          
-          {/* 404 Page */}
           <Route path="/*" element={<NotFound />} />
         </Routes>
       </div>
+
+      {/* --- RENDER THE MODAL --- */}
+      <EditProfileModal 
+        isOpen={isEditProfileOpen} 
+        onClose={() => setIsEditProfileOpen(false)}
+        user={user}
+        onUpdateSuccess={fetchUserForNavbar} // Refresh data on success
+      />
+
     </div>
   )
 }

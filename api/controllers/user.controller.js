@@ -59,11 +59,11 @@ export const getUserDashboard = async (req, res) => {
 
 export const updateProfile = async (req, res) => {
   const userId = req.params.id;
-  const { username, email, avatar } = req.body;
+  const { username, email, avatar,password } = req.body;
   try {
     const updatedUser = await prisma.user.update({
       where: { id: userId },
-      data: { username, email, avatar },
+      data: { username, email, avatar,password },
     });
     return res.status(200).json({ updatedUser });
   }
