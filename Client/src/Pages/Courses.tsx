@@ -53,34 +53,50 @@ export default function Courses() {
 
   const handleCreateTask = async (taskData: any) => {
     try {
-      await apiRequest.post('/tasks/admin/tasks', {
+      // Validate task data
+      if (!taskData.title || !taskData.link || !taskData.deadline || !taskData.priority) {
+        alert('Please fill in all required fields');
+        return;
+      }
+
+      // Convert deadline to ISO-8601 format
+      const deadlineISO = taskData.deadline ? new Date(taskData.deadline).toISOString() : new Date().toISOString();
+      
+      const payload = {
         courseId: selectedCourseId,
         title: taskData.title,
-        description: taskData.description,
-        deadline: taskData.deadline,
+        description: taskData.link, // Use link as description
+        deadline: deadlineISO,
         priority: taskData.priority,
-      });
+      };
+      console.log("Sending task data:", payload);
+      
+      await apiRequest.post('/tasks/admin/tasks', payload);
       
       alert(`Task "${taskData.title}" added successfully!`);
       setIsModalOpen(false);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error creating task:", error);
-      alert("Failed to create task. Please try again.");
+      console.error("Error response:", error.response?.data);
+      
+      const errorMessage = error.response?.data?.error || 'Failed to create task. Please try again.';
+      alert(`Error: ${errorMessage}`);
     }
   };
 
   const handleEnrollCourse = async (courseId: string) => {
     try {
         const userId = localStorage.getItem("user");
-        await apiRequest.post('/enrollCourse', { 
+        await apiRequest.post('/course/enrollCourse', { 
             courseId,
             userId: userId 
         }); 
         alert("Successfully enrolled!");
         window.location.reload(); 
-    } catch (err) {
+    } catch (err: any) {
         console.error("Enrollment failed:", err);
-        alert("Failed to enroll in course.");
+        const errorMessage = err.response?.data?.message || err.response?.data?.error || 'Failed to enroll in course.';
+        alert(errorMessage);
     }
   };
 

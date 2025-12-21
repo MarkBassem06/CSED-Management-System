@@ -10,8 +10,8 @@ const router = express.Router();
 router.post('/admin/tasks', authenticate, requireAdmin, createTask);
 
 // Router for users
-router.get('/tasks', authenticate, getAllTasks);
-router.get('/tasks/:taskUserMapId', authenticate, getTaskDetails);
-router.patch('/tasks/:taskUserMapId/complete', authenticate, completeTask);
+router.get('/', authenticate, getAllTasks);
+router.get('/:taskUserMapId', authenticate, getTaskDetails);
+router.patch('/:taskUserMapId/complete', authenticate, completeTask);
 
 export default router;

@@ -1,6 +1,13 @@
 import React from 'react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
 
-export default function MyProgressUpcomingDeadlines({ task }: { task: any }) {
+interface TaskProps {
+    task: any;
+    onComplete: (taskId: string) => void;
+    isCompleting: boolean;
+}
+
+export default function MyProgressUpcomingDeadlines({ task, onComplete, isCompleting }: TaskProps) {
     
     const rawTitle = task.taskData?.title || task.title || "";
 
@@ -17,16 +24,54 @@ export default function MyProgressUpcomingDeadlines({ task }: { task: any }) {
         minute: '2-digit'
     });
 
+    // Check if deadline is near (within 24 hours)
+    const isUrgent = new Date(deadline).getTime() - Date.now() < 24 * 60 * 60 * 1000;
+
     return (
-        <div className="flex justify-between items-center py-2 border-2 border-border-dark bg-surface-dark rounded-lg p-4 my-4">
-            <div>
+        <div 
+            className={`flex justify-between items-center py-2 border-2 rounded-lg p-4 my-4 transition-all duration-300 ${
+                isCompleting 
+                    ? 'border-green-500 bg-green-500/10 scale-95 opacity-50' 
+                    : 'border-border-dark bg-surface-dark hover:border-accent-dark'
+            }`}
+        >
+            <div className="flex-1">
                 <h4 className="font-semibold text-text-dark text-sm">{subject}</h4>
                 <p className="text-xs text-text-muted-dark">{assignment}</p>
             </div>
 
-            <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2 py-1 rounded text-right">
-                {dueDate}
-            </span>
+            <div className="flex items-center gap-3">
+                <span className={`text-xs font-medium px-2 py-1 rounded ${
+                    isUrgent 
+                        ? 'text-red-400 bg-red-500/10' 
+                        : 'text-yellow-400 bg-yellow-500/10'
+                }`}>
+                    {dueDate}
+                </span>
+                
+                <button
+                    onClick={() => onComplete(task.id)}
+                    disabled={isCompleting}
+                    className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
+                        isCompleting
+                            ? 'bg-green-500/20 text-green-400 cursor-not-allowed'
+                            : 'bg-green-500/10 text-green-400 hover:bg-green-500/20 hover:scale-105 active:scale-95'
+                    }`}
+                    title="Mark as complete"
+                >
+                    {isCompleting ? (
+                        <>
+                            <Loader2 size={14} className="animate-spin" />
+                            <span>Completing...</span>
+                        </>
+                    ) : (
+                        <>
+                            <CheckCircle2 size={14} />
+                            <span>Complete</span>
+                        </>
+                    )}
+                </button>
+            </div>
         </div>
     );
 }

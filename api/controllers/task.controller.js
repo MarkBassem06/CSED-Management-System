@@ -8,17 +8,38 @@ import {
 // Only for admins
 export const createTask = async (req, res) => {
   try {
+    const { courseId, title, description, deadline, priority } = req.body;
+
+    // Validate request body
+    if (!courseId || !title || !description || !deadline || !priority) {
+      return res.status(400).json({ 
+        error: 'Missing required fields',
+        required: ['courseId', 'title', 'description', 'deadline', 'priority'],
+        received: { courseId, title, description, deadline, priority }
+      });
+    }
+
+    console.log('Creating task with data:', {
+      adminId: req.user?.id,
+      courseId,
+      title,
+      description,
+      deadline,
+      priority,
+    });
+
     const task = await createTaskForCourse({
       adminId: req.user.id,
-      courseId: req.body.courseId,
-      title: req.body.title,
-      description: req.body.description,
-      deadline: req.body.deadline,
-      priority: req.body.priority,
+      courseId,
+      title,
+      description,
+      deadline,
+      priority,
     });
 
     res.status(201).json({ task });
   } catch (err) {
+    console.error('Create task error:', err.message);
     res.status(400).json({ error: err.message });
   }
 };
@@ -53,8 +74,12 @@ export const completeTask = async (req, res) => {
       req.user.id,
       req.params.taskUserMapId
     );
-    res.json({ task });
+    res.json({ 
+      message: 'Task completed successfully',
+      task 
+    });
   } catch (err) {
+    console.error('Complete task error:', err.message);
     res.status(400).json({ error: err.message });
   }
 };

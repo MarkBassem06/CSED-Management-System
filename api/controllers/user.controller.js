@@ -1,4 +1,5 @@
 import prisma from '../lib/prisma.js';
+import bcrypt from 'bcrypt';
 import url from 'url';
 
 export const getUserDashboard = async (req, res) => {
@@ -59,19 +60,45 @@ export const getUserDashboard = async (req, res) => {
 
 export const updateProfile = async (req, res) => {
   const userId = req.params.id;
-  const { username, email, avatar,password } = req.body;
+  const { username, email, avatar, password } = req.body;
+  
   try {
-    const hashedPassword = await bcrypt.hash(password, 10);
+    // Build the update data object
+    const updateData = {
+      username,
+      email,
+      avatar,
+    };
+
+    // Only hash and update password if provided
+    if (password) {
+      const hashedPassword = await bcrypt.hash(password, 10);
+      updateData.password = hashedPassword;
+    }
+
     const updatedUser = await prisma.user.update({
       where: { id: userId },
-      data: { username, email, avatar, password: hashedPassword },
-      select: { id, username, email, avatar }
+      data: updateData,
+      select: { 
+        id: true, 
+        username: true, 
+        email: true, 
+        avatar: true,
+        level: true,
+        isAdmin: true,
+      }
     });
-    return res.status(200).json({ updatedUser });
-  }
-  catch (err) {
-      console.error('updateProfile error', err);
-      return res.status(500).json({ error: 'failed to update profile' });
+    
+    return res.status(200).json({ 
+      message: 'Profile updated successfully',
+      user: updatedUser 
+    });
+  } catch (err) {
+    console.error('updateProfile error', err);
+    return res.status(500).json({ 
+      error: 'Failed to update profile',
+      message: err.message 
+    });
   }
 }
 

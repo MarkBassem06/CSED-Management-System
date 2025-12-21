@@ -1,6 +1,7 @@
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react'; 
 import apiRequest from './apiRequest/apiRequest';   
+import { useAuth } from './contexts/AuthContext';
 
 import Home from './Pages/Home';
 import Levels from './Pages/Levels';
@@ -18,6 +19,7 @@ import EditProfileModal from './components/EditProfileModal';
 function App() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { logout: authLogout } = useAuth();
   const currentPath = location.pathname;
 
   // --- STATE FOR USER & DROPDOWN ---
@@ -58,7 +60,9 @@ function App() {
 
   // --- 3. LOGOUT HANDLER ---
   const handleLogout = () => {
+    authLogout(); // Call AuthContext logout to clear userId state
     localStorage.removeItem("user");
+    localStorage.removeItem("isAdmin");
     setUser(null);
     setIsProfileOpen(false);
     navigate('/login');

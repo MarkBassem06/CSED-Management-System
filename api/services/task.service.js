@@ -9,6 +9,11 @@ export const createTaskForCourse = async ({
   deadline,
   priority,
 }) => {
+  // Validate required fields
+  if (!title || !description || !deadline || !priority || !courseId) {
+    throw new Error('Missing required fields: title, description, deadline, priority, and courseId are required');
+  }
+
   // Validate admin
   const admin = await prisma.user.findUnique({
     where: { id: adminId },
@@ -34,13 +39,30 @@ export const createTaskForCourse = async ({
     throw new Error('Admin cannot create tasks for this course');
   }
 
+  // Validate and convert deadline to proper Date object
+  let deadlineDate;
+  if (deadline) {
+    deadlineDate = new Date(deadline);
+    if (isNaN(deadlineDate.getTime())) {
+      throw new Error('Invalid deadline format');
+    }
+  } else {
+    throw new Error('Deadline is required');
+  }
+
+  // Validate priority
+  const validPriorities = ['low', 'medium', 'high'];
+  if (!validPriorities.includes(priority.toLowerCase())) {
+    throw new Error('Priority must be one of: low, medium, high');
+  }
+
   // Create global task
   const task = await prisma.taskData.create({
     data: {
       title,
       description,
-      deadline,
-      priority,
+      deadline: deadlineDate,
+      priority: priority.toLowerCase(),
       courseID: courseId,
     },
   });
@@ -51,13 +73,25 @@ export const createTaskForCourse = async ({
     select: { userId: true },
   });
 
-  await prisma.taskUserMap.createMany({
-    data: enrollments.map(e => ({
-      userID: e.userId,
-      taskDataID: task.id,
-    })),
-    skipDuplicates: true,
-  });
+  // MongoDB doesn't support skipDuplicates in createMany, so we use individual creates
+  // Create task assignments for each enrolled user
+  for (const enrollment of enrollments) {
+    try {
+      await prisma.taskUserMap.create({
+        data: {
+          userID: enrollment.userId,
+          taskDataID: task.id,
+        },
+      });
+    } catch (error) {
+      // Skip if duplicate (already exists)
+      if (error.code === 'P2002') {
+        console.log(`Task already assigned to user ${enrollment.userId}`);
+        continue;
+      }
+      throw error;
+    }
+  }
 
   return task;
 };
@@ -117,11 +151,18 @@ export const getTaskDetailsForUser = async (userId, taskUserMapId) => {
 };
 
 export const markTaskAsCompleted = async (userId, taskUserMapId) => {
-  // Ensure user owns this task
+  // Ensure user owns this task and get the task data with course info
   const task = await prisma.taskUserMap.findFirst({
     where: {
       id: taskUserMapId,
       userID: userId,
+    },
+    include: {
+      taskData: {
+        select: {
+          courseID: true,
+        },
+      },
     },
   });
 
@@ -129,11 +170,31 @@ export const markTaskAsCompleted = async (userId, taskUserMapId) => {
     throw new Error('Unauthorized or task not found');
   }
 
+  // Update task as completed
   await prisma.taskUserMap.update({
     where: { id: taskUserMapId },
     data: { isCompleted: true },
   });
 
+  // Update user's completed tasks count and streak
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { completedTasksCount: true, stackFinishedTasks: true },
+  });
+
+  await prisma.user.update({
+    where: { id: userId },
+    data: {
+      completedTasksCount: (user?.completedTasksCount || 0) + 1,
+      stackFinishedTasks: {
+        push: taskUserMapId,
+      },
+    },
+  });
+
+  // Update progress
   await updateUserCourseProgress(userId, task.taskData.courseID);
   await updateUserOverallProgress(userId);
+
+  return task;
 };

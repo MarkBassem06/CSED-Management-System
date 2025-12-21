@@ -8,30 +8,63 @@ import apiRequest from "../apiRequest/apiRequest"
 export default function MyProgress() {
   const [user, setUser] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [completingTasks, setCompletingTasks] = useState<Set<string>>(new Set());
+  const [showSuccessToast, setShowSuccessToast] = useState(false);
+
+  const fetchData = async () => {
+    try {
+      const userId = localStorage.getItem("user");
+      if (!userId) {
+        console.error("User ID not found");
+        setIsLoading(false);
+        return;
+      }
+
+      // Fetch user dashboard data
+      const response = await apiRequest.get(`/users/dashboard/${userId}`);
+      const userData = response.data.user;
+      
+      setUser(userData);
+    } catch (error) {
+      console.error("Failed to fetch user data", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
-    async function fetchData() {
-      try {
-        const userId = localStorage.getItem("user");
-        if (!userId) {
-          console.error("User ID not found");
-          setIsLoading(false);
-          return;
-        }
-
-        // Fetch user dashboard data
-        const response = await apiRequest.get(`/users/dashboard/${userId}`);
-        const userData = response.data.user;
-        
-        setUser(userData);
-      } catch (error) {
-        console.error("Failed to fetch user data", error);
-      } finally {
-        setIsLoading(false);
-      }
-    }
     fetchData();
   }, []);
+
+  const handleCompleteTask = async (taskId: string) => {
+    try {
+      setCompletingTasks(prev => new Set(prev).add(taskId));
+      
+      await apiRequest.patch(`/tasks/${taskId}/complete`);
+      
+      // Show success toast
+      setShowSuccessToast(true);
+      setTimeout(() => setShowSuccessToast(false), 3000);
+      
+      // Wait for animation to complete before refreshing
+      setTimeout(async () => {
+        await fetchData();
+        setCompletingTasks(prev => {
+          const newSet = new Set(prev);
+          newSet.delete(taskId);
+          return newSet;
+        });
+      }, 600);
+    } catch (error: any) {
+      console.error("Failed to complete task", error);
+      alert(error.response?.data?.error || "Failed to complete task");
+      setCompletingTasks(prev => {
+        const newSet = new Set(prev);
+        newSet.delete(taskId);
+        return newSet;
+      });
+    }
+  };
 
   if (isLoading) return <div className="p-8 text-white">Loading progress...</div>;
   if (!user) return <div className="p-8 text-white">User not found</div>;
@@ -44,7 +77,20 @@ export default function MyProgress() {
   const courses = user.userCourses || [];
 
   return (
-    <div className="leading-10 font-sans">
+    <div className="leading-10 font-sans relative">
+      {/* Success Toast */}
+      {showSuccessToast && (
+        <div className="fixed top-4 right-4 z-50 animate-slide-in-right">
+          <div className="bg-green-500/90 backdrop-blur-sm text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 border border-green-400">
+            <CheckCircle2 size={20} className="animate-bounce" />
+            <div>
+              <p className="font-semibold text-sm">Task Completed!</p>
+              <p className="text-xs opacity-90">Great job! Keep up the momentum 🎉</p>
+            </div>
+          </div>
+        </div>
+      )}
+      
       <h1 className="font-bold text-2xl text-text-dark">My Progress</h1>
       <h3 className="text-text-muted-dark">Track your academic performance and achievements</h3>
 
@@ -107,11 +153,29 @@ export default function MyProgress() {
             <h2 className="font-semibold text-xl text-text-dark">Upcoming Deadlines</h2>
           </div>
           <div>
-            {userTasks
-              .filter((task: any) => task.isCompleted === false)
-              .map((task: any, index: number) => (
-                <MyProgressUpcomingDeadlines key={index} task={task} />
-              ))}
+            {userTasks.filter((task: any) => task.isCompleted === false).length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-12 text-center">
+                <CheckCircle2 size={48} className="text-green-400 mb-4 opacity-50" />
+                <p className="text-text-muted-dark text-sm">All tasks completed! 🎉</p>
+                <p className="text-text-muted-dark text-xs mt-1">Great job staying on top of your work!</p>
+              </div>
+            ) : (
+              userTasks
+                .filter((task: any) => task.isCompleted === false)
+                .sort((a: any, b: any) => {
+                  const dateA = new Date(a.taskData?.deadline || a.deadline).getTime();
+                  const dateB = new Date(b.taskData?.deadline || b.deadline).getTime();
+                  return dateA - dateB;
+                })
+                .map((task: any, index: number) => (
+                  <MyProgressUpcomingDeadlines 
+                    key={task.id || index} 
+                    task={task} 
+                    onComplete={handleCompleteTask}
+                    isCompleting={completingTasks.has(task.id)}
+                  />
+                ))
+            )}
           </div>
         </div>
       </div>
