@@ -1,17 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
-interface CoursCardProps {
-  title: string;
-  description: string;
-  code: string;
-  level: number;
-  progressPercentage: number;
-  isCompleted: boolean;
-  totalMaterials: number;
-  finishedMaterials: number; // Added to calculate exact counts based on your DB logic if needed
-}
-
-export default function CoursCard(props: CoursCardProps) {
+// No interface needed. We use (props: any) to accept data flexibly.
+export default function CoursCard(props: any) {
   return (
     <div 
       className="
@@ -42,16 +33,17 @@ export default function CoursCard(props: CoursCardProps) {
             ) : null}
         </div>
 
-        {/* Title & Code */}
-        <h3 className="text-xl font-bold text-[var(--text-dark)] mb-1 group-hover:text-[var(--primary-dark)] transition-colors">
-            {props.title}
-        </h3>
+        {/* LINK TO DETAILS PAGE */}
+        <Link to={`/courses/${props.id}`} className="hover:underline decoration-[var(--primary-dark)] decoration-2 underline-offset-4">
+            <h3 className="text-xl font-bold text-[var(--text-dark)] mb-1 group-hover:text-[var(--primary-dark)] transition-colors">
+                {props.title}
+            </h3>
+        </Link>
         
         <p className="text-sm font-medium text-[var(--primary-dark)] mb-3">
             {props.code} • Level {props.level}
         </p>
 
-        {/* Description */}
         <p className="text-sm text-[var(--text-muted-dark)] mb-6 line-clamp-3 leading-relaxed">
             {props.description}
         </p>
@@ -60,15 +52,13 @@ export default function CoursCard(props: CoursCardProps) {
         <div className="w-full mt-auto pt-4 border-t border-[var(--border-dark)]"> 
             <div className="flex justify-between text-xs font-medium text-[var(--text-muted-dark)] mb-2">
                 <span>Progress</span>
-                {/* Calculate materials based on percentage roughly, or pass exact data if available */}
                 <span className="text-[var(--text-dark)]">
+                    {/* Calculate materials finished based on percentage */}
                     {Math.round((props.progressPercentage / 100) * props.totalMaterials)} / {props.totalMaterials} Materials
                 </span>
             </div>
             
-            {/* Progress Bar Background */}
             <div className="w-full bg-[#2A2A3C] rounded-full h-2 overflow-hidden">
-                {/* Progress Bar Foreground */}
                 <div 
                     className={`h-full rounded-full transition-all duration-700 ease-out ${props.isCompleted ? 'bg-emerald-500' : 'bg-[var(--primary-dark)]'}`}
                     style={{ width: `${props.progressPercentage}%` }}

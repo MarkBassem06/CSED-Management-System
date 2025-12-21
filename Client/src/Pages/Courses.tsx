@@ -9,55 +9,36 @@ export default function Courses() {
   useEffect(() => {
     async function fetchData() {
       try {
-        // ---------------------------------------------------------
-        // 🔌 ENDPOINT 1: GET All Courses Catalog
-        // ---------------------------------------------------------
-        // URL:      GET /api/courses
-        // Headers:  Authorization: Bearer <token>
-        // Body:     None
-        //
-        // RESPONSE (JSON Array):
-        // [
-        //   {
-        //     "id": "694600e9...",
-        //     "code": "CSE101",
-        //     "title": "Introduction to Programming",
-        //     "description": "...",
-        //     "level": 1,
-        //     "totalMaterials": 37
-        //   },
-        //   ...
-        // ]
-        // ---------------------------------------------------------
+        // =========================================================
+        // 🔌 ENDPOINT: GET ALL COURSES
+        // =========================================================
+        // Request:  GET /api/courses
+        // Params:   None
+        // Response: Array of course objects (id, title, code, etc.)
+        // =========================================================
         
-        // ---------------------------------------------------------
-        // 🔌 ENDPOINT 2: GET User Profile (For Enrollment Status)
-        // ---------------------------------------------------------
-        // URL:      GET /api/users/me
-        // Headers:  Authorization: Bearer <token>
-        //
-        // RESPONSE (JSON):
-        // {
-        //   "id": "...",
-        //   "enrolledCourses": [
-        //      { "courseCode": "CSE101", "progress": 100, "isCompleted": true },
-        //      ...
-        //   ]
-        // }
-        // ---------------------------------------------------------
+        // =========================================================
+        // 🔌 ENDPOINT: GET USER PROFILE (For progress data)
+        // =========================================================
+        // Request:  GET /api/users/me
+        // Params:   None (Header Token)
+        // Response: User object with 'enrolledCourses' array
+        // =========================================================
 
-        // Integration Code:
-        // const [coursesRes, userRes] = await Promise.all([
-        //   fetch('/api/courses'),
-        //   fetch('/api/users/me') // or fetch(`/api/users/${userId}`)
-        // ]);
-        // const coursesData = await coursesRes.json();
-        // const userData = await userRes.json();
+        /* // --- UNCOMMENT THIS BLOCK FOR REAL BACKEND ---
+        const [coursesRes, userRes] = await Promise.all([
+           fetch('/api/courses'),
+           fetch('/api/users/me') 
+        ]);
+        const coursesData = await coursesRes.json();
+        const userData = await userRes.json();
+        */
 
-        // MOCK DATA FALLBACK:
+        // --- MOCK DATA (DELETE THIS BLOCK AFTER INTEGRATION) ---
         const mockDB = await import("../lib/user-data.json");
         const userData = mockDB.users[0];
         const coursesData = mockDB.courses;
+        // -----------------------------------------------------
 
         setCurrentUser(userData);
         setAllCourses(coursesData);
@@ -86,32 +67,26 @@ export default function Courses() {
         
         {allCourses.map((course) => {
           
-          // Logic: Match the course code from Catalog with User's Enrollments
+          // Logic: Check if user is enrolled
           const enrollment = currentUser?.enrolledCourses?.find(
             (e: any) => e.courseCode === course.code
           );
 
-          // Data for the card
-          const title = course.title;
-          const description = course.description;
-          const code = course.code;
-          const level = course.level;
-          const totalMaterials = course.totalMaterials;
-          
-          // Status from user profile (default to 0/false if not enrolled)
+          // Status defaults
           const progress = enrollment ? enrollment.progress : 0;
           const isCompleted = enrollment ? enrollment.isCompleted : false;
 
           return (
             <CoursCard
               key={course.id}
-              title={title}
-              description={description}
-              code={code}
-              level={level}
+              id={course.id}
+              title={course.title}
+              description={course.description}
+              code={course.code}
+              level={course.level}
               progressPercentage={progress}
               isCompleted={isCompleted}
-              totalMaterials={totalMaterials}
+              totalMaterials={course.totalMaterials}
               finishedMaterials={0} 
             />
           );
