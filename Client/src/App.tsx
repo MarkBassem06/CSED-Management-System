@@ -1,4 +1,4 @@
-import { Routes, Route, Link, useLocation } from 'react-router-dom'
+import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import Home from './Pages/Home'
 import Levels from './Pages/Levels'
 import Courses from './Pages/Courses'
@@ -7,16 +7,32 @@ import NotFound from './Pages/NotFound'
 import Login from './Pages/Login';
 import Register from './Pages/Register';
 import CourseDetails from './components/CourseDetails'
+import ProtectedRoute from './components/ProtectedRoute'
+import PublicRoute from './components/PublicRoute'
+import { useAuth } from './contexts/AuthContext'
+
 function App() {
   const location = useLocation();
+  const navigate = useNavigate();
   const currentPath = location.pathname;
+  const { logout } = useAuth();
 
   const isActive = (path: string) => 
     currentPath === path || (path !== '/' && currentPath.startsWith(path));
 
+  // Check if current route is login or register
+  const isAuthPage = currentPath === '/login' || currentPath === '/register';
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
   return (
     <div className="min-h-screen bg-background-dark font-sans text-text-dark">
       
+      {/* Only show navbar if NOT on login/register pages */}
+      {!isAuthPage && (
       <nav className="flex flex-wrap items-center justify-between px-4 md:px-6 py-4 border-b border-white/5 bg-background-dark sticky top-0 z-50 gap-y-4 gap-x-4">
         
         {/* 1. Logo (Order 1: Always Top Left) */}
@@ -30,7 +46,7 @@ function App() {
           </div>
         </div>
 
-        {/* 2. Actions: Bell & Profil*/}
+        {/* 2. Actions: Bell & Profile */}
         <div className="flex items-center gap-3 order-2 md:order-4">
            
            <button className="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/5 text-text-muted-dark hover:text-white transition-colors cursor-pointer">
@@ -41,6 +57,15 @@ function App() {
           {/* User Profile */}
           <button className="w-9 h-9 rounded-full bg-surface-dark border border-white/10 flex items-center justify-center text-text-muted-dark hover:text-white hover:border-primary-dark/50 cursor-pointer transition-all">
             <i className="fa-regular fa-user text-sm"></i>
+          </button>
+
+          {/* Logout Button */}
+          <button 
+            onClick={handleLogout}
+            className="w-9 h-9 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 hover:text-red-300 hover:border-red-500/40 cursor-pointer transition-all"
+            title="Logout"
+          >
+            <i className="fa-solid fa-right-from-bracket text-sm"></i>
           </button>
         </div>
 
@@ -106,20 +131,25 @@ function App() {
         </div>
 
       </nav>
+      )}
 
       {/* Main Page Content */}
-      <div className="p-4 md:p-6 max-w-7xl mx-auto">
+      <div className={`${!isAuthPage ? 'p-4 md:p-6 max-w-7xl mx-auto' : ''}`}>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/home" element={<Home />} />
-          <Route path="/levels" element={<Levels />} />
-          <Route path="/courses" element={<Courses />} />
-          <Route path="/myprogress" element={<MyProgress />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/courses/:courseId" element={<CourseDetails />} />
+          {/* Public Routes - Only accessible when NOT logged in */}
+          <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
+          <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
+          
+          {/* Protected Routes - Only accessible when logged in */}
+          <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+          <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+          <Route path="/levels" element={<ProtectedRoute><Levels /></ProtectedRoute>} />
+          <Route path="/courses" element={<ProtectedRoute><Courses /></ProtectedRoute>} />
+          <Route path="/courses/:courseId" element={<ProtectedRoute><CourseDetails /></ProtectedRoute>} />
+          <Route path="/myprogress" element={<ProtectedRoute><MyProgress /></ProtectedRoute>} />
+          
+          {/* 404 Page */}
           <Route path="/*" element={<NotFound />} />
-
         </Routes>
       </div>
     </div>

@@ -33,11 +33,6 @@ function Register() {
 
       console.log("register attempt:", res.data);
       
-      // Store user ID and redirect to login
-      if (res.data.user && res.data.user.id) {
-        localStorage.setItem("user", res.data.user.id);
-      }
-      
       // On success redirect users to login screen
       navigate("/login");
     } catch (err) {

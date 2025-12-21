@@ -2,11 +2,13 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import apiRequest from '../apiRequest/apiRequest.js';
+import { useAuth } from '../contexts/AuthContext';
 
 
 // Login component: renders the auth form and handles user sign-in
 function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [err, setErr] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   
@@ -27,9 +29,9 @@ function Login() {
       });
       console.log("login attempt:", res.data);
       
-      // Store only the user ID in localStorage
+      // Store user using AuthContext
       if (res.data.user && res.data.user.id) {
-        localStorage.setItem("user", res.data.user.id);
+        login(res.data.user.id);
       }
       
       navigate("/");
@@ -54,11 +56,9 @@ function Login() {
               <input
                 name="email"
                 required
-                minLength={3}
-                maxLength={20}
-                type="text"
-                placeholder="email"
-                title="email must be 3-20 characters"
+                type="email"
+                placeholder="Email"
+                title="Enter your email address"
                 className="w-full px-4 py-3 bg-[--surface-dark] border border-[--border-dark] rounded-lg text-white placeholder:text-[--text-muted-dark] focus:outline-none focus:border-[--primary-dark] focus:ring-1 focus:ring-[--primary-dark] transition-all"
               />
               <input
