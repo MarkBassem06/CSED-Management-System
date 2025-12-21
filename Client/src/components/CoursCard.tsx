@@ -11,34 +11,26 @@ interface CoursCardProps {
   isCompleted: boolean;
   totalMaterials: number;
   isAdmin?: boolean;
-  isEnrolled?: boolean; // New prop to explicitly check enrollment
+  isEnrolled?: boolean; 
   onAddTask?: (id: string) => void;
-  onEnroll?: (id: string) => void; // New prop for enrollment
+  onEnroll?: (id: string) => void; 
 }
 
 export default function CoursCard(props: CoursCardProps) {
   
-  // Handler for the Add Task button
   const handleAddTaskClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (props.onAddTask) {
-      props.onAddTask(props.id);
-    }
+    if (props.onAddTask) props.onAddTask(props.id);
   };
 
-  // Handler for the Enroll button
   const handleEnrollClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (props.onEnroll) {
-      props.onEnroll(props.id);
-    }
+    if (props.onEnroll) props.onEnroll(props.id);
   };
 
-  // Determine enrollment status:
-  // If explicitly passed (props.isEnrolled), use it.
-  // Otherwise, assume enrolled if they have progress > 0 or are completed.
+  // Student logic: check if enrolled
   const isEnrolled = props.isEnrolled ?? (props.progressPercentage > 0 || props.isCompleted);
 
   return (
@@ -54,18 +46,26 @@ export default function CoursCard(props: CoursCardProps) {
         hover:shadow-xl hover:shadow-violet-900/10
       "
     >
-        {/* Header: Icon and (Badge OR Admin/Enroll Button) */}
-        <div className="flex justify-between items-start w-full mb-4">
-            {/* Book Icon */}
-            <div className="w-12 h-12 bg-[#2A2A3C] border border-[#3A3A55] rounded-xl flex items-center justify-center group-hover:bg-violet-900/20 transition-colors">
+        {/* HEADER SECTION */}
+        <div className="flex justify-between items-start w-full mb-4 gap-4">
+            
+            {/* Left: Book Icon */}
+            <div className="w-12 h-12 bg-[#2A2A3C] border border-[#3A3A55] rounded-xl flex items-center justify-center group-hover:bg-violet-900/20 transition-colors shrink-0">
                 <i className="fa-solid fa-book-open text-xl text-[#A78BFA]"></i>
             </div>
 
-            {/* Right Side: Action Buttons or Status */}
-            <div className="flex flex-col items-end z-10">
+            {/* Right: Action Buttons Container */}
+            <div className="flex flex-col items-end shrink-0 z-10 min-h-[32px]">
               
-              {/* CASE 1: ADMIN */}
+              {/* ------------------------------------------------------ */}
+              {/* LOGIC: MUTUALLY EXCLUSIVE RENDERING                    */}
+              {/* ------------------------------------------------------ */}
+              
               {props.isAdmin ? (
+                // ---------------------------------------------------
+                // IF ADMIN: Render ONLY the "Add Task" button.
+                // The Enroll button code below is NOT rendered at all.
+                // ---------------------------------------------------
                 <button 
                   onClick={handleAddTaskClick}
                   className="
@@ -82,10 +82,12 @@ export default function CoursCard(props: CoursCardProps) {
                   <span>Add Task</span>
                 </button>
               ) : (
-                /* CASE 2: STUDENT */
+                // ---------------------------------------------------
+                // IF NOT ADMIN (Student): Check Enrollment
+                // ---------------------------------------------------
                 <>
                   {isEnrolled ? (
-                     /* STATUS BADGES (Already Enrolled) */
+                     /* If Student IS Enrolled -> Show Status Badge */
                      <>
                        {props.isCompleted ? (
                            <span className="h-fit px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold rounded-lg">
@@ -98,7 +100,7 @@ export default function CoursCard(props: CoursCardProps) {
                        )}
                      </>
                   ) : (
-                    /* ENROLL BUTTON (Not Enrolled) */
+                    /* If Student NOT Enrolled -> Show Enroll Button */
                     <button 
                       onClick={handleEnrollClick}
                       className="
@@ -134,8 +136,12 @@ export default function CoursCard(props: CoursCardProps) {
             {props.description}
         </p>
 
-        {/* Footer: Progress Bar (Only show if enrolled) */}
-        {isEnrolled ? (
+        {/* FOOTER */}
+        {/* Logic: Only show progress bar if Enrolled AND NOT Admin (optional, depending if you want admins to see progress) */}
+        {/* Currently: If Admin is NOT enrolled, they see the "Enroll to track" text, but they don't have the button to fix it. */}
+        {/* Better UX: Hide footer for admins entirely or show placeholder */}
+        
+        {!props.isAdmin && isEnrolled ? (
           <div className="w-full mt-auto pt-4 border-t border-[var(--border-dark)]"> 
               <div className="flex justify-between text-xs font-medium text-[var(--text-muted-dark)] mb-2">
                   <span>Progress</span>
@@ -151,12 +157,19 @@ export default function CoursCard(props: CoursCardProps) {
                   ></div>
               </div>
           </div>
-        ) : (
-          /* Footer: Placeholder if not enrolled */
+        ) : !props.isAdmin ? (
+          /* Placeholder for STUDENTS who are not enrolled */
           <div className="w-full mt-auto pt-4 border-t border-[var(--border-dark)] opacity-50">
                <div className="text-xs text-[var(--text-muted-dark)] italic flex items-center gap-2">
                  <i className="fa-solid fa-lock text-xs"></i>
                  Enroll to track progress
+               </div>
+           </div>
+        ) : (
+           /* Placeholder for ADMINS (Optional: keep layout consistent) */
+           <div className="w-full mt-auto pt-4 border-t border-[var(--border-dark)] opacity-30">
+               <div className="text-xs text-[var(--text-muted-dark)] italic">
+                 Admin View
                </div>
            </div>
         )}

@@ -8,6 +8,10 @@ export default function Courses() {
   const [currentUser, setCurrentUser] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  // --- 1. READ ADMIN STATUS FROM LOCAL STORAGE ---
+  // This happens instantly, so no loading flicker for buttons
+  const isAdmin = localStorage.getItem("isAdmin") === "true";
+
   // --- NEW STATE FOR MODAL ---
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
@@ -26,7 +30,7 @@ export default function Courses() {
         const coursesRes = await apiRequest.get('/courses');
         const coursesData = coursesRes.data.courses;
 
-        // Fetch user data
+        // Fetch user data (still useful for progress, enrollment, etc.)
         const userRes = await apiRequest.get(`/users/dashboard/${userId}`);
         const userData = userRes.data.user;
 
@@ -65,36 +69,21 @@ export default function Courses() {
     }
   };
 
-  // --- NEW: ENROLLMENT HANDLER ---
   const handleEnrollCourse = async (courseId: string) => {
     try {
-        // You might need to send userId explicitly depending on your backend logic
         const userId = localStorage.getItem("user");
-        
-        await apiRequest.post('/course/enrollCourse', { 
+        await apiRequest.post('/enrollCourse', { 
             courseId,
             userId: userId 
         }); 
-        
         alert("Successfully enrolled!");
-        
-        // Reload to refresh the user data and show enrollment status
         window.location.reload(); 
-    } catch (err: any) {
+    } catch (err) {
         console.error("Enrollment failed:", err);
-        
-        // Check if the error response has a message about prerequisites
-        if (err.response && err.response.data && err.response.data.message) {
-            alert(err.response.data.message);
-        } else if (err.response && err.response.data && err.response.data.error) {
-            alert(err.response.data.error);
-        } else {
-            alert("Failed to enroll in course.");
-        }
+        alert("Failed to enroll in course.");
     }
   };
 
-  // Helper to get title for modal
   const getSelectedCourseTitle = () => {
     return allCourses.find(c => c.id === selectedCourseId)?.title || "Course";
   };
@@ -110,7 +99,9 @@ export default function Courses() {
           <h1 className="text-3xl font-bold text-[var(--text-dark)] mb-2">All Courses</h1>
           <p className="text-[var(--text-muted-dark)]">Browse and manage your courses across all levels</p>
         </div>
-        {currentUser?.isAdmin && (
+        
+        {/* Check isAdmin variable from Local Storage */}
+        {isAdmin && (
            <span className="px-3 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/50 rounded-full text-xs font-mono">
              ADMIN MODE
            </span>
@@ -122,7 +113,6 @@ export default function Courses() {
         
         {allCourses.map((course) => {
           
-          // Check if user is enrolled in this specific course
           const enrollment = currentUser?.userCourses?.find(
             (uc: any) => uc.courseId === course.id
           );
@@ -141,22 +131,19 @@ export default function Courses() {
               progressPercentage={progress}
               isCompleted={isCompleted}
               totalMaterials={course.totalMaterials}
-              // finishedMaterials isn't usually in the base course object unless calculated
               
-              // --- PASS NEW PROPS ---
-              isAdmin={currentUser?.isAdmin}
-              isEnrolled={!!enrollment} // Pass boolean status
+              // --- PASS LOCAL STORAGE ADMIN STATUS ---
+              isAdmin={isAdmin} 
+              isEnrolled={!!enrollment}
               
-              // --- PASS HANDLERS ---
               onAddTask={handleOpenAddTask}
-              onEnroll={handleEnrollCourse} // Pass the new enroll handler
+              onEnroll={handleEnrollCourse}
             />
           );
         })}
 
       </div>
 
-      {/* --- RENDER MODAL --- */}
       <AddTaskModal 
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
