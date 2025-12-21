@@ -1,25 +1,77 @@
-import { Routes, Route, Link, useLocation } from 'react-router-dom'
-import Home from './Pages/Home'
-import Levels from './Pages/Levels'
-import Courses from './Pages/Courses'
-import MyProgress from './Pages/MyProgress'
-import NotFound from './Pages/NotFound'
+import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react'; // Import hooks
+import apiRequest from './apiRequest/apiRequest';   // Import your api helper
+
+import Home from './Pages/Home';
+import Levels from './Pages/Levels';
+import Courses from './Pages/Courses';
+import MyProgress from './Pages/MyProgress';
+import NotFound from './Pages/NotFound';
 import Login from './Pages/Login';
 import Register from './Pages/Register';
-import CourseDetails from './components/CourseDetails'
+import CourseDetails from './components/CourseDetails';
+
 function App() {
   const location = useLocation();
+  const navigate = useNavigate();
   const currentPath = location.pathname;
+
+  // --- STATE FOR USER & DROPDOWN ---
+  const [user, setUser] = useState<any>(null);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // --- 1. FETCH USER DATA FOR NAVBAR ---
+  useEffect(() => {
+    const fetchUserForNavbar = async () => {
+      const userId = localStorage.getItem("user");
+      if (userId) {
+        try {
+          const response = await apiRequest.get(`/users/dashboard/${userId}`);
+          setUser(response.data.user);
+        } catch (error) {
+          console.error("Failed to fetch navbar user data", error);
+        }
+      }
+    };
+    fetchUserForNavbar();
+  }, [location.pathname]); // Refetch if path changes (e.g. after login)
+
+  // --- 2. HANDLE CLICK OUTSIDE TO CLOSE DROPDOWN ---
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsProfileOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // --- 3. LOGOUT HANDLER ---
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    // If you store a token, remove it too: localStorage.removeItem("token");
+    setUser(null);
+    setIsProfileOpen(false);
+    navigate('/login');
+  };
 
   const isActive = (path: string) => 
     currentPath === path || (path !== '/' && currentPath.startsWith(path));
+
+  // Helper to format name (e.g. "antoine_sobhy" -> "Antoine Sobhy")
+  const formatName = (name: string) => {
+    if (!name) return "User";
+    return name.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  };
 
   return (
     <div className="min-h-screen bg-background-dark font-sans text-text-dark">
       
       <nav className="flex flex-wrap items-center justify-between px-4 md:px-6 py-4 border-b border-white/5 bg-background-dark sticky top-0 z-50 gap-y-4 gap-x-4">
         
-        {/* 1. Logo (Order 1: Always Top Left) */}
+        {/* 1. Logo */}
         <div className="flex items-center gap-3 order-1">
           <div className="w-10 h-10 bg-linear-to-br from-fuchsia-600 to-violet-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-fuchsia-500/20 shrink-0">
             <i className="fa-solid fa-graduation-cap text-lg"></i>
@@ -30,21 +82,99 @@ function App() {
           </div>
         </div>
 
-        {/* 2. Actions: Bell & Profil*/}
+        {/* 2. Actions: Bell & Profile */}
         <div className="flex items-center gap-3 order-2 md:order-4">
-           
+            
            <button className="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/5 text-text-muted-dark hover:text-white transition-colors cursor-pointer">
             <i className="fa-regular fa-bell text-lg"></i>
             <span className="absolute top-2 right-2.5 w-2 h-2 bg-error rounded-full border-2 border-background-dark"></span>
           </button>
           
-          {/* User Profile */}
-          <button className="w-9 h-9 rounded-full bg-surface-dark border border-white/10 flex items-center justify-center text-text-muted-dark hover:text-white hover:border-primary-dark/50 cursor-pointer transition-all">
-            <i className="fa-regular fa-user text-sm"></i>
-          </button>
+          {/* --- USER PROFILE DROPDOWN --- */}
+          <div className="relative" ref={dropdownRef}>
+            
+            {/* Profile Button */}
+            <button 
+              onClick={() => setIsProfileOpen(!isProfileOpen)}
+              className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all cursor-pointer overflow-hidden ${
+                isProfileOpen 
+                  ? 'border-primary-dark text-white bg-white/10' 
+                  : 'bg-surface-dark border-white/10 text-text-muted-dark hover:text-white hover:border-primary-dark/50'
+              }`}
+            >
+               {/* If user has an avatar URL, use img tag, else use icon */}
+               <i className="fa-regular fa-user text-sm"></i>
+            </button>
+
+            {/* Dropdown Menu */}
+            {isProfileOpen && (
+              <div className="absolute right-0 mt-3 w-72 bg-[#1e1e1e] border border-white/10 rounded-xl shadow-2xl shadow-black/50 overflow-hidden animate-fade-in z-50">
+                
+                {/* Header Section (User Info) */}
+                {user ? (
+                  <div className="p-4 border-b border-white/5 flex gap-3 items-start">
+                    <div className="w-10 h-10 rounded-full bg-linear-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white text-lg font-bold shrink-0">
+                      {user.username.charAt(0).toUpperCase()}
+                    </div>
+                    <div className="overflow-hidden">
+                      <h4 className="text-white font-semibold truncate">{formatName(user.username)}</h4>
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className="text-xs text-text-muted-dark bg-white/5 px-2 py-0.5 rounded">
+                          Level {user.level}
+                        </span>
+                        {user.isAdmin && (
+                          <span className="text-[10px] font-bold text-amber-500 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
+                            ADMIN
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-4 text-center">
+                    <p className="text-sm text-text-muted-dark">Not logged in</p>
+                    <Link to="/login" onClick={() => setIsProfileOpen(false)} className="text-primary-dark text-sm hover:underline mt-1 block">Log in now</Link>
+                  </div>
+                )}
+
+                {/* Menu Items */}
+                <div className="p-2">
+                  <Link 
+                    to="/myprogress" 
+                    onClick={() => setIsProfileOpen(false)}
+                    className="flex items-center gap-3 px-3 py-2.5 text-sm text-text-muted-dark hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                  >
+                    <i className="fa-solid fa-chart-line w-5 text-center"></i>
+                    Your Progress
+                  </Link>
+                  
+                  {user?.isAdmin && (
+                    <Link 
+                      to="/admin/dashboard" // Assuming you have this or create it later
+                      onClick={() => setIsProfileOpen(false)}
+                      className="flex items-center gap-3 px-3 py-2.5 text-sm text-text-muted-dark hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                    >
+                      <i className="fa-solid fa-shield-halved w-5 text-center"></i>
+                      Admin Dashboard
+                    </Link>
+                  )}
+
+                  <div className="h-px bg-white/5 my-1 mx-2"></div>
+
+                  <button 
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-lg transition-colors text-left"
+                  >
+                    <i className="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i>
+                    Log Out
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* 3. Search Bar (Mobile: Order 3 Full Width / Desktop: Order 3 Auto Width) */}
+        {/* 3. Search Bar */}
         <div className="relative group order-3 md:order-3 w-full md:w-auto">
           <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-text-muted-dark group-focus-within:text-primary-dark transition-colors text-xs"></i>
           <input 
@@ -54,7 +184,7 @@ function App() {
           />
         </div>
 
-        {/* 4. Navigation Links (Mobile: Order 4 Full Width Scrollable / Desktop: Order 2 Center) */}
+        {/* 4. Navigation Links */}
         <div className="flex items-center gap-2 order-4 md:order-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
           <Link 
             to="/" 
@@ -119,7 +249,6 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/courses/:courseId" element={<CourseDetails />} />
           <Route path="/*" element={<NotFound />} />
-
         </Routes>
       </div>
     </div>

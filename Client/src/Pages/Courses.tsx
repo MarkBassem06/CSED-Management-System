@@ -65,21 +65,42 @@ export default function Courses() {
     }
   };
 
+  // --- NEW: ENROLLMENT HANDLER ---
+  const handleEnrollCourse = async (courseId: string) => {
+    try {
+        // You might need to send userId explicitly depending on your backend logic
+        const userId = localStorage.getItem("user");
+        
+        await apiRequest.post('/enrollCourse', { 
+            courseId,
+            userId: userId 
+        }); 
+        
+        alert("Successfully enrolled!");
+        
+        // Reload to refresh the user data and show enrollment status
+        window.location.reload(); 
+    } catch (err) {
+        console.error("Enrollment failed:", err);
+        alert("Failed to enroll in course.");
+    }
+  };
+
   // Helper to get title for modal
   const getSelectedCourseTitle = () => {
     return allCourses.find(c => c.id === selectedCourseId)?.title || "Course";
   };
 
-  if (isLoading) return <div className="min-h-screen bg-(--background-dark) p-8 text-white">Loading courses...</div>;
+  if (isLoading) return <div className="min-h-screen bg-[var(--background-dark)] p-8 text-white">Loading courses...</div>;
 
   return (
-    <div className="min-h-screen bg-(--background-dark) p-8">
+    <div className="min-h-screen bg-[var(--background-dark)] p-8">
       
       {/* Header */}
       <div className="mb-8 flex justify-between items-end">
         <div>
-          <h1 className="text-3xl font-bold text-(--text-dark) mb-2">All Courses</h1>
-          <p className="text-(--text-muted-dark)">Browse and manage your courses across all levels</p>
+          <h1 className="text-3xl font-bold text-[var(--text-dark)] mb-2">All Courses</h1>
+          <p className="text-[var(--text-muted-dark)]">Browse and manage your courses across all levels</p>
         </div>
         {currentUser?.isAdmin && (
            <span className="px-3 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/50 rounded-full text-xs font-mono">
@@ -93,6 +114,7 @@ export default function Courses() {
         
         {allCourses.map((course) => {
           
+          // Check if user is enrolled in this specific course
           const enrollment = currentUser?.userCourses?.find(
             (uc: any) => uc.courseId === course.id
           );
@@ -111,10 +133,15 @@ export default function Courses() {
               progressPercentage={progress}
               isCompleted={isCompleted}
               totalMaterials={course.totalMaterials}
-              finishedMaterials={0}
+              // finishedMaterials isn't usually in the base course object unless calculated
+              
               // --- PASS NEW PROPS ---
               isAdmin={currentUser?.isAdmin}
+              isEnrolled={!!enrollment} // Pass boolean status
+              
+              // --- PASS HANDLERS ---
               onAddTask={handleOpenAddTask}
+              onEnroll={handleEnrollCourse} // Pass the new enroll handler
             />
           );
         })}
