@@ -31,7 +31,7 @@ function Login() {
       
       // Store user using AuthContext
       if (res.data.user && res.data.user.id) {
-        login(res.data.user.id);
+        login(res.data.user.id, res.data.user.isAdmin);
       }
       
       navigate("/");

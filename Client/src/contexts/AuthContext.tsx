@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 interface AuthContextType {
   userId: string | null;
-  login: (userId: string) => void;
+  login: (userId: string, isAdmin: boolean) => void;
   logout: () => void;
   isAuthenticated: boolean;
   isLoading: boolean;
@@ -24,9 +24,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setIsLoading(false);
   }, []);
 
-  const login = (userId: string) => {
+  const login = (userId: string, isAdmin: boolean) => {
     localStorage.setItem('user', userId);
+    localStorage.setItem('isAdmin', String(isAdmin));
     setUserId(userId);
+    console.log('User logged in:', { userId, isAdmin });
+    console.log('localStorage user:', localStorage.getItem('user'));
+    console.log('localStorage isAdmin:', localStorage.getItem('isAdmin'));
   };
 
   const logout = () => {

@@ -91,6 +91,7 @@ export const login= async (req,res)=>{
                 email: user.email,
                 avatar: user.avatar || null,
                 createdAt: user.createdAt,
+                isAdmin: user.isAdmin,
             },
             token,
         }); 
