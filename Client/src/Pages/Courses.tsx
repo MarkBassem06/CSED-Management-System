@@ -1,62 +1,24 @@
 import React, { useState, useEffect } from "react";
 import CoursCard from "../components/CoursCard";
+import AddTaskModal from "../components/AddTaskModal"; // Import the modal
 
 export default function Courses() {
   const [allCourses, setAllCourses] = useState<any[]>([]);
   const [currentUser, setCurrentUser] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  // --- NEW STATE FOR MODAL ---
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
+
   useEffect(() => {
     async function fetchData() {
       try {
-        // ---------------------------------------------------------
-        // 🔌 ENDPOINT 1: GET All Courses Catalog
-        // ---------------------------------------------------------
-        // URL:      GET /api/courses
-        // Headers:  Authorization: Bearer <token>
-        // Body:     None
-        //
-        // RESPONSE (JSON Array):
-        // [
-        //   {
-        //     "id": "694600e9...",
-        //     "code": "CSE101",
-        //     "title": "Introduction to Programming",
-        //     "description": "...",
-        //     "level": 1,
-        //     "totalMaterials": 37
-        //   },
-        //   ...
-        // ]
-        // ---------------------------------------------------------
-        
-        // ---------------------------------------------------------
-        // 🔌 ENDPOINT 2: GET User Profile (For Enrollment Status)
-        // ---------------------------------------------------------
-        // URL:      GET /api/users/me
-        // Headers:  Authorization: Bearer <token>
-        //
-        // RESPONSE (JSON):
-        // {
-        //   "id": "...",
-        //   "enrolledCourses": [
-        //      { "courseCode": "CSE101", "progress": 100, "isCompleted": true },
-        //      ...
-        //   ]
-        // }
-        // ---------------------------------------------------------
-
-        // Integration Code:
-        // const [coursesRes, userRes] = await Promise.all([
-        //   fetch('/api/courses'),
-        //   fetch('/api/users/me') // or fetch(`/api/users/${userId}`)
-        // ]);
-        // const coursesData = await coursesRes.json();
-        // const userData = await userRes.json();
-
-        // MOCK DATA FALLBACK:
+        // ... Existing fetch logic ...
         const mockDB = await import("../lib/user-data.json");
-        const userData = mockDB.users[0];
+        
+        // Ensure you test with a user that has isAdmin: true
+        const userData = mockDB.users[0]; 
         const coursesData = mockDB.courses;
 
         setCurrentUser(userData);
@@ -70,15 +32,43 @@ export default function Courses() {
     fetchData();
   }, []);
 
+  // --- HANDLERS ---
+  const handleOpenAddTask = (courseId: string) => {
+    setSelectedCourseId(courseId);
+    setIsModalOpen(true);
+  };
+
+  const handleCreateTask = async (taskData: any) => {
+    console.log("Creating task for course:", selectedCourseId);
+    console.log("Payload:", taskData);
+
+    // Here you would make your API call:
+    // await fetch(`/api/courses/${selectedCourseId}/tasks`, { method: 'POST', body: ... })
+    
+    alert(`Task "${taskData.title}" added successfully!`);
+  };
+
+  // Helper to get title for modal
+  const getSelectedCourseTitle = () => {
+    return allCourses.find(c => c.id === selectedCourseId)?.title || "Course";
+  };
+
   if (isLoading) return <div className="min-h-screen bg-[var(--background-dark)] p-8 text-white">Loading courses...</div>;
 
   return (
     <div className="min-h-screen bg-[var(--background-dark)] p-8">
       
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[var(--text-dark)] mb-2">All Courses</h1>
-        <p className="text-[var(--text-muted-dark)]">Browse and manage your courses across all levels</p>
+      <div className="mb-8 flex justify-between items-end">
+        <div>
+          <h1 className="text-3xl font-bold text-[var(--text-dark)] mb-2">All Courses</h1>
+          <p className="text-[var(--text-muted-dark)]">Browse and manage your courses across all levels</p>
+        </div>
+        {currentUser?.isAdmin && (
+           <span className="px-3 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/50 rounded-full text-xs font-mono">
+             ADMIN MODE
+           </span>
+        )}
       </div>
 
       {/* Grid */}
@@ -86,38 +76,41 @@ export default function Courses() {
         
         {allCourses.map((course) => {
           
-          // Logic: Match the course code from Catalog with User's Enrollments
           const enrollment = currentUser?.enrolledCourses?.find(
             (e: any) => e.courseCode === course.code
           );
 
-          // Data for the card
-          const title = course.title;
-          const description = course.description;
-          const code = course.code;
-          const level = course.level;
-          const totalMaterials = course.totalMaterials;
-          
-          // Status from user profile (default to 0/false if not enrolled)
           const progress = enrollment ? enrollment.progress : 0;
           const isCompleted = enrollment ? enrollment.isCompleted : false;
 
           return (
             <CoursCard
               key={course.id}
-              title={title}
-              description={description}
-              code={code}
-              level={level}
+              id={course.id}
+              title={course.title}
+              description={course.description}
+              code={course.code}
+              level={course.level}
               progressPercentage={progress}
               isCompleted={isCompleted}
-              totalMaterials={totalMaterials}
-              finishedMaterials={0} 
+              totalMaterials={course.totalMaterials}
+              finishedMaterials={0}
+              // --- PASS NEW PROPS ---
+              isAdmin={currentUser?.isAdmin}
+              onAddTask={handleOpenAddTask}
             />
           );
         })}
 
       </div>
+
+      {/* --- RENDER MODAL --- */}
+      <AddTaskModal 
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSubmit={handleCreateTask}
+        courseTitle={getSelectedCourseTitle()}
+      />
     </div>
   );
 }

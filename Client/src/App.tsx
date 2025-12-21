@@ -6,6 +6,7 @@ import MyProgress from './Pages/MyProgress'
 import NotFound from './Pages/NotFound'
 import Login from './Pages/Login';
 import Register from './Pages/Register';
+import CourseDetails from './components/CourseDetails'
 function App() {
   const location = useLocation();
   const currentPath = location.pathname;
@@ -116,6 +117,7 @@ function App() {
           <Route path="/myprogress" element={<MyProgress />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/courses/:courseId" element={<CourseDetails />} />
           <Route path="/*" element={<NotFound />} />
 
         </Routes>

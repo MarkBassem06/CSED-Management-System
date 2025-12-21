@@ -185,7 +185,7 @@
       "streak": 12,
       "completedTasksCount": 42,
       "totalCreditsEarned": 59,
-      "isAdmin": false,
+      "isAdmin": true,
       "createdAt": "2025-12-20T01:50:32.056Z",
       "enrolledCourses": [
         {
