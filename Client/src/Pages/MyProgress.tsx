@@ -3,7 +3,7 @@ import { TrendingUp, CheckCircle2, CalendarDays, Clock } from "lucide-react"
 import MyProgressHeading from "../components/MyProgressHeading"
 import MyProgressCourse from "../components/MyProgressCourses"
 import MyProgressUpcomingDeadlines from "../components/MyProgressUpcomingDeadlines"
-import TaskDetailsModal from "../components/TaskDetailsModal" // Import Modal
+import TaskDetailsModal from "../components/TaskDetailsModal" 
 import apiRequest from "../apiRequest/apiRequest"
 
 export default function MyProgress() {
@@ -12,12 +12,12 @@ export default function MyProgress() {
   const [completingTasks, setCompletingTasks] = useState<Set<string>>(new Set());
   const [showSuccessToast, setShowSuccessToast] = useState(false);
 
-  // --- NEW STATE FOR DETAILS MODAL ---
-  const [selectedTask, setSelectedTask] = useState<any>(null);
+  // --- CHANGED: STATE FOR DETAILS MODAL ---
+  // We store the ID string to pass to the modal for fetching
+  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
   const fetchData = async () => {
-    // ... (Your existing fetch logic remains exactly the same)
     try {
       const userId = localStorage.getItem("user");
       if (!userId) {
@@ -38,32 +38,35 @@ export default function MyProgress() {
   }, []);
 
   const handleCompleteTask = async (taskId: string) => {
-      // ... (Your existing completion logic remains exactly the same)
-      try {
-        setCompletingTasks(prev => new Set(prev).add(taskId));
-        await apiRequest.patch(`/tasks/${taskId}/complete`);
-        setShowSuccessToast(true);
-        setTimeout(() => setShowSuccessToast(false), 3000);
-        setTimeout(async () => {
-            await fetchData();
-            setCompletingTasks(prev => {
-            const newSet = new Set(prev);
-            newSet.delete(taskId);
-            return newSet;
-            });
-        }, 600);
+    try {
+      setCompletingTasks(prev => new Set(prev).add(taskId));
+      await apiRequest.patch(`/tasks/${taskId}/complete`);
+      
+      setShowSuccessToast(true);
+      setTimeout(() => setShowSuccessToast(false), 3000);
+      
+      setTimeout(async () => {
+          await fetchData();
+          setCompletingTasks(prev => {
+          const newSet = new Set(prev);
+          newSet.delete(taskId);
+          return newSet;
+          });
+      }, 600);
     } catch (error: any) {
-        setCompletingTasks(prev => {
-            const newSet = new Set(prev);
-            newSet.delete(taskId);
-            return newSet;
-        });
+      console.error("Failed to complete task", error);
+      setCompletingTasks(prev => {
+          const newSet = new Set(prev);
+          newSet.delete(taskId);
+          return newSet;
+      });
     }
   };
 
   // --- NEW HANDLER FOR OPENING MODAL ---
   const handleViewDetails = (task: any) => {
-    setSelectedTask(task);
+    // We extract the ID here
+    setSelectedTaskId(task.id); 
     setIsDetailsOpen(true);
   };
 
@@ -77,7 +80,7 @@ export default function MyProgress() {
 
   return (
     <div className="leading-10 font-sans relative">
-      {/* ... (Success Toast remains the same) ... */}
+      {/* Success Toast */}
       {showSuccessToast && (
         <div className="fixed top-4 right-4 z-50 animate-slide-in-right">
           <div className="bg-green-500/90 backdrop-blur-sm text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 border border-green-400">
@@ -90,12 +93,11 @@ export default function MyProgress() {
         </div>
       )}
       
-      {/* ... (Headings grid remains the same) ... */}
+      {/* Headings */}
       <h1 className="font-bold text-2xl text-text-dark">My Progress</h1>
       <h3 className="text-text-muted-dark">Track your academic performance and achievements</h3>
 
       <div className="grid grid-cols-4 gap-2 my-6 h-auto">
-         {/* ... (Your stat boxes code is fine here) ... */}
          <MyProgressHeading title="Overall Progress" subtitle={`${(level / 4) * 100}%`} description={`level ${level} completion`} icon={<div className="bg-purple-500/20 p-2 rounded-lg text-purple-400"><TrendingUp size={20} /></div>} />
          <MyProgressHeading title="Tasks Completed" subtitle={`${tasksCompleted}/${userTasks.length}`} description="This semester" icon={<div className="bg-green-500/20 p-2 rounded-lg text-green-400"><CheckCircle2 size={20} /></div>} />
          <MyProgressHeading title="Study Streak" subtitle={`${user.streak} days`} description="Keep it up!🔥" icon={<div className="bg-orange-500/20 p-2 rounded-lg text-orange-400"><CalendarDays size={20} /></div>} />
@@ -103,6 +105,7 @@ export default function MyProgress() {
       </div>
 
       <div className="flex flex-row gap-4">
+        {/* Course Progress Column */}
         <div className="bg-surface-dark rounded-xl border-2 border-border-dark p-6 flex-3 h-3/5">
           <h2 className="font-semibold text-xl text-text-dark">Course Progress</h2>
           <h4 className="text-text-muted-dark">Your progress in each active course</h4>
@@ -113,6 +116,7 @@ export default function MyProgress() {
           </div>
         </div>
         
+        {/* Upcoming Deadlines Column */}
         <div className="bg-surface-dark rounded-xl border-2 border-border-dark p-6 flex-2 h-3/5">
           <div className="flex flex-row justify-start gap-2 items-center">
             <Clock size={20} />
@@ -151,7 +155,7 @@ export default function MyProgress() {
       <TaskDetailsModal 
         isOpen={isDetailsOpen}
         onClose={() => setIsDetailsOpen(false)}
-        task={selectedTask}
+        taskId={selectedTaskId} // Pass the ID string
       />
     </div>
   )
