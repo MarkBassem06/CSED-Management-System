@@ -204,16 +204,6 @@ function App() {
           </div>
         </div>
 
-        {/* ... Search Bar and Nav Links ... (No changes here) */}
-        <div className="relative group order-3 md:order-3 w-full md:w-auto">
-          <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-text-muted-dark group-focus-within:text-primary-dark transition-colors text-xs"></i>
-          <input 
-            type="text" 
-            placeholder="Search courses..." 
-            className="w-full md:w-64 bg-input-dark border border-transparent focus:border-primary-dark/50 focus:bg-surface-dark outline-none text-sm text-white rounded-lg pl-9 pr-4 py-2.5 transition-all placeholder:text-gray-600 shadow-sm"
-          />
-        </div>
-
         <div className="flex items-center gap-2 order-4 md:order-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
           <Link to="/" className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shrink-0 ${isActive('/') ? 'bg-primary-dark text-white shadow-md shadow-violet-500/10' : 'text-text-muted-dark hover:text-white hover:bg-white/5'}`}>
             <i className="fa-solid fa-house"></i> <span>Home</span>

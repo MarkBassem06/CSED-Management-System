@@ -13,6 +13,7 @@ interface CoursCardProps {
   isAdmin?: boolean;
   isEnrolled?: boolean; 
   onAddTask?: (id: string) => void;
+  onEditTasks?: (id: string) => void;
   onEnroll?: (id: string) => void; 
 }
 
@@ -22,6 +23,12 @@ export default function CoursCard(props: CoursCardProps) {
     e.preventDefault();
     e.stopPropagation();
     if (props.onAddTask) props.onAddTask(props.id);
+  };
+
+  const handleEditTasksClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (props.onEditTasks) props.onEditTasks(props.id);
   };
 
   const handleEnrollClick = (e: React.MouseEvent) => {
@@ -63,24 +70,39 @@ export default function CoursCard(props: CoursCardProps) {
               
               {props.isAdmin ? (
                 // ---------------------------------------------------
-                // IF ADMIN: Render ONLY the "Add Task" button.
-                // The Enroll button code below is NOT rendered at all.
+                // IF ADMIN: Render "Add Task" and "Edit Tasks" buttons
                 // ---------------------------------------------------
-                <button 
-                  onClick={handleAddTaskClick}
-                  className="
-                    flex items-center gap-2 px-3 py-1.5 
-                    bg-violet-600 hover:bg-violet-500 
-                    text-white text-xs font-bold 
-                    rounded-lg transition-all 
-                    shadow-lg shadow-violet-900/20 
-                    border border-violet-500/50 
-                    hover:scale-105 active:scale-95
-                  "
-                >
-                  <i className="fa-solid fa-plus"></i>
-                  <span>Add Task</span>
-                </button>
+                <div className="flex gap-2">
+                  <button 
+                    onClick={handleEditTasksClick}
+                    className="
+                      flex items-center gap-2 px-3 py-1.5 
+                      bg-blue-600/20 hover:bg-blue-600/30
+                      text-blue-400 text-xs font-bold 
+                      rounded-lg transition-all 
+                      border border-blue-500/50 
+                      hover:scale-105 active:scale-95
+                    "
+                  >
+                    <i className="fa-solid fa-edit"></i>
+                    <span>Edit</span>
+                  </button>
+                  <button 
+                    onClick={handleAddTaskClick}
+                    className="
+                      flex items-center gap-2 px-3 py-1.5 
+                      bg-violet-600 hover:bg-violet-500 
+                      text-white text-xs font-bold 
+                      rounded-lg transition-all 
+                      shadow-lg shadow-violet-900/20 
+                      border border-violet-500/50 
+                      hover:scale-105 active:scale-95
+                    "
+                  >
+                    <i className="fa-solid fa-plus"></i>
+                    <span>Add Task</span>
+                  </button>
+                </div>
               ) : (
                 // ---------------------------------------------------
                 // IF NOT ADMIN (Student): Check Enrollment

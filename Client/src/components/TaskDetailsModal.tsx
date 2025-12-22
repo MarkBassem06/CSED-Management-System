@@ -1,4 +1,3 @@
-import React from 'react';
 import { X, Calendar, Link as LinkIcon, FileText } from 'lucide-react';
 
 interface TaskDetailsModalProps {
@@ -12,7 +11,7 @@ export default function TaskDetailsModal({ isOpen, onClose, task }: TaskDetailsM
 
   // Handle data structure variations (taskData vs direct properties)
   const title = task.taskData?.title || task.title || "Untitled Task";
-  const link = task.taskData?.description || task.description || ""; // Based on AddTaskModal logic, link is stored in description
+  const link = (task.taskData?.description || task.description || task.taskData?.link || task.link || "").trim(); // Based on AddTaskModal logic, link is stored in description
   const deadline = task.taskData?.deadline || task.deadline;
   const priority = task.taskData?.priority || task.priority || "medium";
 
@@ -64,7 +63,7 @@ export default function TaskDetailsModal({ isOpen, onClose, task }: TaskDetailsM
 
           {/* Deadline */}
           <div className="bg-[#334155]/50 p-4 rounded-lg border border-gray-700">
-             <label className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2 block flex items-center gap-2">
+             <label className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-2">
                 <Calendar size={14} /> Deadline
              </label>
              <div className="text-white">
@@ -75,7 +74,7 @@ export default function TaskDetailsModal({ isOpen, onClose, task }: TaskDetailsM
 
           {/* Link */}
           <div>
-             <label className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2 block flex items-center gap-2">
+             <label className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-2">
                 <LinkIcon size={14} /> Resource Link
              </label>
              {link ? (

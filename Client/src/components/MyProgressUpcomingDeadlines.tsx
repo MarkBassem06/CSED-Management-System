@@ -1,4 +1,3 @@
-import React from 'react';
 import { CheckCircle2, Loader2, Info } from 'lucide-react'; // Added Info icon
 
 interface TaskProps {
@@ -27,9 +26,20 @@ export default function MyProgressUpcomingDeadlines({ task, onComplete, onViewDe
 
     const isUrgent = new Date(deadline).getTime() - Date.now() < 24 * 60 * 60 * 1000;
 
+    // Extract task URL from task description
+    const taskUrl = task.taskData?.description || task.description || "";
+
+    const handleCardClick = () => {
+        if (taskUrl && taskUrl.trim()) {
+            const newWindow = window.open(taskUrl, '_blank', 'noopener,noreferrer');
+            if (newWindow) newWindow.opener = null;
+        }
+    };
+
     return (
         <div 
-            className={`flex justify-between items-center py-2 border-2 rounded-lg p-4 my-4 transition-all duration-300 ${
+            onClick={handleCardClick}
+            className={`flex justify-between items-center py-2 border-2 rounded-lg p-4 my-4 transition-all duration-300 cursor-pointer ${
                 isCompleting 
                     ? 'border-green-500 bg-green-500/10 scale-95 opacity-50' 
                     : 'border-border-dark bg-surface-dark hover:border-accent-dark'
@@ -51,7 +61,10 @@ export default function MyProgressUpcomingDeadlines({ task, onComplete, onViewDe
                 
                 {/* --- NEW DETAILS BUTTON --- */}
                 <button
-                    onClick={() => onViewDetails(task)}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onViewDetails(task);
+                    }}
                     className="p-1.5 rounded-lg text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 transition-colors"
                     title="Task Details"
                 >
@@ -59,7 +72,10 @@ export default function MyProgressUpcomingDeadlines({ task, onComplete, onViewDe
                 </button>
 
                 <button
-                    onClick={() => onComplete(task.id)}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onComplete(task.id);
+                    }}
                     disabled={isCompleting}
                     className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
                         isCompleting

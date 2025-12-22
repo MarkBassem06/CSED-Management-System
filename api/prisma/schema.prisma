@@ -26,6 +26,7 @@ model User {
   timetable String[] @default([]) 
   MyTasks   TaskUserMap[]  // user self created tasks , tasks published by the representive
   streak     Int      @default(0) 
+  lastActivityDate DateTime?  // track last task completion date for streak calculation
   stackFinishedTasks   String[] @default([])
   completedTasksCount Int @default(0)
   overallProgress Int @default(0) // percentage 0-100

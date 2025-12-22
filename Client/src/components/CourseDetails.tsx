@@ -7,6 +7,7 @@ export default function CourseDetails() {
   const { courseId } = useParams(); // Gets ID from URL
   const [course, setCourse] = useState<any>(null);
   const [userEnrollment, setUserEnrollment] = useState<any>(null);
+  const [courseTasks, setCourseTasks] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState("lectures"); 
   const [isLoading, setIsLoading] = useState(true);
 
@@ -19,7 +20,7 @@ export default function CourseDetails() {
           return;
         }
 
-        // Fetch course details with lectures, labs, and tasks
+        // Fetch course details with lectures, labs, sheets, etc.
         const courseRes = await apiRequest.get(`/courses/${courseId}`);
         const courseData = courseRes.data.course;
         
@@ -30,8 +31,13 @@ export default function CourseDetails() {
         // Find user enrollment for this course
         const enrollment = userData.userCourses?.find((uc: any) => uc.courseId === courseId);
         
+        // Fetch tasks with completion status
+        const tasksRes = await apiRequest.get(`/courses/${courseId}/tasks`);
+        const tasksData = tasksRes.data.tasks;
+        
         setCourse(courseData);
         setUserEnrollment(enrollment);
+        setCourseTasks(tasksData);
 
       } catch (error) {
         console.error("Error fetching course details", error);
@@ -77,7 +83,7 @@ export default function CourseDetails() {
 
             {/* Tab Navigation */}
             <div className="flex gap-2 border-b border-border-dark overflow-x-auto">
-                {['lectures', 'labs', 'sheets', 'assignments'].map((tab) => (
+                {['lectures', 'labs', 'sheets', 'assignments', 'exams', 'references'].map((tab) => (
                     <button
                         key={tab}
                         onClick={() => setActiveTab(tab)}
@@ -104,7 +110,13 @@ export default function CourseDetails() {
                     <>
                         <h3 className="text-lg font-semibold mb-4">Lecture Materials</h3>
                         {course.lectures?.length > 0 ? course.lectures.map((item: any) => (
-                            <div key={item.id} className="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between hover:border-primary-dark transition-colors group">
+                            <a 
+                                key={item.id} 
+                                href={item.slidesUrl} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between hover:border-primary-dark transition-colors group cursor-pointer"
+                            >
                                 <div className="flex items-center gap-4">
                                     <div className={`p-3 rounded-lg ${item.status === 'completed' ? 'bg-green-500/10 text-green-500' : 'bg-[#2A2A3C] text-text-muted-dark'}`}>
                                         {item.status === 'completed' ? <CheckCircle size={20} /> : <PlayCircle size={20} />}
@@ -114,10 +126,10 @@ export default function CourseDetails() {
                                         <p className="text-xs text-text-muted-dark">Week {item.week} • {item.duration} min</p>
                                     </div>
                                 </div>
-                                <button className="p-2 hover:bg-[#2A2A3C] rounded-lg text-text-muted-dark hover:text-white transition-colors">
+                                <div className="p-2 rounded-lg text-text-muted-dark group-hover:text-white transition-colors">
                                     <Download size={20} />
-                                </button>
-                            </div>
+                                </div>
+                            </a>
                         )) : <p className="text-text-muted-dark italic">No lectures available.</p>}
                     </>
                 )}
@@ -127,7 +139,13 @@ export default function CourseDetails() {
                     <>
                         <h3 className="text-lg font-semibold mb-4">Lab Materials</h3>
                         {course.labs?.length > 0 ? course.labs.map((item: any) => (
-                            <div key={item.id} className="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between hover:border-primary-dark transition-colors group">
+                            <a 
+                                key={item.id} 
+                                href={item.labUrl} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between hover:border-primary-dark transition-colors group cursor-pointer"
+                            >
                                 <div className="flex items-center gap-4">
                                     <div className="p-3 rounded-lg bg-[#2A2A3C] text-text-muted-dark group-hover:text-blue-400 group-hover:bg-blue-500/10 transition-colors">
                                         <FileText size={20} />
@@ -137,10 +155,10 @@ export default function CourseDetails() {
                                         <p className="text-xs text-text-muted-dark">PDF Document</p>
                                     </div>
                                 </div>
-                                <a href={item.labUrl} className="p-2 hover:bg-[#2A2A3C] rounded-lg text-text-muted-dark hover:text-white transition-colors">
+                                <div className="p-2 rounded-lg text-text-muted-dark group-hover:text-white transition-colors">
                                     <Download size={20} />
-                                </a>
-                            </div>
+                                </div>
+                            </a>
                         )) : <p className="text-text-muted-dark italic">No labs available.</p>}
                     </>
                 )}
@@ -150,7 +168,13 @@ export default function CourseDetails() {
                     <>
                         <h3 className="text-lg font-semibold mb-4">Problem Sheets</h3>
                         {course.sheets?.length > 0 ? course.sheets.map((item: any) => (
-                            <div key={item.id} className="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between hover:border-primary-dark transition-colors group">
+                            <a 
+                                key={item.id} 
+                                href={item.sheetUrl} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between hover:border-primary-dark transition-colors group cursor-pointer"
+                            >
                                 <div className="flex items-center gap-4">
                                     <div className="p-3 rounded-lg bg-[#2A2A3C] text-text-muted-dark group-hover:text-orange-400 group-hover:bg-orange-500/10 transition-colors">
                                         <FileText size={20} />
@@ -160,10 +184,10 @@ export default function CourseDetails() {
                                         <p className="text-xs text-text-muted-dark">Practice Problems</p>
                                     </div>
                                 </div>
-                                <a href={item.sheetUrl} className="p-2 hover:bg-[#2A2A3C] rounded-lg text-text-muted-dark hover:text-white transition-colors">
+                                <div className="p-2 rounded-lg text-text-muted-dark group-hover:text-white transition-colors">
                                     <Download size={20} />
-                                </a>
-                            </div>
+                                </div>
+                            </a>
                         )) : <p className="text-text-muted-dark italic">No problem sheets available.</p>}
                     </>
                 )}
@@ -172,16 +196,41 @@ export default function CourseDetails() {
                 {activeTab === 'assignments' && (
                     <>
                         <h3 className="text-lg font-semibold mb-4">Assignments & Tasks</h3>
-                        {course.tasks?.length > 0 ? course.tasks.map((item: any) => (
-                            <div key={item.id} className="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between hover:border-primary-dark transition-colors">
+                        {courseTasks?.length > 0 ? courseTasks.map((item: any) => (
+                            <a 
+                                key={item.id} 
+                                href={item.description} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className={`bg-surface-dark border rounded-xl p-4 flex items-center justify-between transition-colors cursor-pointer ${
+                                    item.isCompleted 
+                                        ? 'border-green-500/30 hover:border-green-500/50' 
+                                        : 'border-border-dark hover:border-primary-dark'
+                                }`}
+                            >
                                 <div className="flex items-center gap-4">
-                                    <div className={`p-3 rounded-lg ${item.isCompleted ? 'bg-green-500/10 text-green-500' : 'bg-red-500/10 text-red-500'}`}>
-                                        <Clock size={20} />
+                                    <div className={`p-3 rounded-lg ${
+                                        item.isCompleted 
+                                            ? 'bg-green-500/10 text-green-500' 
+                                            : 'bg-red-500/10 text-red-500'
+                                    }`}>
+                                        {item.isCompleted ? <CheckCircle size={20} /> : <Clock size={20} />}
                                     </div>
                                     <div>
-                                        <h4 className="font-semibold text-text-dark">{item.title}</h4>
+                                        <h4 className={`font-semibold ${item.isCompleted ? 'text-text-muted-dark line-through' : 'text-text-dark'}`}>
+                                            {item.title}
+                                        </h4>
+                                        {item.description && (
+                                            <p className="text-sm text-text-muted-dark mb-1">{item.description}</p>
+                                        )}
                                         <p className="text-xs text-text-muted-dark">
-                                            Deadline: {new Date(item.deadline).toLocaleDateString()}
+                                            Deadline: {new Date(item.deadline).toLocaleDateString('en-GB', {
+                                                day: '2-digit',
+                                                month: '2-digit', 
+                                                year: 'numeric',
+                                                hour: '2-digit',
+                                                minute: '2-digit'
+                                            })}
                                         </p>
                                     </div>
                                 </div>
@@ -193,9 +242,74 @@ export default function CourseDetails() {
                                     }`}>
                                         {item.priority}
                                     </span>
+                                    {item.isCompleted && (
+                                        <span className="text-xs bg-green-500/10 text-green-400 px-2 py-1 rounded border border-green-500/20">
+                                            ✓ Completed
+                                        </span>
+                                    )}
                                 </div>
-                            </div>
+                            </a>
                         )) : <p className="text-text-muted-dark italic">No assignments currently active.</p>}
+                    </>
+                )}
+
+                {/* EXAMS */}
+                {activeTab === 'exams' && (
+                    <>
+                        <h3 className="text-lg font-semibold mb-4">Exams</h3>
+                        {course.exams?.length > 0 ? course.exams.map((item: any) => (
+                            <a 
+                                key={item.id} 
+                                href={item.examUrl} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between hover:border-primary-dark transition-colors group cursor-pointer"
+                            >
+                                <div className="flex items-center gap-4">
+                                    <div className="p-3 rounded-lg bg-[#2A2A3C] text-text-muted-dark group-hover:text-red-400 group-hover:bg-red-500/10 transition-colors">
+                                        <FileText size={20} />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-semibold text-text-dark group-hover:text-red-400 transition-colors">{item.title}</h4>
+                                        <p className="text-xs text-text-muted-dark">
+                                            {new Date(item.date).toLocaleDateString('en-GB', {
+                                                day: '2-digit',
+                                                month: 'long',
+                                                year: 'numeric'
+                                            })}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="p-2 rounded-lg text-text-muted-dark group-hover:text-white transition-colors">
+                                    <Download size={20} />
+                                </div>
+                            </a>
+                        )) : <p className="text-text-muted-dark italic">No exams scheduled.</p>}
+                    </>
+                )}
+
+                {/* REFERENCES */}
+                {activeTab === 'references' && (
+                    <>
+                        <h3 className="text-lg font-semibold mb-4">References & Resources</h3>
+                        {course.references?.length > 0 ? course.references.map((item: any) => (
+                            <div key={item.id} className="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between hover:border-primary-dark transition-colors group">
+                                <div className="flex items-center gap-4">
+                                    <div className="p-3 rounded-lg bg-[#2A2A3C] text-text-muted-dark group-hover:text-purple-400 group-hover:bg-purple-500/10 transition-colors">
+                                        <FileText size={20} />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-semibold text-text-dark group-hover:text-purple-400 transition-colors">{item.title}</h4>
+                                        <p className="text-xs text-text-muted-dark">{item.description}</p>
+                                    </div>
+                                </div>
+                                {item.referenceurl && (
+                                    <a href={item.referenceurl} target="_blank" rel="noopener noreferrer" className="p-2 hover:bg-[#2A2A3C] rounded-lg text-text-muted-dark hover:text-white transition-colors">
+                                        <Download size={20} />
+                                    </a>
+                                )}
+                            </div>
+                        )) : <p className="text-text-muted-dark italic">No references available.</p>}
                     </>
                 )}
 
@@ -220,9 +334,9 @@ export default function CourseDetails() {
                 </div>
 
                 <div className="flex justify-between text-sm mb-8 text-text-muted-dark">
-                    <span>Materials Completed</span>
-                    {/* Calculation logic */}
-                    <span>{Math.round(((userEnrollment?.progress || 0) / 100) * course.totalMaterials)} / {course.totalMaterials}</span>
+                    <span>Tasks Completed</span>
+                    {/* Count completed tasks out of total tasks */}
+                    <span>{courseTasks.filter(task => task.isCompleted).length} / {courseTasks.length}</span>
                 </div>
 
                 <button className="w-full py-3 rounded-xl bg-linear-to-r from-violet-600 to-fuchsia-500 text-white font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-purple-500/20">
