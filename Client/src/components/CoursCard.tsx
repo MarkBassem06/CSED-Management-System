@@ -43,158 +43,144 @@ export default function CoursCard(props: CoursCardProps) {
   return (
     <div 
       className="
-        relative flex flex-col items-start p-6 rounded-2xl border-2 w-full h-full
-        bg-[var(--surface-dark)]
-        border-[var(--border-dark)] 
-        group
-        hover:scale-[1.02] 
-        hover:border-[var(--primary-dark)] 
-        transition-all duration-300 ease-in-out
-        hover:shadow-xl hover:shadow-violet-900/10
+        group relative flex flex-col w-full h-full
+        bg-[#1e1e2e] /* Deep dark background */
+        border border-white/5 
+        rounded-2xl overflow-hidden
+        transition-all duration-300 ease-out
+        hover:-translate-y-1 
+        hover:shadow-2xl hover:shadow-violet-500/10
+        hover:border-violet-500/30
       "
     >
-        {/* HEADER SECTION */}
-        <div className="flex justify-between items-start w-full mb-4 gap-4">
+      {/* BACKGROUND DECORATION (Subtle Gradient Blob) */}
+      <div className="absolute top-0 right-0 w-32 h-32 bg-violet-600/5 rounded-full blur-3xl -z-10 transition-opacity group-hover:opacity-100 opacity-0"></div>
+
+      <div className="p-6 flex flex-col h-full z-10">
+        
+        {/* --- HEADER: Icon & Actions --- */}
+        <div className="flex justify-between items-start mb-5">
             
-            {/* Left: Book Icon */}
-            <div className="w-12 h-12 bg-[#2A2A3C] border border-[#3A3A55] rounded-xl flex items-center justify-center group-hover:bg-violet-900/20 transition-colors shrink-0">
-                <i className="fa-solid fa-book-open text-xl text-[#A78BFA]"></i>
+            {/* Icon Box */}
+            <div className="
+              w-12 h-12 rounded-xl 
+              bg-gradient-to-br from-gray-800 to-gray-900 
+              border border-white/10
+              flex items-center justify-center 
+              text-violet-400 text-lg shadow-inner
+              group-hover:from-violet-600 group-hover:to-fuchsia-600 group-hover:text-white group-hover:border-transparent
+              transition-all duration-300
+            ">
+                <i className="fa-solid fa-graduation-cap"></i>
             </div>
 
-            {/* Right: Action Buttons Container */}
-            <div className="flex flex-col items-end shrink-0 z-10 min-h-[32px]">
-              
-              {/* ------------------------------------------------------ */}
-              {/* LOGIC: MUTUALLY EXCLUSIVE RENDERING                    */}
-              {/* ------------------------------------------------------ */}
-              
+            {/* Actions (Admin or Enroll) */}
+            <div className="flex items-center gap-2">
               {props.isAdmin ? (
-                // ---------------------------------------------------
-                // IF ADMIN: Render "Add Task" and "Edit Tasks" buttons
-                // ---------------------------------------------------
-                <div className="flex gap-2">
+                <>
                   <button 
                     onClick={handleEditTasksClick}
-                    className="
-                      flex items-center gap-2 px-3 py-1.5 
-                      bg-blue-600/20 hover:bg-blue-600/30
-                      text-blue-400 text-xs font-bold 
-                      rounded-lg transition-all 
-                      border border-blue-500/50 
-                      hover:scale-105 active:scale-95
-                    "
+                    className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-colors border border-white/5"
+                    title="Edit Tasks"
                   >
-                    <i className="fa-solid fa-edit"></i>
-                    <span>Edit</span>
+                    <i className="fa-solid fa-pen text-xs"></i>
                   </button>
                   <button 
                     onClick={handleAddTaskClick}
+                    className="w-8 h-8 rounded-lg bg-violet-600 hover:bg-violet-500 text-white flex items-center justify-center transition-colors shadow-lg shadow-violet-900/20"
+                    title="Add New Task"
+                  >
+                    <i className="fa-solid fa-plus text-xs"></i>
+                  </button>
+                </>
+              ) : (
+                !isEnrolled && (
+                  <button 
+                    onClick={handleEnrollClick}
                     className="
-                      flex items-center gap-2 px-3 py-1.5 
-                      bg-violet-600 hover:bg-violet-500 
-                      text-white text-xs font-bold 
-                      rounded-lg transition-all 
-                      shadow-lg shadow-violet-900/20 
-                      border border-violet-500/50 
-                      hover:scale-105 active:scale-95
+                      px-3 py-1.5 rounded-lg 
+                      bg-white text-black 
+                      text-[11px] font-bold uppercase tracking-wide
+                      hover:bg-gray-200 transition-colors
+                      shadow-lg shadow-white/5
                     "
                   >
-                    <i className="fa-solid fa-plus"></i>
-                    <span>Add Task</span>
+                    Enroll
                   </button>
-                </div>
-              ) : (
-                // ---------------------------------------------------
-                // IF NOT ADMIN (Student): Check Enrollment
-                // ---------------------------------------------------
-                <>
-                  {isEnrolled ? (
-                     /* If Student IS Enrolled -> Show Status Badge */
-                     <>
-                       {props.isCompleted ? (
-                           <span className="h-fit px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold rounded-lg">
-                             Completed
-                           </span>
-                       ) : (
-                           <span className="h-fit px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-semibold rounded-lg">
-                             In Progress
-                           </span>
-                       )}
-                     </>
-                  ) : (
-                    /* If Student NOT Enrolled -> Show Enroll Button */
-                    <button 
-                      onClick={handleEnrollClick}
-                      className="
-                        flex items-center gap-2 px-4 py-1.5 
-                        bg-white text-black hover:bg-gray-200
-                        text-xs font-bold uppercase tracking-wide
-                        rounded-lg transition-all 
-                        shadow-lg shadow-white/10
-                        hover:scale-105 active:scale-95
-                      "
-                    >
-                      <i className="fa-solid fa-user-plus"></i>
-                      <span>Enroll</span>
-                    </button>
-                  )}
-                </>
+                )
               )}
             </div>
         </div>
 
-        {/* LINK TO DETAILS PAGE */}
-        <Link to={`/courses/${props.id}`} className="hover:underline decoration-[var(--primary-dark)] decoration-2 underline-offset-4 block w-full">
-            <h3 className="text-xl font-bold text-[var(--text-dark)] mb-1 group-hover:text-[var(--primary-dark)] transition-colors">
+        {/* --- CONTENT --- */}
+        <div className="flex-1">
+          {/* Badges Row */}
+          <div className="flex items-center gap-2 mb-3">
+             <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white/5 text-gray-400 border border-white/5">
+               {props.code}
+             </span>
+             <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-violet-500/10 text-violet-300 border border-violet-500/20">
+               Lvl {props.level}
+             </span>
+          </div>
+
+          {/* Title */}
+          <Link to={`/courses/${props.id}`} className="block group/title">
+            <h3 className="text-xl font-bold text-white mb-2 leading-tight group-hover/title:text-violet-400 transition-colors">
                 {props.title}
             </h3>
-        </Link>
-        
-        <p className="text-sm font-medium text-[var(--primary-dark)] mb-3">
-            {props.code} • Level {props.level}
-        </p>
+          </Link>
 
-        <p className="text-sm text-[var(--text-muted-dark)] mb-6 line-clamp-3 leading-relaxed">
-            {props.description}
-        </p>
+          {/* Description */}
+          <p className="text-sm text-gray-400 line-clamp-2 leading-relaxed mb-4">
+              {props.description}
+          </p>
+        </div>
 
-        {/* FOOTER */}
-        {/* Logic: Only show progress bar if Enrolled AND NOT Admin (optional, depending if you want admins to see progress) */}
-        {/* Currently: If Admin is NOT enrolled, they see the "Enroll to track" text, but they don't have the button to fix it. */}
-        {/* Better UX: Hide footer for admins entirely or show placeholder */}
-        
-        {!props.isAdmin && isEnrolled ? (
-          <div className="w-full mt-auto pt-4 border-t border-[var(--border-dark)]"> 
-              <div className="flex justify-between text-xs font-medium text-[var(--text-muted-dark)] mb-2">
-                  <span>Progress</span>
-                  <span className="text-[var(--text-dark)]">
-                      {Math.round((props.progressPercentage / 100) * props.totalMaterials)} / {props.totalMaterials} Materials
-                  </span>
-              </div>
-              
-              <div className="w-full bg-[#2A2A3C] rounded-full h-2 overflow-hidden">
-                  <div 
-                      className={`h-full rounded-full transition-all duration-700 ease-out ${props.isCompleted ? 'bg-emerald-500' : 'bg-[var(--primary-dark)]'}`}
+        {/* --- FOOTER (Progress or Status) --- */}
+        <div className="mt-auto pt-4 border-t border-white/5">
+           
+           {!props.isAdmin && isEnrolled ? (
+             <div className="space-y-2">
+                <div className="flex justify-between items-end">
+                   <div className="flex items-center gap-2">
+                      {props.isCompleted ? (
+                        <span className="text-emerald-400 text-xs font-bold flex items-center gap-1">
+                           <i className="fa-solid fa-check-circle"></i> Completed
+                        </span>
+                      ) : (
+                        <span className="text-amber-400 text-xs font-bold flex items-center gap-1">
+                           <i className="fa-solid fa-clock"></i> In Progress
+                        </span>
+                      )}
+                   </div>
+                   <span className="text-[10px] font-medium text-gray-500">
+                      {Math.round((props.progressPercentage / 100) * props.totalMaterials)}/{props.totalMaterials}
+                   </span>
+                </div>
+                
+                {/* Progress Bar */}
+                <div className="w-full h-1.5 bg-gray-700/50 rounded-full overflow-hidden">
+                   <div 
+                      className={`h-full rounded-full transition-all duration-500 ${props.isCompleted ? 'bg-emerald-500' : 'bg-violet-500'}`}
                       style={{ width: `${props.progressPercentage}%` }}
-                  ></div>
-              </div>
-          </div>
-        ) : !props.isAdmin ? (
-          /* Placeholder for STUDENTS who are not enrolled */
-          <div className="w-full mt-auto pt-4 border-t border-[var(--border-dark)] opacity-50">
-               <div className="text-xs text-[var(--text-muted-dark)] italic flex items-center gap-2">
-                 <i className="fa-solid fa-lock text-xs"></i>
-                 Enroll to track progress
-               </div>
-           </div>
-        ) : (
-           /* Placeholder for ADMINS (Optional: keep layout consistent) */
-           <div className="w-full mt-auto pt-4 border-t border-[var(--border-dark)] opacity-30">
-               <div className="text-xs text-[var(--text-muted-dark)] italic">
-                 Admin View
-               </div>
-           </div>
-        )}
+                   ></div>
+                </div>
+             </div>
+           ) : (
+             <div className="flex items-center justify-between text-xs text-gray-500 h-8">
+                {props.isAdmin ? (
+                   <span>Admin Mode</span>
+                ) : (
+                   <span className="flex items-center gap-1.5 opacity-60">
+                     <i className="fa-solid fa-lock text-[10px]"></i> Not Enrolled
+                   </span>
+                )}
+             </div>
+           )}
+
+        </div>
+      </div>
     </div>
   )
 }

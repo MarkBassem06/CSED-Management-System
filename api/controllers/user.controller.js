@@ -18,7 +18,7 @@ export const getUserDashboard = async (req, res) => {
           overallProgress: true,
           completedTasksCount: true,
           streak: true,
-          lastActivityDate: true,
+          // lastActivityDate: true,
           userCourses: {
             select: {
               id: true,

@@ -5,17 +5,16 @@ import apiRequest from '../apiRequest/apiRequest';
 interface TaskDetailsModalProps {
   isOpen: boolean;
   onClose: () => void;
-  taskId: string | null; // Changed to accept ID
+  taskId: string | null;
 }
 
-// Define interface based on your provided structure
 interface TaskDetailData {
   id: string;
   isCompleted: boolean;
   taskData: {
     title: string;
     description: string;
-    deadline: string; // Date comes as string from JSON
+    deadline: string;
     priority: string;
     createdAt: string;
     course: {
@@ -32,11 +31,6 @@ export default function TaskDetailsModal({ isOpen, onClose, taskId }: TaskDetail
   const [task, setTask] = useState<TaskDetailData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Handle data structure variations (taskData vs direct properties)
-  const title = task.taskData?.title || task.title || "Untitled Task";
-  const link = (task.taskData?.description || task.description || task.taskData?.link || task.link || "").trim(); // Based on AddTaskModal logic, link is stored in description
-  const deadline = task.taskData?.deadline || task.deadline;
-  const priority = task.taskData?.priority || task.priority || "medium";
 
   useEffect(() => {
     if (isOpen && taskId) {
@@ -44,9 +38,8 @@ export default function TaskDetailsModal({ isOpen, onClose, taskId }: TaskDetail
         setLoading(true);
         setError(null);
         try {
-          // CALLING THE ENDPOINT YOU REQUESTED
           const response = await apiRequest.get(`/tasks/${taskId}`);
-          setTask(response.data.task); 
+          setTask(response.data.task);
         } catch (err) {
           console.error("Failed to fetch task details", err);
           setError("Failed to load task details.");
@@ -56,16 +49,16 @@ export default function TaskDetailsModal({ isOpen, onClose, taskId }: TaskDetail
       };
       fetchTaskDetails();
     } else {
-      // Reset state when closed
       setTask(null);
     }
   }, [isOpen, taskId]);
 
+  // 1. Safety Check: If modal is closed, render nothing immediately.
   if (!isOpen) return null;
 
-  // Formatting helpers
+  // 2. Helper function
   const formatDate = (dateString: string) => {
-    if (!dateString) return "No date";
+    if (!dateString) return { date: "No date", time: "" };
     const d = new Date(dateString);
     return {
       date: d.toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
@@ -100,7 +93,8 @@ export default function TaskDetailsModal({ isOpen, onClose, taskId }: TaskDetail
             <div className="text-red-400 text-center p-4 bg-red-500/10 rounded-lg border border-red-500/20">
               {error}
             </div>
-          ) : task ? (
+          ) : task && task.taskData ? (
+            // We check 'task && task.taskData' here to ensure data exists before rendering
             <div className="space-y-6">
               
               {/* 1. Title & Priority */}
@@ -112,13 +106,13 @@ export default function TaskDetailsModal({ isOpen, onClose, taskId }: TaskDetail
                         task.taskData.priority === 'low' ? 'bg-green-500/10 text-green-400 border-green-500/20' :
                         'bg-blue-500/10 text-blue-400 border-blue-500/20'
                     }`}>
-                        {task.taskData.priority} Priority
+                        {task.taskData.priority || "Medium"} Priority
                     </span>
                 </div>
                 <h3 className="text-white text-xl font-semibold leading-tight">{task.taskData.title}</h3>
               </div>
 
-              {/* 2. Course Info Card (Data from specific endpoint) */}
+              {/* 2. Course Info Card */}
               {task.taskData.course && (
                 <div className="bg-[#0f172a] border border-gray-700/50 rounded-xl p-4 space-y-3">
                   <div className="flex items-center gap-2 text-purple-400 mb-1">
@@ -134,14 +128,14 @@ export default function TaskDetailsModal({ isOpen, onClose, taskId }: TaskDetail
                     </div>
                     
                     <div className="space-y-2">
-                       <div>
-                         <span className="text-gray-500 text-xs block flex items-center gap-1"><User size={10}/> Instructor</span>
-                         <div className="text-gray-200 text-sm">{task.taskData.course.instructor}</div>
-                       </div>
-                       <div>
-                         <span className="text-gray-500 text-xs block flex items-center gap-1"><GraduationCap size={10}/> Credits</span>
-                         <div className="text-gray-200 text-sm">{task.taskData.course.credits} hrs</div>
-                       </div>
+                        <div>
+                          <span className="text-gray-500 text-xs block flex items-center gap-1"><User size={10}/> Instructor</span>
+                          <div className="text-gray-200 text-sm">{task.taskData.course.instructor}</div>
+                        </div>
+                        <div>
+                          <span className="text-gray-500 text-xs block flex items-center gap-1"><GraduationCap size={10}/> Credits</span>
+                          <div className="text-gray-200 text-sm">{task.taskData.course.credits} hrs</div>
+                        </div>
                     </div>
                   </div>
                 </div>
@@ -149,35 +143,35 @@ export default function TaskDetailsModal({ isOpen, onClose, taskId }: TaskDetail
 
               {/* 3. Deadline */}
               <div className="bg-[#334155]/30 p-4 rounded-lg border border-gray-700">
-                 <label className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2 block flex items-center gap-2">
-                    <Calendar size={14} /> Due Date
-                 </label>
-                 <div className="text-white">
-                    <div className="font-semibold">{formatDate(task.taskData.deadline).date}</div>
-                    <div className="text-sm text-gray-400">at {formatDate(task.taskData.deadline).time}</div>
-                 </div>
+                  <label className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2 block flex items-center gap-2">
+                     <Calendar size={14} /> Due Date
+                  </label>
+                  <div className="text-white">
+                     <div className="font-semibold">{formatDate(task.taskData.deadline).date}</div>
+                     <div className="text-sm text-gray-400">at {formatDate(task.taskData.deadline).time}</div>
+                  </div>
               </div>
 
               {/* 4. Description / Link */}
               <div>
-                 <label className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2 block flex items-center gap-2">
-                    <LinkIcon size={14} /> Description / Link
-                 </label>
-                 {task.taskData.description && task.taskData.description.startsWith('http') ? (
-                     <a 
+                  <label className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2 block flex items-center gap-2">
+                     <LinkIcon size={14} /> Description / Link
+                  </label>
+                  {task.taskData.description && task.taskData.description.startsWith('http') ? (
+                      <a 
                         href={task.taskData.description} 
                         target="_blank" 
                         rel="noopener noreferrer" 
                         className="flex items-center justify-between p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg text-blue-400 hover:bg-blue-500/20 transition-all group"
-                     >
-                        <span className="truncate pr-4 underline decoration-blue-500/50 underline-offset-4">{task.taskData.description}</span>
-                        <i className="fa-solid fa-arrow-up-right-from-square text-xs group-hover:translate-x-1 transition-transform"></i>
-                     </a>
-                 ) : (
-                     <p className="text-gray-300 bg-[#334155]/20 p-3 rounded-lg border border-white/5">
-                        {task.taskData.description || "No description provided."}
-                     </p>
-                 )}
+                      >
+                         <span className="truncate pr-4 underline decoration-blue-500/50 underline-offset-4">{task.taskData.description}</span>
+                         <i className="fa-solid fa-arrow-up-right-from-square text-xs group-hover:translate-x-1 transition-transform"></i>
+                      </a>
+                  ) : (
+                      <p className="text-gray-300 bg-[#334155]/20 p-3 rounded-lg border border-white/5">
+                         {task.taskData.description || "No description provided."}
+                      </p>
+                  )}
               </div>
             </div>
           ) : null}

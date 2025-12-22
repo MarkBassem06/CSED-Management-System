@@ -117,7 +117,9 @@ export default function Courses() {
     }
     setSelectedCourseId(courseId);
     try {
-      const response = await apiRequest.get(`/courses/${courseId}/tasks/all`);
+      // FIX: Ensure this matches your backend route prefix
+      // If your tasks router is mounted at /api/tasks, then:
+      const response = await apiRequest.get(`/tasks/course/${courseId}`); 
       setCourseTasks(response.data.tasks);
       setIsManageTasksModalOpen(true);
     } catch (error) {
@@ -131,13 +133,16 @@ export default function Courses() {
     setIsEditModalOpen(true);
   };
 
-  const handleTaskUpdateSuccess = async () => {
+ const handleTaskUpdateSuccess = async () => {
     // Refresh the tasks list and close edit modal
-    setIsEditModalOpen(false);
+    setIsEditModalOpen(false); // Close the specific task edit modal
+    // Note: We keep the ManageTasksModal open so the admin can edit other tasks
+    
     if (selectedCourseId) {
       try {
-        const response = await apiRequest.get(`/courses/${selectedCourseId}/tasks/all`);
-        setCourseTasks(response.data.tasks);
+        // FIX: Ensure this matches your backend route prefix
+        const response = await apiRequest.get(`/tasks/course/${selectedCourseId}`);
+        setCourseTasks(response.data.tasks); // Update the list in the Manage Modal
       } catch (error) {
         console.error("Error refreshing tasks:", error);
       }

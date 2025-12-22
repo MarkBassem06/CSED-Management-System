@@ -3,30 +3,26 @@ import {
   getAllTasksForUser,
   getTaskDetailsForUser,
   markTaskAsCompleted,
+  // --- Import the new service functions ---
+  getAllTasksByCourse, 
+  updateTaskDetails    
 } from '../services/task.service.js';
 
-// Only for admins
+// ==========================================
+// ADMIN CONTROLLERS
+// ==========================================
+
+// 1. Create a new Task
 export const createTask = async (req, res) => {
   try {
     const { courseId, title, description, deadline, priority } = req.body;
 
-    // Validate request body
     if (!courseId || !title || !description || !deadline || !priority) {
       return res.status(400).json({ 
         error: 'Missing required fields',
-        required: ['courseId', 'title', 'description', 'deadline', 'priority'],
-        received: { courseId, title, description, deadline, priority }
+        required: ['courseId', 'title', 'description', 'deadline', 'priority']
       });
     }
-
-    console.log('Creating task with data:', {
-      adminId: req.user?.id,
-      courseId,
-      title,
-      description,
-      deadline,
-      priority,
-    });
 
     const task = await createTaskForCourse({
       adminId: req.user.id,
@@ -44,7 +40,47 @@ export const createTask = async (req, res) => {
   }
 };
 
-// For all Users
+// 2. NEW: Get all tasks for a specific course (For Admin Modal)
+export const getCourseTasks = async (req, res) => {
+  try {
+    const { courseId } = req.params;
+    
+    // Call the service function we fixed in the previous step
+    const tasks = await getAllTasksByCourse(courseId);
+    
+    res.json({ tasks });
+  } catch (err) {
+    console.error('Get course tasks error:', err.message);
+    res.status(500).json({ error: 'Failed to fetch course tasks' });
+  }
+};
+
+// 3. NEW: Edit a Task (For Admin Edit Button)
+export const editTask = async (req, res) => {
+  try {
+    const { taskId } = req.params;
+    const { title, description, deadline, priority } = req.body;
+
+    // Filter updates (only update fields that are sent)
+    const updateData = {};
+    if (title) updateData.title = title;
+    if (description) updateData.description = description;
+    if (priority) updateData.priority = priority;
+    if (deadline) updateData.deadline = new Date(deadline); // Ensure valid Date
+
+    const task = await updateTaskDetails(taskId, updateData);
+
+    res.json({ message: "Task updated successfully", task });
+  } catch (err) {
+    console.error('Edit task error:', err.message);
+    res.status(500).json({ error: 'Failed to update task' });
+  }
+};
+
+// ==========================================
+// USER (STUDENT) CONTROLLERS
+// ==========================================
+
 export const getAllTasks = async (req, res) => {
   try {
     const tasks = await getAllTasksForUser(req.user.id);
@@ -54,7 +90,6 @@ export const getAllTasks = async (req, res) => {
   }
 };
 
-// For all Users
 export const getTaskDetails = async (req, res) => {
   try {
     const task = await getTaskDetailsForUser(
@@ -67,7 +102,6 @@ export const getTaskDetails = async (req, res) => {
   }
 };
 
-// For all users
 export const completeTask = async (req, res) => {
   try {
     const task = await markTaskAsCompleted(
