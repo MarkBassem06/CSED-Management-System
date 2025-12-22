@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import apiRequest from '../apiRequest/apiRequest';
 
 interface Task {
@@ -30,6 +30,7 @@ const Home = () => {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
   
   useEffect(() => {
     const fetchUserDashboard = async () => {
@@ -175,7 +176,11 @@ const Home = () => {
 
           <div className="flex flex-col gap-4">
             {activeCourses.map((course: UserCourse) => (
-              <div key={course.courseId} className="bg-surface-dark border border-white/5 rounded-xl p-5 hover:border-white/10 transition-all group">
+              <div 
+                key={course.courseId} 
+                onClick={() => navigate(`/courses/${course.courseId}`)}
+                className="bg-surface-dark border border-white/5 rounded-xl p-5 hover:border-white/10 transition-all group cursor-pointer"
+              >
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <h4 className="text-white font-medium text-lg">{course.course.title}</h4>
@@ -227,9 +232,12 @@ const Home = () => {
                 const dueDate = new Date(task.taskData.deadline).toLocaleDateString('en-CA');
                 
                 return (
-                  <div 
+                  <a 
                     key={task.id} 
-                    className={`p-4 rounded-xl border transition-all cursor-pointer ${
+                    href={task.taskData.description}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`p-4 rounded-xl border transition-all cursor-pointer flex flex-col ${
                       isHighPriority 
                         ? 'bg-red-500/5 border-red-500/20 hover:border-red-500/40' 
                         : 'bg-surface-dark border-white/5 hover:border-white/10'
@@ -248,7 +256,7 @@ const Home = () => {
                         Due {dueDate}
                       </span>
                     </div>
-                  </div>
+                  </a>
                 );
               })
             ) : (

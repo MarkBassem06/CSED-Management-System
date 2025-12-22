@@ -1,6 +1,7 @@
 import prisma from '../lib/prisma.js';
 import { updateUserCourseProgress, updateUserOverallProgress } from './progress.service.js';
 
+
 export const createTaskForCourse = async ({
   adminId,
   courseId,
@@ -113,6 +114,24 @@ export const getAllTasksForUser = async (userId) => {
   });
 };
 
+export const getAllTasksByCourse = async (courseId) => {
+  return prisma.course.findMany({
+    where: { courseID: courseId },
+    select: {
+      id: true,
+      title: true,
+      tasks:{
+        id: true,
+        title: true,
+        deadline: true,
+        priority: true,
+      },
+      labs: true,
+      sheets: true,
+    },
+  });
+};
+
 export const getTaskDetailsForUser = async (userId, taskUserMapId) => {
   const task = await prisma.taskUserMap.findFirst({
     where: {
@@ -179,8 +198,38 @@ export const markTaskAsCompleted = async (userId, taskUserMapId) => {
   // Update user's completed tasks count and streak
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: { completedTasksCount: true, stackFinishedTasks: true },
+    select: { 
+      completedTasksCount: true, 
+      stackFinishedTasks: true,
+      streak: true,
+      lastActivityDate: true
+    },
   });
+
+  // Calculate streak
+  const now = new Date();
+  let newStreak = user?.streak || 0;
+  const lastActivity = user?.lastActivityDate;
+
+  if (lastActivity) {
+    const hoursSinceLastActivity = (now - new Date(lastActivity)) / (1000 * 60 * 60);
+    const lastActivityDateOnly = new Date(lastActivity).setHours(0, 0, 0, 0);
+    const todayDateOnly = new Date(now).setHours(0, 0, 0, 0);
+    
+    // If more than 24 hours passed, reset streak
+    if (hoursSinceLastActivity > 24) {
+      newStreak = 1; // Reset to 1 for today's activity
+    } 
+    // If last activity was yesterday, increment streak
+    else if (lastActivityDateOnly < todayDateOnly) {
+      newStreak = newStreak + 1;
+    }
+    // If last activity was today, keep the same streak (don't increment again)
+    // else: keep newStreak as is
+  } else {
+    // First ever task completion
+    newStreak = 1;
+  }
 
   await prisma.user.update({
     where: { id: userId },
@@ -189,6 +238,8 @@ export const markTaskAsCompleted = async (userId, taskUserMapId) => {
       stackFinishedTasks: {
         push: taskUserMapId,
       },
+      streak: newStreak,
+      lastActivityDate: now,
     },
   });
 

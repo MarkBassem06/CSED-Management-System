@@ -17,6 +17,8 @@ export const getUserDashboard = async (req, res) => {
           currentLevelName: true,
           overallProgress: true,
           completedTasksCount: true,
+          streak: true,
+          lastActivityDate: true,
           userCourses: {
             select: {
               id: true,
@@ -38,6 +40,7 @@ export const getUserDashboard = async (req, res) => {
               taskData: {
                 select: {
                   title: true,
+                  description: true,
                   deadline: true,
                   priority: true,
                   course: {
@@ -51,6 +54,22 @@ export const getUserDashboard = async (req, res) => {
           },
         },
       });
+
+      // Check if streak should be reset (more than 24 hours since last activity)
+      if (user && user.lastActivityDate) {
+        const now = new Date();
+        const hoursSinceLastActivity = (now - new Date(user.lastActivityDate)) / (1000 * 60 * 60);
+        
+        // If more than 24 hours have passed, reset streak to 0
+        if (hoursSinceLastActivity > 24 && user.streak > 0) {
+          await prisma.user.update({
+            where: { id: userId },
+            data: { streak: 0 }
+          });
+          user.streak = 0; // Update the returned user object
+        }
+      }
+
       return res.status(200).json({ user });
     }  catch (err) {
         console.error('getUserDashboard error', err);

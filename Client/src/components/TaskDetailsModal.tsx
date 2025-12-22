@@ -32,6 +32,11 @@ export default function TaskDetailsModal({ isOpen, onClose, taskId }: TaskDetail
   const [task, setTask] = useState<TaskDetailData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Handle data structure variations (taskData vs direct properties)
+  const title = task.taskData?.title || task.title || "Untitled Task";
+  const link = (task.taskData?.description || task.description || task.taskData?.link || task.link || "").trim(); // Based on AddTaskModal logic, link is stored in description
+  const deadline = task.taskData?.deadline || task.deadline;
+  const priority = task.taskData?.priority || task.priority || "medium";
 
   useEffect(() => {
     if (isOpen && taskId) {
