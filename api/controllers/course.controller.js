@@ -81,9 +81,37 @@ export const enrollInCourse = async (req, res) => {
       },
     });
 
+    // Automatically assign all course tasks to the user
+    const courseTasks = await prisma.taskData.findMany({
+      where: { courseID: courseId },
+      select: { id: true },
+    });
+
+    let assignedCount = 0;
+    if (courseTasks.length > 0) {
+      for (const task of courseTasks) {
+        try {
+          await prisma.taskUserMap.create({
+            data: {
+              userID: userId,
+              taskDataID: task.id,
+              isCompleted: false,
+            }
+          });
+          assignedCount++;
+        } catch (error) {
+          // Skip if already exists
+          if (!error.code || error.code !== 'P2002') {
+            console.error('Error assigning task:', error);
+          }
+        }
+      }
+    }
+
     return res.status(200).json({
       message: "Successfully enrolled in course",
       enrollment,
+      tasksAssigned: assignedCount,
     });
   } catch (err) {
     console.error("enrollInCourse error", err);
